@@ -11,6 +11,10 @@ dist/
 # WorkBuddy 项目内本地记录
 .workbuddy/
 
+# Tauri 桌面端构建产物（源码与 Cargo.lock 需入库）
+src-tauri/target/
+src-tauri/gen/
+
 # 本地环境变量与密钥（保留示例文件）
 .dev.vars
 .dev.vars.*

@@ -166,7 +166,7 @@ body{
 .orb-sub{font-size:.68vw;opacity:.7;margin-top:.2vw}
 
 .freq-bars{flex:0 0 auto;height:3.4vw;display:flex;align-items:flex-end;justify-content:center;gap:.22vw;padding:0 1vw;overflow:hidden}
-.bar{width:.62vw;min-height:2px;height:2px;border-radius:2px 2px 0 0;background:linear-gradient(to top,var(--lv-color),#E7B56B);opacity:.85;transition:height .07s linear}
+.bar{width:.62vw;min-height:2px;height:2%;border-radius:2px 2px 0 0;background:linear-gradient(to top,var(--lv-color),#E7B56B);opacity:.85;transition:height .07s linear}
 .voice-status{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:.6vw;font-size:.95vw;color:var(--c-muted);padding-top:.35vw}
 .status-dot{width:.65vw;height:.65vw;border-radius:50%;background:var(--lv-color);box-shadow:0 0 0 .3vw rgba(180,83,9,.12)}
 .voice-status .peak{font-size:.82vw;color:var(--c-accent2);margin-left:.8vw;border-left:1px solid var(--c-border);padding-left:.8vw}
@@ -240,6 +240,14 @@ body{
 .settings-foot{display:flex;align-items:center;justify-content:space-between;gap:1vw;padding:1vw 1.5vw;border-top:1px dashed var(--c-border)}
 .settings-note{font-size:clamp(11px,.74vw,13px);line-height:1.5;color:var(--c-muted)}
 .settings-foot .mini-btn{font-size:clamp(12px,.82vw,15px);padding:.4vw .9vw}
+.about-card{margin-top:1.1vw;padding:1vw 1.1vw;border:1px solid var(--c-border);border-radius:3px;background:#fff;display:flex;flex-direction:column;gap:.65vw}
+.about-text{margin:0;font-size:clamp(12px,.86vw,16px);line-height:1.75;color:var(--c-text)}
+.about-row{display:flex;align-items:baseline;gap:.8vw;font-size:clamp(12px,.84vw,15px);line-height:1.6;flex-wrap:wrap}
+.about-label{flex:0 0 auto;min-width:4.5em;color:var(--c-muted);letter-spacing:.06em}
+.about-link{color:var(--c-accent2);text-underline-offset:.18em;overflow-wrap:anywhere;word-break:break-word}
+.about-link:hover{color:var(--c-red)}
+.about-link:focus-visible{outline:2px solid rgba(180,83,9,.45);outline-offset:2px}
+.about-note{margin:.1vw 0 0;padding-top:.65vw;border-top:1px dashed var(--c-border);font-size:clamp(11px,.78vw,14px);line-height:1.6;color:var(--c-muted)}
 .settings-close:focus-visible,.settings-nav-item:focus-visible{outline:2px solid rgba(180,83,9,.45);outline-offset:2px}
 
 /* ============ 提示 ============ */
@@ -310,6 +318,7 @@ body{
         <div class="panel-head">
           <h2 class="h2">早读音量监测</h2>
           <div>
+            <button class="mini-btn" id="stopBtn" type="button" hidden>停止检测</button>
             <button class="mini-btn" id="demoBtn">演示模式</button>
           </div>
         </div>
@@ -388,10 +397,12 @@ body{
         <button class="settings-close" id="settingsCloseBtn" type="button" aria-label="关闭设置">×</button>
       </header>
       <div class="settings-body">
-        <nav class="settings-nav" aria-label="设置分类">
-          <button class="settings-nav-item active" type="button" aria-current="page">个性化</button>
+        <nav class="settings-nav" role="tablist" aria-label="设置分类" aria-orientation="vertical">
+          <button class="settings-nav-item active" id="settingsTabPersonalize" type="button" role="tab" aria-selected="true" aria-controls="settingsPanelPersonalize" data-tab="personalize">个性化</button>
+          <button class="settings-nav-item" id="settingsTabAbout" type="button" role="tab" aria-selected="false" aria-controls="settingsPanelAbout" data-tab="about" tabindex="-1">关于</button>
         </nav>
-        <section class="settings-content">
+        <div class="settings-content">
+          <section id="settingsPanelPersonalize" role="tabpanel" aria-labelledby="settingsTabPersonalize">
           <div class="settings-section-head">
             <h3>个性化</h3>
             <p>调整大屏的展示内容，修改后自动保存在本机浏览器 Cookie 中。</p>
@@ -419,10 +430,29 @@ body{
             </select>
           </div>
           <p class="setting-status" id="settingStatus" role="status" aria-live="polite"></p>
-        </section>
+          </section>
+          <section id="settingsPanelAbout" role="tabpanel" aria-labelledby="settingsTabAbout" hidden>
+            <div class="settings-section-head">
+              <h3>关于</h3>
+              <p>晨读时光 · 高中早读课件（单页版）</p>
+            </div>
+            <div class="about-card">
+              <p class="about-text">本项目是一个面向班级大屏的早读任务展示与分贝检测页面，基于 Cloudflare Workers 与 D1 部署。</p>
+              <div class="about-row">
+                <span class="about-label">开源仓库</span>
+                <a class="about-link" href="https://github.com/dyf189/morning-reading" target="_blank" rel="noopener noreferrer">https://github.com/dyf189/morning-reading</a>
+              </div>
+              <div class="about-row">
+                <span class="about-label">一言 API</span>
+                <a class="about-link" href="https://hitokoto.cn/" target="_blank" rel="noopener noreferrer">https://hitokoto.cn/</a>
+              </div>
+              <p class="about-note">本网页由 AI 生成。</p>
+            </div>
+          </section>
+        </div>
       </div>
       <footer class="settings-foot">
-        <span class="settings-note">设置保存在本机 Cookie，无需登录；更换设备或清除浏览器数据后需重新设置。</span>
+        <span class="settings-note" id="settingsFootNote">设置保存在本机 Cookie，无需登录；更换设备或清除浏览器数据后需重新设置。</span>
         <button class="mini-btn" id="settingsDoneBtn" type="button">完成</button>
       </footer>
     </div>
@@ -452,6 +482,9 @@ const settingsOverlay=document.getElementById('settingsOverlay');
 const settingsBtn=document.getElementById('settingsBtn');
 const settingsCloseBtn=document.getElementById('settingsCloseBtn');
 const settingsDoneBtn=document.getElementById('settingsDoneBtn');
+const settingsFootNote=document.getElementById('settingsFootNote');
+const settingsTabs=Array.from(document.querySelectorAll('.settings-nav-item'));
+const settingsPanels={personalize:document.getElementById('settingsPanelPersonalize'),about:document.getElementById('settingsPanelAbout')};
 const quoteSourceSelect=document.getElementById('quoteSourceSelect');
 const taskSideSelect=document.getElementById('taskSideSelect');
 const settingStatus=document.getElementById('settingStatus');
@@ -647,6 +680,37 @@ loadQuote();
 
 /* ================= 设置弹层交互 ================= */
 let settingsPreviousFocus=null;
+let activeSettingsTab='personalize';
+const SETTINGS_FOOT_NOTES={
+  personalize:'设置保存在本机 Cookie，无需登录；更换设备或清除浏览器数据后需重新设置。',
+  about:'链接将在新标签页打开；点击“关闭”或按 Esc 返回大屏。'
+};
+function switchSettingsTab(tab){
+  if(!Object.prototype.hasOwnProperty.call(settingsPanels,tab))return;
+  activeSettingsTab=tab;
+  settingsTabs.forEach(button=>{
+    const active=button.dataset.tab===tab;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-selected',String(active));
+    button.tabIndex=active?0:-1;
+  });
+  Object.entries(settingsPanels).forEach(([key,panel])=>{
+    panel.hidden=key!==tab;
+  });
+  settingsFootNote.textContent=SETTINGS_FOOT_NOTES[tab];
+  settingsDoneBtn.textContent=tab==='about'?'关闭':'完成';
+}
+settingsTabs.forEach((button,index)=>{
+  button.addEventListener('click',()=>switchSettingsTab(button.dataset.tab));
+  button.addEventListener('keydown',event=>{
+    if(event.key!=='ArrowDown'&&event.key!=='ArrowUp')return;
+    event.preventDefault();
+    const offset=event.key==='ArrowDown'?1:-1;
+    const next=settingsTabs[(index+offset+settingsTabs.length)%settingsTabs.length];
+    switchSettingsTab(next.dataset.tab);
+    next.focus();
+  });
+});
 function syncSettingsUi(){
   quoteSourceSelect.value=settings.quoteSource;
   taskSideSelect.value=settings.taskSide;
@@ -658,7 +722,14 @@ function openSettings(){
   settingsOverlay.hidden=false;
   settingsBtn.setAttribute('aria-expanded','true');
   if(dashEl)dashEl.inert=true;
-  setTimeout(()=>quoteSourceSelect.focus(),0);
+  setTimeout(()=>{
+    if(activeSettingsTab==='about'){
+      const aboutTab=settingsTabs.find(button=>button.dataset.tab==='about');
+      if(aboutTab)aboutTab.focus();
+    }else{
+      quoteSourceSelect.focus();
+    }
+  },0);
 }
 function closeSettings(){
   if(settingsOverlay.hidden)return;
@@ -865,6 +936,7 @@ const statusText=document.getElementById('statusText');
 const peakText=document.getElementById('peakText');
 const freqBarsEl=document.getElementById('freqBars');
 const demoBtn=document.getElementById('demoBtn');
+const stopBtn=document.getElementById('stopBtn');
 const startBtn=document.getElementById('startBtn');
 
 const BAR_COUNT=26;
@@ -895,7 +967,7 @@ function updateVoice(db,freqValues){
   peakText.textContent='峰值 '+Math.round(peakDb)+' dB';
   for(let i=0;i<BAR_COUNT;i++){
     const v=freqValues?freqValues[i]:0;
-    bars[i].style.height=(2+v*3.2).toFixed(1)+'px';
+    bars[i].style.height=(2+v*98).toFixed(1)+'%';
   }
   let label,color;
   if(smoothDb<35){label='安静 · 等待朗读';color='#A8A29E';}
@@ -939,6 +1011,7 @@ function setOrbActive(active){
   orbGlow.hidden=!active;
   orbCore.hidden=!active;
   startBtn.hidden=active;
+  stopBtn.hidden=!active;
 }
 function stopAll(){
   micRequestId++;
@@ -950,7 +1023,7 @@ function stopAll(){
   startBtn.disabled=false;startBtn.textContent='开始';
   smoothDb=0;peakDb=0;orbValue.textContent='0';peakText.textContent='峰值 0 dB';
   orbCore.style.transform='';orbGlow.style.opacity='';orbGlow.style.transform='';rings.style.opacity='';
-  bars.forEach(b=>b.style.height='2px');startTime=0;
+  bars.forEach(b=>b.style.height='2%');startTime=0;
   setOrbActive(false);
   statusText.textContent=VOICE_IDLE_TEXT;
 }
@@ -977,16 +1050,30 @@ async function startMic(){
     return;
   }
   let pendingStream=null;
+  let pendingCtx=null;
+  const discardPending=()=>{
+    if(pendingStream){pendingStream.getTracks().forEach(t=>t.stop());pendingStream=null;}
+    if(pendingCtx){pendingCtx.close().catch(()=>{});pendingCtx=null;}
+  };
   try{
     pendingStream=await navigator.mediaDevices.getUserMedia({
       audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}
     });
     if(requestId!==micRequestId){
-      pendingStream.getTracks().forEach(t=>t.stop());
+      discardPending();
       return;
     }
-    stream=pendingStream;pendingStream=null;
-    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    pendingCtx=new AudioCtx();
+    // 部分浏览器（尤其 Safari）在异步授权后创建/恢复的 AudioContext 可能处于 suspended，需显式恢复才能拿到实时数据。
+    if(pendingCtx.state==='suspended')await pendingCtx.resume();
+    if(requestId!==micRequestId){
+      discardPending();
+      return;
+    }
+    const activeStream=pendingStream;
+    stream=activeStream;pendingStream=null;
+    audioCtx=pendingCtx;pendingCtx=null;
     const src=audioCtx.createMediaStreamSource(stream);
     analyser=audioCtx.createAnalyser();
     analyser.fftSize=1024;analyser.smoothingTimeConstant=0.75;
@@ -997,9 +1084,17 @@ async function startMic(){
     startBtn.disabled=false;startBtn.textContent='开始';
     setOrbActive(true);
     statusText.textContent='麦克风已连接 · 开始朗读吧';
+    // 麦克风被拔出、设备断开或权限被系统收回时，及时停止并提示重新开始。
+    activeStream.getAudioTracks().forEach(track=>{
+      track.addEventListener('ended',()=>{
+        if(stream!==activeStream)return;
+        stopAll();
+        statusText.textContent='麦克风连接已断开，请检查设备后重新点击「开始」';
+      });
+    });
     startTime=0;rafId=requestAnimationFrame(loop);
   }catch(err){
-    if(pendingStream){pendingStream.getTracks().forEach(t=>t.stop());pendingStream=null;}
+    discardPending();
     if(requestId!==micRequestId)return;
     stopAll();
     const errName=err&&err.name;
@@ -1021,6 +1116,7 @@ function startDemo(){
   startTime=0;rafId=requestAnimationFrame(loop);
 }
 startBtn.addEventListener('click',()=>{if(startBtn.disabled)return;startMic();});
+stopBtn.addEventListener('click',()=>stopAll());
 demoBtn.addEventListener('click',()=>{demoMode?stopAll():startDemo();});
 
 /* ================= 计时器 ================= */

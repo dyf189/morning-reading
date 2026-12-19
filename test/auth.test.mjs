@@ -76,7 +76,9 @@ test("AES-GCM 会话可往返，篡改和错误密钥均失败", async () => {
   assert.match(token, /^v1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/);
   assert.deepEqual(await openSession(token, secret), payload);
 
-  const tampered = token.slice(0, -1) + (token.endsWith("A") ? "B" : "A");
+  // 翻转密文标签首字符：末位字符可能只影响 base64 填充位，改末位未必改变解码后的字节。
+  const [version, iv, tag] = token.split(".");
+  const tampered = `${version}.${iv}.${tag[0] === "A" ? "B" : "A"}${tag.slice(1)}`;
   assert.equal(await openSession(tampered, secret), null);
   assert.equal(await openSession(token, randomBytes(32).toString("base64url")), null);
   assert.equal(await openSession(`v2${token.slice(2)}`, secret), null);

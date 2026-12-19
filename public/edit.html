@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>布置早读任务 · 晨读时光</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c-bg:#F7F3EA;
+  --c-surface:#FFFDF6;
+  --c-surface-2:#F3EBD8;
+  --c-border:rgba(120,100,70,.18);
+  --c-accent:#B45309;
+  --c-accent2:#854F0B;
+  --c-red:#9B2C2C;
+  --c-text:#292524;
+  --c-muted:#78716C;
+  --f-display:'ZCOOL XiaoWei','STKaiti','KaiTi',serif;
+  --f-hand:'Ma Shan Zheng','STKaiti','KaiTi','楷体',cursive;
+  --f-body:'Noto Serif SC','SimSun','宋体',serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;overflow:hidden;color:var(--c-text);font-family:var(--f-body);background:
+    radial-gradient(circle at 12% 8%, rgba(180,83,9,.06), transparent 34%),
+    radial-gradient(circle at 92% 92%, rgba(155,44,44,.05), transparent 36%),
+    var(--c-bg);
+}
+button,input,textarea{font:inherit}
+a{color:inherit}
+.seal{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  width:48px;height:48px;border-radius:2px;background:var(--c-red);color:#fff;
+  font-family:var(--f-hand);font-size:23px;line-height:1.02;letter-spacing:.05em;
+  box-shadow:0 6px 16px rgba(155,44,44,.2);
+}
+.eyebrow{display:block;color:var(--c-red);font-size:11px;font-weight:600;letter-spacing:.22em}
+.app-shell{
+  width:100%;max-width:1560px;height:100vh;height:100dvh;margin:0 auto;
+  padding:22px clamp(18px,2.6vw,40px) 26px;display:flex;flex-direction:column;gap:18px;
+}
+.topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand h1{margin:4px 0 0;font-family:var(--f-display);font-size:30px;line-height:1.1;font-weight:700}
+.brand p{margin:5px 0 0;font-size:12px;line-height:1.5;color:var(--c-muted)}
+.topbar-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.teacher-chip{
+  max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:7px 12px;border:1px solid var(--c-border);border-radius:999px;
+  background:rgba(255,253,246,.7);font-size:12px;color:var(--c-accent2);
+}
+.logout-btn,.primary-btn,.ghost-btn,.add-task-btn{
+  border-radius:2px;cursor:pointer;font-family:var(--f-body);transition:background .18s,border-color .18s,color .18s,opacity .18s;
+}
+.logout-btn{padding:9px 18px;border:1px solid var(--c-red);background:var(--c-red);color:#fff;font-size:14px;font-weight:600;box-shadow:0 4px 12px rgba(155,44,44,.16)}
+.logout-btn:hover{background:#862323;border-color:#862323}
+.logout-btn:disabled,.primary-btn:disabled,.ghost-btn:disabled,.add-task-btn:disabled{opacity:.45;cursor:not-allowed}
+.editor-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,.8fr);gap:18px}
+.pane{
+  min-height:0;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--c-surface);border:1px solid var(--c-border);border-radius:3px;
+  box-shadow:0 8px 28px rgba(120,100,70,.07);
+}
+.pane-head{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 22px 14px;border-bottom:1px dashed var(--c-border)}
+.pane-head h2{margin:5px 0 0;font-family:var(--f-display);font-size:26px;line-height:1.25;font-weight:700}
+.save-status{
+  flex:0 0 auto;padding:4px 10px;border:1px solid var(--c-border);border-radius:999px;
+  color:var(--c-muted);font-size:12px;white-space:nowrap;background:#fff;
+}
+.save-status.dirty{color:var(--c-red);border-color:rgba(155,44,44,.3);background:rgba(155,44,44,.06)}
+.pane-body{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 22px 0}
+.empty-hint{
+  flex:0 0 auto;margin-bottom:12px;padding:9px 12px;border-left:3px solid var(--c-accent);
+  background:rgba(180,83,9,.07);color:var(--c-accent2);font-size:13px;line-height:1.6;
+}
+.task-rows{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:2px 4px 2px 0}
+.task-row{display:grid;grid-template-columns:34px minmax(0,1fr) 32px;align-items:start;gap:10px}
+.task-num{
+  display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-top:11px;
+  border:1px solid var(--c-accent);border-radius:50%;color:var(--c-accent);
+  font-family:var(--f-display);font-size:15px;
+}
+.task-input{
+  display:block;width:100%;min-height:56px;max-height:170px;resize:vertical;
+  padding:10px 14px;border:1px solid var(--c-border);border-radius:2px;background:#fff;
+  color:var(--c-text);font-family:var(--f-hand);font-size:23px;line-height:1.38;
+}
+.task-input::placeholder{font-family:var(--f-body);font-size:14px;color:var(--c-muted);opacity:.7}
+.task-input:focus{outline:2px solid rgba(180,83,9,.18);border-color:var(--c-accent)}
+.remove-task{
+  width:30px;height:30px;margin-top:10px;border:1px solid var(--c-border);border-radius:50%;
+  background:transparent;color:var(--c-muted);cursor:pointer;font-size:20px;line-height:1;
+}
+.remove-task:hover:not(:disabled){border-color:var(--c-red);color:var(--c-red);background:rgba(155,44,44,.05)}
+.remove-task:disabled{opacity:.3;cursor:not-allowed}
+.row-tools{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 0}
+.add-task-btn{padding:7px 14px;border:1px solid var(--c-border);background:transparent;color:var(--c-accent);font-size:13px}
+.add-task-btn:hover:not(:disabled){border-color:var(--c-accent);background:rgba(180,83,9,.07)}
+.row-limit{font-size:12px;color:var(--c-muted)}
+.pane-footer{flex:0 0 auto;padding:16px 22px 18px;border-top:1px dashed var(--c-border);margin-top:14px}
+.pane-actions{display:flex;justify-content:flex-end;gap:10px}
+.ghost-btn{padding:9px 18px;border:1px solid var(--c-border);background:transparent;color:var(--c-accent);font-size:14px}
+.ghost-btn:hover:not(:disabled){border-color:var(--c-accent);background:rgba(180,83,9,.07)}
+.primary-btn{padding:9px 22px;border:1px solid var(--c-accent);background:var(--c-accent);color:#fff;font-size:14px;font-weight:600}
+.primary-btn:hover:not(:disabled){background:var(--c-accent2);border-color:var(--c-accent2)}
+.pane-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--c-muted);text-align:right}
+.date-jump{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 22px;border-bottom:1px dashed var(--c-border);color:var(--c-muted);font-size:13px;
+}
+.date-jump input{
+  min-width:145px;padding:7px 9px;border:1px solid var(--c-border);border-radius:2px;
+  background:#fff;color:var(--c-text);font-size:14px;
+}
+.date-jump input:focus{outline:2px solid rgba(180,83,9,.18);border-color:var(--c-accent)}
+.date-jump input:disabled{opacity:.5;cursor:not-allowed}
+.date-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:8px 14px 16px}
+.date-group-label{padding:8px 8px 2px;color:var(--c-muted);font-size:11px;letter-spacing:.12em}
+.date-item{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border:1px solid transparent;border-radius:3px;background:var(--c-surface-2);
+  color:var(--c-text);text-align:left;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s;
+}
+.date-item:hover:not(:disabled){border-color:var(--c-border);background:#f7eedc}
+.date-item.selected{border-color:var(--c-accent);background:#fbefd8;box-shadow:0 0 0 2px rgba(180,83,9,.06)}
+.date-item:disabled{opacity:.6;cursor:not-allowed}
+.date-main{display:flex;align-items:baseline;gap:7px;min-width:0;flex-wrap:wrap}
+.date-md{font-family:var(--f-display);font-size:19px;line-height:1.25}
+.date-wd{color:var(--c-muted);font-size:12px}
+.date-year{color:var(--c-muted);font-size:11px;opacity:.72}
+.date-today{margin-left:2px;padding:1px 5px;border:1px solid rgba(155,44,44,.35);border-radius:2px;color:var(--c-red);font-size:10px;letter-spacing:.05em}
+.date-badge{flex:0 0 auto;padding:3px 8px;border:1px solid var(--c-border);border-radius:999px;background:#fff;color:var(--c-muted);font-size:11px;white-space:nowrap}
+.date-badge.has-tasks{color:var(--c-accent);border-color:rgba(180,83,9,.3);background:rgba(180,83,9,.07)}
+.list-note,.rows-note{padding:24px 8px;color:var(--c-muted);font-size:13px;line-height:1.7;text-align:center}
+.rows-note{padding:44px 8px}
+
+/* 登录页/会话过期时的登录层 */
+.login-layer{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  padding:24px;overflow:auto;background:
+    radial-gradient(circle at 15% 10%, rgba(180,83,9,.08), transparent 38%),
+    radial-gradient(circle at 88% 92%, rgba(155,44,44,.06), transparent 38%),
+    var(--c-bg);
+}
+.login-shell{width:min(430px,100%);display:flex;flex-direction:column;gap:18px}
+.login-brand{display:flex;align-items:center;gap:14px}
+.login-brand h1{margin:4px 0 0;font-family:var(--f-display);font-size:32px;line-height:1.1}
+.login-brand p{margin:6px 0 0;color:var(--c-muted);font-size:13px;line-height:1.6}
+.login-card{
+  background:var(--c-surface);border:1px solid var(--c-border);border-top:4px solid var(--c-accent);
+  box-shadow:0 24px 70px rgba(41,37,36,.16);padding:24px 26px 20px;
+}
+.login-boot{padding:26px;color:var(--c-muted);font-size:14px;line-height:1.6}
+.login-notice{margin:0 0 4px;color:var(--c-muted);font-size:13px;line-height:1.7}
+.field{display:block;margin-top:15px;color:var(--c-accent2);font-size:14px}
+.field input{
+  display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--c-border);
+  border-radius:2px;background:#fff;color:var(--c-text);font-size:16px;
+}
+.field input:focus{outline:2px solid rgba(180,83,9,.2);border-color:var(--c-accent)}
+.check-row{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--c-muted);font-size:13px;cursor:pointer}
+.check-row input{accent-color:var(--c-accent)}
+.login-error{margin:12px 0 0;color:var(--c-red);font-size:14px;line-height:1.6}
+.login-actions{display:flex;justify-content:flex-end;margin-top:18px}
+.login-actions .primary-btn{min-width:112px}
+.back-link{display:inline-block;margin-top:16px;padding-top:12px;border-top:1px dashed var(--c-border);color:var(--c-muted);font-size:12px;text-decoration:none}
+.back-link:hover{color:var(--c-accent)}
+.login-card button:disabled{cursor:not-allowed;opacity:.55}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;max-width:min(650px,86vw);
+  padding:11px 18px;border-radius:3px;background:rgba(41,37,36,.94);color:#fff;
+  font-size:14px;line-height:1.55;text-align:center;box-shadow:0 10px 28px rgba(41,37,36,.22);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s ease;
+}
+.toast.show{opacity:1;visibility:visible}
+.toast.error{background:rgba(155,44,44,.97)}
+
+@media (max-width:950px){
+  body{overflow:auto;min-height:100vh}
+  .app-shell{height:auto;min-height:100vh;padding:18px 14px 26px}
+  .topbar{align-items:flex-start;flex-wrap:wrap;gap:12px}
+  .brand h1{font-size:25px}
+  .editor-grid{grid-template-columns:1fr;gap:14px}
+  .pane{min-height:0}
+  .tasks-pane{min-height:600px}
+  .dates-pane{max-height:460px}
+  .pane-head{padding:16px 16px 12px}
+  .pane-body{padding:14px 16px 0}
+  .pane-footer{padding:14px 16px 16px}
+  .date-jump{padding:12px 16px}
+  .pane-note{text-align:left}
+}
+</style>
+</head>
+<body>
+  <div class="login-layer" id="loginLayer" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-shell">
+      <div class="login-brand">
+        <div class="seal">早<br>读</div>
+        <div>
+          <span class="eyebrow">晨读时光</span>
+          <h1 id="loginTitle">老师登录</h1>
+          <p>登录后左侧编辑任务、右侧选择日期，按日期保存并布置到大屏。</p>
+        </div>
+      </div>
+      <div class="login-card login-boot" id="loginBoot">正在检查登录状态…</div>
+      <form class="login-card" id="loginForm" autocomplete="off" novalidate hidden>
+        <p class="login-notice" id="loginNotice">请输入管理员私密发放的账号和随机密码。</p>
+        <label class="field">用户名
+          <input id="loginUsername" name="username" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="32" placeholder="管理员分配的用户名">
+        </label>
+        <label class="field">密码
+          <input id="loginPassword" name="password" type="password" autocomplete="off" required maxlength="256" placeholder="管理员私密发放的随机密码">
+        </label>
+        <label class="check-row"><input id="showPassword" type="checkbox"> 显示密码</label>
+        <p class="login-error" id="loginError" role="alert" hidden></p>
+        <div class="login-actions">
+          <button class="primary-btn" id="loginSubmit" type="submit">登录</button>
+        </div>
+        <a class="back-link" href="/">← 返回大屏</a>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <div class="seal">早<br>读</div>
+        <div>
+          <span class="eyebrow">晨读时光</span>
+          <h1>布置早读任务</h1>
+          <p>左侧写任务，右侧选日期。按日期保存后，大屏在当天展示对应任务。</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="teacher-chip" id="teacherChip"></span>
+        <button class="logout-btn" id="logoutBtn" type="button" title="退出登录并返回大屏">退出登录</button>
+      </div>
+    </header>
+
+    <main class="editor-grid">
+      <section class="pane tasks-pane">
+        <div class="pane-head">
+          <div>
+            <span class="eyebrow">早读任务</span>
+            <h2 id="dateTitle">请选择日期</h2>
+          </div>
+          <span class="save-status" id="saveStatus">加载中…</span>
+        </div>
+        <div class="pane-body">
+          <div class="empty-hint" id="emptyHint" hidden>这个日期还没有布置任务。填写下方任务后，点击“保存并布置”。</div>
+          <div class="task-rows" id="taskRows">
+            <div class="rows-note">正在加载日期与任务…</div>
+          </div>
+          <div class="row-tools">
+            <button class="add-task-btn" id="addTaskBtn" type="button">＋ 添加一条</button>
+            <span class="row-limit">每条最多 200 字，每天最多 6 条</span>
+          </div>
+        </div>
+        <div class="pane-footer">
+          <div class="pane-actions">
+            <button class="ghost-btn" id="resetTasksBtn" type="button" title="放弃未保存修改，重新读取当前日期已布置的任务">恢复默认</button>
+            <button class="primary-btn" id="saveTasksBtn" type="button" disabled>保存并布置</button>
+          </div>
+          <p class="pane-note">“恢复默认”会放弃未保存修改，重新读取老师已布置到当前日期的任务。</p>
+        </div>
+      </section>
+
+      <aside class="pane dates-pane">
+        <div class="pane-head">
+          <div>
+            <span class="eyebrow">按日期布置</span>
+            <h2>日期</h2>
+          </div>
+        </div>
+        <div class="date-jump">
+          <label for="datePicker">跳到指定日期</label>
+          <input id="datePicker" type="date">
+        </div>
+        <div class="date-list" id="dateList">
+          <div class="list-note">登录后加载日期…</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================= 基础工具 ================= */
+const $=(id)=>document.getElementById(id);
+const loginLayer=$('loginLayer');
+const loginBoot=$('loginBoot');
+const loginForm=$('loginForm');
+const loginNotice=$('loginNotice');
+const loginUsername=$('loginUsername');
+const loginPassword=$('loginPassword');
+const showPassword=$('showPassword');
+const loginError=$('loginError');
+const loginSubmit=$('loginSubmit');
+const appShell=$('appShell');
+const teacherChip=$('teacherChip');
+const logoutBtn=$('logoutBtn');
+const dateTitle=$('dateTitle');
+const saveStatus=$('saveStatus');
+const emptyHint=$('emptyHint');
+const taskRows=$('taskRows');
+const addTaskBtn=$('addTaskBtn');
+const resetTasksBtn=$('resetTasksBtn');
+const saveTasksBtn=$('saveTasksBtn');
+const datePicker=$('datePicker');
+const dateList=$('dateList');
+const toastEl=$('toast');
+
+const MAX_TASKS=6;
+const MAX_TASK_LENGTH=200;
+const UPCOMING_DAYS=14;
+const TOAST_DURATION=4500;
+const DATE_PATTERN=/^\d{4}-\d{2}-\d{2}$/;
+
+let authenticated=false;
+let teacher=null;
+let sessionExpiresAt=0;
+let sessionTimerId=null;
+let editorInitialized=false;
+let todayDate='';
+let selectedDate=null;
+let savedTasks=[];
+let rows=[];
+let dateCounts=new Map();
+let tasksLoaded=false;
+let isLoadingDate=false;
+let dateRequestId=0;
+let isSaving=false;
+let isResetting=false;
+let isLoggingOut=false;
+let isLeaving=false;
+let loginBusy=false;
+let toastTimerId=null;
+
+function normalizeTaskText(value){
+  return String(value||'').normalize('NFC').trim().replace(/\s+/g,' ');
+}
+function taskCharLength(value){
+  return Array.from(value).length;
+}
+function normalizedContents(list){
+  return list.map(normalizeTaskText).filter(Boolean);
+}
+function blankRows(){
+  return ['','',''];
+}
+function isDirty(){
+  if(!tasksLoaded)return false;
+  const current=normalizedContents(rows);
+  return current.length!==savedTasks.length||current.some((content,index)=>content!==savedTasks[index]);
+}
+function addDays(dateStr,days){
+  const [year,month,day]=dateStr.split('-').map(Number);
+  return new Date(Date.UTC(year,month-1,day+days)).toISOString().slice(0,10);
+}
+function dateObject(dateStr){
+  return new Date(dateStr+'T00:00:00Z');
+}
+function formatFullDate(dateStr){
+  const date=dateObject(dateStr);
+  const weekday=new Intl.DateTimeFormat('zh-CN',{timeZone:'UTC',weekday:'long'}).format(date);
+  return `${date.getUTCFullYear()}年${date.getUTCMonth()+1}月${date.getUTCDate()}日 ${weekday}`;
+}
+function formatMonthDay(dateStr){
+  const formatter=new Intl.DateTimeFormat('zh-CN',{timeZone:'UTC',month:'long',day:'numeric'});
+  return formatter.format(dateObject(dateStr));
+}
+function formatWeekday(dateStr){
+  const formatter=new Intl.DateTimeFormat('zh-CN',{timeZone:'UTC',weekday:'short'});
+  return formatter.format(dateObject(dateStr));
+}
+function showToast(message,isError){
+  clearTimeout(toastTimerId);
+  toastEl.textContent=message;
+  toastEl.classList.toggle('error',Boolean(isError));
+  toastEl.classList.add('show');
+  toastTimerId=setTimeout(()=>toastEl.classList.remove('show'),TOAST_DURATION);
+}
+async function apiRequest(path,options){
+  const opts=options||{};
+  const headers=new Headers(opts.headers||{});
+  if(opts.body!==undefined&&!headers.has('Content-Type'))headers.set('Content-Type','application/json');
+  let response;
+  try{
+    response=await fetch(path,{credentials:'same-origin',...opts,headers});
+  }catch(error){
+    const networkError=new Error('网络连接失败，请检查网络后重试。');
+    networkError.status=0;
+    throw networkError;
+  }
+  const text=await response.text();
+  let data=null;
+  if(text){
+    try{data=JSON.parse(text);}
+    catch(error){
+      if(response.ok){
+        const formatError=new Error('服务器返回格式异常，请稍后重试。');
+        formatError.status=response.status;
+        throw formatError;
+      }
+    }
+  }
+  if(!response.ok){
+    const requestError=new Error((data&&data.error)||'请求失败，请稍后重试。');
+    requestError.status=response.status;
+    requestError.code=data&&data.code;
+    throw requestError;
+  }
+  return data||{};
+}
+
+/* ================= 登录层 ================= */
+function setLoginBusy(busy){
+  loginBusy=busy;
+  loginUsername.disabled=busy;
+  loginPassword.disabled=busy;
+  showPassword.disabled=busy;
+  loginSubmit.disabled=busy;
+  loginSubmit.textContent=busy?'登录中…':'登录';
+}
+function showLoginError(message){
+  loginError.textContent=message;
+  loginError.hidden=false;
+}
+function showLoginLayer(notice){
+  clearTimeout(sessionTimerId);
+  sessionTimerId=null;
+  authenticated=false;
+  loginForm.reset();
+  loginPassword.type='password';
+  loginError.hidden=true;
+  loginNotice.textContent=notice||'请输入管理员私密发放的账号和随机密码。';
+  loginBoot.hidden=true;
+  loginForm.hidden=false;
+  setLoginBusy(false);
+  loginLayer.hidden=false;
+  appShell.inert=true;
+  setTimeout(()=>loginUsername.focus(),0);
+}
+function hideLoginLayer(){
+  loginLayer.hidden=true;
+  appShell.inert=false;
+}
+function setAuth(teacherData,expiresAt){
+  authenticated=true;
+  teacher=teacherData;
+  teacherChip.textContent=teacherData.displayName||teacherData.username||'';
+  applySessionExpiry(expiresAt);
+}
+function clearSessionTimer(){
+  if(sessionTimerId){clearTimeout(sessionTimerId);sessionTimerId=null;}
+}
+function scheduleSessionExpiry(){
+  clearSessionTimer();
+  if(!authenticated||!Number.isFinite(sessionExpiresAt))return;
+  const remaining=sessionExpiresAt-Date.now();
+  sessionTimerId=setTimeout(handleSessionTimeout,Math.max(0,Math.min(remaining,2147483647)));
+}
+function applySessionExpiry(expiresAt){
+  const parsed=Date.parse(expiresAt||'');
+  if(Number.isFinite(parsed)){
+    sessionExpiresAt=parsed;
+    scheduleSessionExpiry();
+  }
+}
+function handleSessionTimeout(){
+  if(!authenticated||isSaving)return;
+  authenticated=false;
+  clearSessionTimer();
+  showLoginLayer('登录已过期。当前未保存的内容仍保留在页面上，请重新登录后继续。');
+  updateEditorUi();
+}
+function handleAuthLost(message){
+  authenticated=false;
+  clearSessionTimer();
+  showLoginLayer(message||'登录已过期，请重新登录后继续。');
+  updateEditorUi();
+}
+function handleLoginSubmit(event){
+  event.preventDefault();
+  if(loginBusy)return;
+  const username=loginUsername.value.trim().toLowerCase();
+  const password=loginPassword.value;
+  if(!username||!password){
+    showLoginError('请输入用户名和密码。');
+    return;
+  }
+  loginError.hidden=true;
+  const wasInitialized=editorInitialized;
+  const previousDate=selectedDate;
+  const previousRows=rows.slice();
+  setLoginBusy(true);
+  (async()=>{
+    let loggedIn=false;
+    try{
+      const data=await apiRequest('/api/auth/login',{method:'POST',body:JSON.stringify({username,password})});
+      if(!data.authenticated||!data.teacher)throw new Error('登录响应异常，请稍后重试。');
+      setAuth(data.teacher,data.expiresAt);
+      loginForm.reset();
+      loginPassword.type='password';
+      setLoginBusy(false);
+      loggedIn=true;
+    }catch(error){
+      if(error.status===401)showLoginError('用户名或密码错误。');
+      else if(error.status===429)showLoginError(error.message||'登录尝试过于频繁，请稍后再试。');
+      else showLoginError(error.message||'登录失败，请稍后重试。');
+    }finally{
+      if(!loggedIn)setLoginBusy(false);
+    }
+    if(!loggedIn)return;
+
+    if(!wasInitialized){
+      await enterEditor();
+      return;
+    }
+    selectedDate=previousDate;
+    rows=previousRows;
+    hideLoginLayer();
+    appShell.hidden=false;
+    renderTaskRows();
+    updateEditorUi();
+    showToast('已重新登录。未保存的内容仍在，可以继续保存。');
+  })();
+}
+
+/* ================= 编辑页初始化与日期 ================= */
+async function enterEditor(){
+  appShell.hidden=false;
+  hideLoginLayer();
+  if(editorInitialized){updateEditorUi();return;}
+  try{
+    await initializeEditorData();
+    editorInitialized=true;
+    updateEditorUi();
+  }catch(error){
+    if(error.status===401){
+      handleAuthLost('登录已过期，请重新登录。');
+      return;
+    }
+    showToast(error.message||'编辑页数据加载失败，请刷新页面后重试。',true);
+    updateEditorUi();
+  }
+}
+async function initializeEditorData(){
+  dateList.replaceChildren(createNote('正在加载日期…'));
+  datePicker.value='';
+  const data=await apiRequest('/api/task-dates',{method:'GET'});
+  if(!data.today||!Array.isArray(data.dates))throw new Error('日期数据格式异常。');
+  todayDate=data.today;
+  dateCounts=new Map(data.dates.map(item=>[item.date,Number(item.count)||0]));
+  applySessionExpiry(data.expiresAt);
+  selectedDate=null;
+  tasksLoaded=false;
+  dateTitle.textContent='请选择日期';
+  editorInitialized=true;
+  renderDateList();
+  const loaded=await loadDate(todayDate,{force:true,silent:true});
+  if(!loaded)throw new Error('今天的任务加载失败，请刷新页面后重试。');
+}
+function createNote(message){
+  const div=document.createElement('div');
+  div.className='list-note';
+  div.textContent=message;
+  return div;
+}
+function dateBadge(count){
+  const badge=document.createElement('span');
+  badge.className='date-badge'+(count>0?' has-tasks':'');
+  badge.textContent=count>0?count+' 条':'未布置';
+  return badge;
+}
+function createDateItem(date){
+  const count=dateCounts.get(date)||0;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='date-item';
+  button.dataset.date=date;
+  button.disabled=isSaving||isResetting||isLoggingOut||!authenticated;
+  if(date===selectedDate)button.classList.add('selected');
+
+  const main=document.createElement('span');
+  main.className='date-main';
+  const monthDay=document.createElement('span');
+  monthDay.className='date-md';
+  monthDay.textContent=formatMonthDay(date);
+  const weekday=document.createElement('span');
+  weekday.className='date-wd';
+  weekday.textContent=formatWeekday(date);
+  const year=document.createElement('span');
+  year.className='date-year';
+  year.textContent=String(dateObject(date).getUTCFullYear());
+  main.append(monthDay,weekday,year);
+  if(date===todayDate){
+    const today=document.createElement('span');
+    today.className='date-today';
+    today.textContent='今天';
+    main.appendChild(today);
+  }
+  button.append(main,dateBadge(count));
+  return button;
+}
+function renderDateList(){
+  if(!todayDate){
+    dateList.replaceChildren(createNote('登录后加载日期…'));
+    return;
+  }
+  const upcoming=[];
+  for(let i=0;i<UPCOMING_DAYS;i+=1)upcoming.push(addDays(todayDate,i));
+  const extra=[...dateCounts.keys()].filter(date=>!upcoming.includes(date));
+  if(selectedDate&&!upcoming.includes(selectedDate)&&!extra.includes(selectedDate))extra.push(selectedDate);
+  extra.sort();
+  const fragment=document.createDocumentFragment();
+  const addGroup=(label,dates)=>{
+    if(dates.length===0)return;
+    const heading=document.createElement('div');
+    heading.className='date-group-label';
+    heading.textContent=label;
+    fragment.appendChild(heading);
+    dates.forEach(date=>fragment.appendChild(createDateItem(date)));
+  };
+  addGroup('今天起 '+UPCOMING_DAYS+' 天',upcoming);
+  addGroup('其他日期',extra);
+  dateList.replaceChildren(fragment);
+  datePicker.value=selectedDate||'';
+  datePicker.disabled=!authenticated||!editorInitialized||isSaving||isResetting||isLoggingOut;
+}
+
+async function loadDate(date,options){
+  const opts=options||{};
+  if(!DATE_PATTERN.test(date||'')){
+    if(!opts.silent)showToast('日期格式不正确。',true);
+    datePicker.value=selectedDate||todayDate||'';
+    return false;
+  }
+  if(!opts.force&&date===selectedDate){
+    datePicker.value=date;
+    return true;
+  }
+  if(!opts.force&&isDirty()&&!window.confirm('当前日期有未保存的修改，切换日期会丢弃这些修改。确定继续吗？')){
+    datePicker.value=selectedDate||todayDate||'';
+    return false;
+  }
+  if(isSaving||isResetting||isLoggingOut||isLoadingDate){
+    datePicker.value=selectedDate||todayDate||'';
+    return false;
+  }
+  const previousDate=selectedDate;
+  isLoadingDate=true;
+  dateTitle.textContent='正在加载 '+formatFullDate(date)+'…';
+  renderTaskRows();
+  updateEditorUi();
+  const requestId=++dateRequestId;
+  try{
+    const data=await apiRequest(`/api/tasks?date=${encodeURIComponent(date)}`,{method:'GET'});
+    if(requestId!==dateRequestId)return false;
+    if(!Array.isArray(data.tasks))throw new Error('任务数据格式异常。');
+    isLoadingDate=false;
+    selectedDate=date;
+    savedTasks=data.tasks.map(task=>normalizeTaskText(task.content));
+    rows=savedTasks.length?savedTasks.slice():blankRows();
+    tasksLoaded=true;
+    datePicker.value=date;
+    dateTitle.textContent=formatFullDate(date)+(date===todayDate?' · 今天':'');
+    renderTaskRows();
+    renderDateList();
+    updateEditorUi();
+    return true;
+  }catch(error){
+    isLoadingDate=false;
+    datePicker.value=previousDate||'';
+    dateTitle.textContent=previousDate?formatFullDate(previousDate)+(previousDate===todayDate?' · 今天':''):'请选择日期';
+    renderTaskRows();
+    if(!opts.silent)showToast('任务加载失败，请稍后重试。',true);
+    updateEditorUi();
+    return false;
+  }
+}
+
+/* ================= 任务编辑 ================= */
+function renderTaskRows(){
+  taskRows.replaceChildren();
+  if(isLoadingDate){
+    const note=document.createElement('div');
+    note.className='rows-note';
+    note.textContent='正在加载该日期的任务…';
+    taskRows.appendChild(note);
+    return;
+  }
+  if(!tasksLoaded){
+    const note=document.createElement('div');
+    note.className='rows-note';
+    note.textContent='请选择日期以查看任务。';
+    taskRows.appendChild(note);
+    return;
+  }
+  rows.forEach((content,index)=>{
+    const row=document.createElement('div');
+    row.className='task-row';
+
+    const num=document.createElement('span');
+    num.className='task-num';
+    num.textContent=String(index+1);
+
+    const textarea=document.createElement('textarea');
+    textarea.className='task-input';
+    textarea.rows=2;
+    textarea.maxLength=MAX_TASK_LENGTH;
+    textarea.dataset.index=String(index);
+    textarea.value=content;
+    textarea.placeholder='输入第 '+(index+1)+' 条早读任务';
+    textarea.setAttribute('aria-label','第 '+(index+1)+' 条早读任务');
+
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.className='remove-task';
+    remove.dataset.remove=String(index);
+    remove.title=rows.length>1?'删除这条任务':'至少保留一条任务';
+    remove.setAttribute('aria-label','删除第 '+(index+1)+' 条任务');
+    remove.textContent='×';
+    remove.disabled=rows.length<=1;
+
+    row.append(num,textarea,remove);
+    taskRows.appendChild(row);
+  });
+}
+function updateEditorUi(){
+  const dirty=tasksLoaded&&isDirty();
+  const locked=!authenticated||isSaving||isResetting||isLoggingOut||isLoadingDate;
+  saveTasksBtn.disabled=!authenticated||!tasksLoaded||!dirty||locked;
+  resetTasksBtn.disabled=!authenticated||!tasksLoaded||locked;
+  addTaskBtn.disabled=!authenticated||!tasksLoaded||locked||rows.length>=MAX_TASKS;
+  datePicker.disabled=!authenticated||!editorInitialized||locked;
+  logoutBtn.disabled=isSaving||isResetting||isLoggingOut||loginBusy;
+  dateList.querySelectorAll('.date-item').forEach(button=>{button.disabled=!authenticated||isSaving||isResetting||isLoggingOut||isLoadingDate;});
+  emptyHint.hidden=isLoadingDate||!tasksLoaded||savedTasks.length>0;
+  if(isLoadingDate)saveStatus.textContent='加载中…';
+  else if(!tasksLoaded)saveStatus.textContent='加载中…';
+  else if(isSaving)saveStatus.textContent='保存中…';
+  else if(dirty)saveStatus.textContent='有未保存修改';
+  else saveStatus.textContent=savedTasks.length===0?'未布置':'已保存';
+  saveStatus.classList.toggle('dirty',Boolean(dirty)&&!isSaving&&!isLoadingDate);
+}
+async function handleSaveTasks(){
+  if(!authenticated){handleAuthLost('请先重新登录。');return;}
+  if(isSaving||isResetting||isLoggingOut||!tasksLoaded||!selectedDate)return;
+  const contents=normalizedContents(rows);
+  if(contents.length===0){
+    showToast('请至少填写一条任务，再保存并布置。',true);
+    return;
+  }
+  if(contents.some(content=>taskCharLength(content)>MAX_TASK_LENGTH)){
+    showToast('每条任务不能超过 '+MAX_TASK_LENGTH+' 个字符。',true);
+    return;
+  }
+  isSaving=true;
+  updateEditorUi();
+  try{
+    const data=await apiRequest('/api/tasks',{
+      method:'PUT',
+      body:JSON.stringify({date:selectedDate,tasks:contents.map(content=>({content}))})
+    });
+    if(!Array.isArray(data.tasks))throw new Error('任务数据格式异常。');
+    savedTasks=data.tasks.map(task=>normalizeTaskText(task.content));
+    rows=savedTasks.length?savedTasks.slice():blankRows();
+    tasksLoaded=true;
+    dateCounts.set(selectedDate,savedTasks.length);
+    applySessionExpiry(data.expiresAt);
+    renderTaskRows();
+    renderDateList();
+    updateEditorUi();
+    showToast('已保存并布置到 '+formatFullDate(selectedDate)+'。');
+  }catch(error){
+    if(error.status===401){
+      handleAuthLost('登录已过期。未保存的修改仍在页面上，请重新登录后再保存。');
+    }else{
+      showToast(error.message||'保存失败，请稍后重试。',true);
+    }
+  }finally{
+    isSaving=false;
+    updateEditorUi();
+  }
+}
+async function handleResetTasks(){
+  if(!authenticated){handleAuthLost('请先重新登录。');return;}
+  if(isSaving||isResetting||isLoggingOut||!tasksLoaded||!selectedDate)return;
+  if(isDirty()&&!window.confirm('放弃未保存的修改，恢复为当前日期已保存的任务吗？'))return;
+  isResetting=true;
+  updateEditorUi();
+  try{
+    const data=await apiRequest(`/api/tasks?date=${encodeURIComponent(selectedDate)}`,{method:'GET'});
+    if(!Array.isArray(data.tasks))throw new Error('任务数据格式异常。');
+    savedTasks=data.tasks.map(task=>normalizeTaskText(task.content));
+    rows=savedTasks.length?savedTasks.slice():blankRows();
+    tasksLoaded=true;
+    dateCounts.set(selectedDate,savedTasks.length);
+    renderTaskRows();
+    renderDateList();
+    updateEditorUi();
+    showToast('已恢复为当前日期已保存的任务。');
+  }catch(error){
+    showToast(error.message||'恢复默认失败，请稍后重试。',true);
+  }finally{
+    isResetting=false;
+    updateEditorUi();
+  }
+}
+async function handleLogout(){
+  if(isSaving||isResetting||isLoggingOut)return;
+  if(isDirty()&&!window.confirm('有未保存的修改，确定退出登录吗？'))return;
+  isLoggingOut=true;
+  updateEditorUi();
+  try{
+    await apiRequest('/api/auth/logout',{method:'POST'});
+    isLeaving=true;
+    window.location.href='/';
+  }catch(error){
+    showToast(error.message||'退出登录失败，请检查网络后重试。',true);
+    isLoggingOut=false;
+    updateEditorUi();
+  }
+}
+
+/* ================= 事件 ================= */
+loginForm.addEventListener('submit',handleLoginSubmit);
+loginUsername.addEventListener('input',()=>{loginError.hidden=true;});
+loginPassword.addEventListener('input',()=>{loginError.hidden=true;});
+showPassword.addEventListener('change',()=>{
+  loginPassword.type=showPassword.checked?'text':'password';
+  loginPassword.focus();
+});
+dateList.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-date]');
+  if(!button||button.disabled)return;
+  loadDate(button.dataset.date);
+});
+datePicker.addEventListener('change',()=>{
+  if(datePicker.value)loadDate(datePicker.value);
+});
+taskRows.addEventListener('input',event=>{
+  const textarea=event.target.closest('textarea[data-index]');
+  if(!textarea)return;
+  rows[Number(textarea.dataset.index)]=textarea.value;
+  updateEditorUi();
+});
+taskRows.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-remove]');
+  if(!button||button.disabled)return;
+  const index=Number(button.dataset.remove);
+  if(rows.length<=1)return;
+  rows.splice(index,1);
+  renderTaskRows();
+  updateEditorUi();
+});
+addTaskBtn.addEventListener('click',()=>{
+  if(rows.length>=MAX_TASKS||isSaving||isResetting)return;
+  rows.push('');
+  renderTaskRows();
+  updateEditorUi();
+  const inputs=taskRows.querySelectorAll('textarea');
+  if(inputs.length)inputs[inputs.length-1].focus();
+});
+saveTasksBtn.addEventListener('click',handleSaveTasks);
+resetTasksBtn.addEventListener('click',handleResetTasks);
+logoutBtn.addEventListener('click',handleLogout);
+window.addEventListener('beforeunload',event=>{
+  if(isDirty()&&!isLeaving){
+    event.preventDefault();
+    event.returnValue='';
+  }
+});
+
+/* 已有有效会话时直接进入编辑页；退出登录后 Cookie 失效，会重新显示登录页。 */
+(async function bootstrapSession(){
+  try{
+    const data=await apiRequest('/api/auth/session',{method:'GET'});
+    if(data.authenticated&&data.teacher){
+      setAuth(data.teacher,data.expiresAt);
+      await enterEditor();
+      return;
+    }
+    showLoginLayer('登录后按日期布置早读任务。');
+  }catch(error){
+    showLoginLayer(error.status===503?error.message:'无法连接服务器，请稍后重试。');
+  }
+})();
+</script>
+</body>
+</html>

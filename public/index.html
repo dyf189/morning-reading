@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>晨读时光 · 高中早读课件（单页版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ 主题：暖米纸感 × 手写 ============ */
+:root{
+  --c-bg:#F7F3EA;
+  --c-surface:#FFFDF6;
+  --c-surface-2:#F3EBD8;
+  --c-border:rgba(120,100,70,.18);
+  --c-accent:#B45309;
+  --c-accent2:#854F0B;
+  --c-red:#9B2C2C;
+  --c-text:#292524;
+  --c-muted:#78716C;
+
+  --f-display:'ZCOOL XiaoWei','STKaiti','KaiTi',serif;
+  --f-hand:'Ma Shan Zheng','STKaiti','KaiTi','楷体',cursive;
+  --f-body:'Noto Serif SC','SimSun','宋体',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{
+  font-family:var(--f-body);color:var(--c-text);background:var(--c-bg);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+/* 视口安全的 16:9 舞台，投屏比例恒定 */
+.stage{
+  position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);
+  overflow:hidden;background:var(--c-bg);
+}
+.paper-noise{
+  position:absolute;inset:0;pointer-events:none;opacity:.38;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22/></filter><rect width=%22120%22 height=%22120%22 filter=%22url(%23n)%22 opacity=%220.06%22/></svg>');
+}
+
+/* ============ 通用 ============ */
+.h1{font-family:var(--f-display);font-size:2.15vw;line-height:1.2;font-weight:700;letter-spacing:.04em}
+.h2{font-family:var(--f-display);font-size:1.5vw;line-height:1.3;font-weight:700;color:var(--c-text)}
+.mini-btn{
+  font-family:var(--f-body);font-size:.82vw;color:var(--c-accent);background:transparent;
+  border:1px solid var(--c-border);border-radius:2px;padding:.32vw .8vw;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.mini-btn:hover{background:var(--c-accent);color:#fff;border-color:var(--c-accent)}
+.mini-btn.on{background:var(--c-red);color:#fff;border-color:var(--c-red)}
+.mini-btn:disabled{opacity:.42;cursor:not-allowed}
+.mini-btn:disabled:hover{background:transparent;color:var(--c-accent);border-color:var(--c-border)}
+
+/* ============ 早读主界面 ============ */
+.dash{position:relative;z-index:2;height:100%;padding:2.8% 3.4% 2.2%;display:flex;flex-direction:column;gap:1.2%}
+.dash-header{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:1vw}
+.brand .seal{
+  font-family:var(--f-hand);color:#fff;background:var(--c-red);
+  width:3.3vw;height:3.3vw;display:flex;align-items:center;justify-content:center;
+  font-size:1.6vw;line-height:1.05;text-align:center;border-radius:2px;
+  box-shadow:0 .4vw 1.2vw rgba(155,44,44,.22);letter-spacing:.05em;
+}
+.brand .motto{font-size:.85vw;color:var(--c-muted);letter-spacing:.08em;margin-top:.2vw}
+.datetime{text-align:right}
+.datetime .date-line{font-family:var(--f-hand);font-size:1.6vw;color:var(--c-accent2);line-height:1.2}
+.datetime .clock{font-family:var(--f-display);font-size:1.05vw;color:var(--c-muted);letter-spacing:.12em;margin-top:.2vw}
+
+.main-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.05fr .95fr;gap:1.6vw}
+.panel{
+  background:var(--c-surface);border:1px solid var(--c-border);border-radius:2px;
+  padding:1.2vw 1.35vw;display:flex;flex-direction:column;min-height:0;
+  box-shadow:0 .5vw 1.6vw rgba(120,100,70,.06);
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;padding-bottom:.7vw;border-bottom:1px dashed var(--c-border)}
+
+/* 左侧：任务区 2/3，金句区 1/3 */
+.task-list{
+  list-style:none;flex:2 1 0;min-height:0;padding:.5vw 0 .3vw;
+  display:flex;flex-direction:column;justify-content:safe center;gap:1.05vw;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+}
+.task-list li{display:flex;align-items:flex-start;gap:1vw;font-family:var(--f-hand);font-size:1.95vw;color:var(--c-text);line-height:1.32}
+.task-list li .num{
+  flex:0 0 auto;width:2.2vw;height:2.2vw;border-radius:50%;border:1px solid var(--c-accent);
+  color:var(--c-accent);font-family:var(--f-display);font-size:1.05vw;
+  display:flex;align-items:center;justify-content:center;margin-top:.15vw;
+}
+.task-list li .txt{
+  flex:1;min-width:0;width:100%;display:block;resize:none;overflow:hidden;
+  border:1px solid transparent;border-radius:3px;background:transparent;color:inherit;
+  font:inherit;line-height:inherit;letter-spacing:inherit;padding:.1vw .4vw;margin:0;
+  transition:border-color .18s,background .18s,box-shadow .18s;
+}
+.task-list li .txt:hover{border-color:var(--c-border);background:rgba(255,253,246,.65)}
+.task-list li .txt:focus{outline:none;border-color:var(--c-accent);background:#fff;box-shadow:0 0 0 2px rgba(180,83,9,.1)}
+.task-list li.task-empty{justify-content:center;font-size:1.35vw;color:var(--c-muted);font-family:var(--f-body)}
+.task-actions{display:flex;align-items:center;gap:.55vw}
+.task-edit-hint{font-size:.78vw;color:var(--c-red);letter-spacing:.04em;white-space:nowrap}
+
+.quote-card{
+  flex:1 1 0;min-height:0;margin-top:.3vw;position:relative;background:var(--c-surface-2);
+  border-left:3px solid var(--c-red);padding:.9vw 1.2vw;display:flex;flex-direction:column;overflow:hidden;
+}
+.quote-mark{position:absolute;right:.6vw;top:-.8vw;font-family:var(--f-display);font-size:5.5vw;color:rgba(155,44,44,.09);line-height:1;pointer-events:none}
+.quote-label{font-size:.75vw;letter-spacing:.22em;color:var(--c-red);font-weight:600;flex:0 0 auto}
+.quote-text{
+  font-family:var(--f-hand);font-size:1.5vw;line-height:1.5;color:var(--c-text);
+  margin:.4vw 0;flex:1;display:flex;align-items:center;
+}
+.quote-foot{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto}
+.quote-source{font-size:.8vw;color:var(--c-muted);letter-spacing:.08em}
+
+/* 右侧：声浪球 */
+.voice-panel{--lv-color:var(--c-accent)}
+.orb-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
+.orb-start{
+  position:relative;z-index:3;display:flex;align-items:center;justify-content:center;
+  width:clamp(96px,8.6vw,180px);height:clamp(96px,8.6vw,180px);border-radius:50%;
+  border:1px solid rgba(180,83,9,.5);cursor:pointer;color:#fff;
+  background:radial-gradient(circle at 34% 30%,#FFF3DA 0%,#D97706 58%,#9A4A08 100%);
+  font-family:var(--f-display);font-size:clamp(20px,1.85vw,36px);font-weight:700;
+  letter-spacing:.18em;text-indent:.18em;
+  box-shadow:inset 0 -.8vw 1.8vw rgba(0,0,0,.14),0 1vw 2.6vw rgba(180,83,9,.28);
+  transition:transform .2s ease,filter .2s ease;animation:startPulse 2.6s ease-in-out infinite;
+}
+.orb-start:hover:not(:disabled){transform:scale(1.05);animation-play-state:paused}
+.orb-start:active:not(:disabled){transform:scale(.98)}
+.orb-start:focus-visible{outline:3px solid rgba(180,83,9,.4);outline-offset:4px}
+.orb-start:disabled{opacity:.7;cursor:wait;animation:none}
+@keyframes startPulse{
+  0%,100%{box-shadow:inset 0 -.8vw 1.8vw rgba(0,0,0,.14),0 1vw 2.6vw rgba(180,83,9,.26),0 0 0 0 rgba(180,83,9,.18)}
+  50%{box-shadow:inset 0 -.8vw 1.8vw rgba(0,0,0,.14),0 1vw 2.6vw rgba(180,83,9,.34),0 0 0 .9vw rgba(180,83,9,0)}
+}
+.rings{position:absolute;left:50%;top:50%;width:1px;height:1px;pointer-events:none;transform:translate(-50%,-50%)}
+.ring{position:absolute;left:0;top:0;border:1px solid var(--lv-color);border-radius:50%;transform:translate(-50%,-50%);animation:ripple 2.8s ease-out infinite}
+.ring.r2{animation-delay:.93s}
+.ring.r3{animation-delay:1.86s}
+@keyframes ripple{0%{width:7vw;height:7vw;opacity:.75}100%{width:26vw;height:26vw;opacity:0}}
+.orb-glow{
+  position:absolute;width:15vw;height:15vw;border-radius:50%;
+  background:radial-gradient(circle,var(--lv-color) 0%,rgba(180,83,9,0) 70%);
+  opacity:.28;pointer-events:none;transition:opacity .08s linear;
+}
+.orb-core{
+  position:relative;width:10.8vw;height:10.8vw;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#FFF1D6 0%,var(--lv-color) 72%);
+  box-shadow:inset 0 -1vw 2vw rgba(0,0,0,.12),0 1vw 2.6vw rgba(180,83,9,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;
+  transition:transform .08s linear;will-change:transform;
+}
+.orb-core::after{content:'';position:absolute;inset:4%;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+.orb-label{font-size:.78vw;letter-spacing:.24em;opacity:.85}
+.orb-value{font-family:var(--f-display);font-size:4.2vw;font-weight:700;line-height:1.08;text-shadow:0 2px 8px rgba(0,0,0,.18)}
+.orb-unit{font-size:.85vw;letter-spacing:.1em;opacity:.9}
+.orb-sub{font-size:.68vw;opacity:.7;margin-top:.2vw}
+
+.freq-bars{flex:0 0 auto;height:3.4vw;display:flex;align-items:flex-end;justify-content:center;gap:.22vw;padding:0 1vw;overflow:hidden}
+.bar{width:.62vw;min-height:2px;height:2px;border-radius:2px 2px 0 0;background:linear-gradient(to top,var(--lv-color),#E7B56B);opacity:.85;transition:height .07s linear}
+.voice-status{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:.6vw;font-size:.95vw;color:var(--c-muted);padding-top:.35vw}
+.status-dot{width:.65vw;height:.65vw;border-radius:50%;background:var(--lv-color);box-shadow:0 0 0 .3vw rgba(180,83,9,.12)}
+.voice-status .peak{font-size:.82vw;color:var(--c-accent2);margin-left:.8vw;border-left:1px solid var(--c-border);padding-left:.8vw}
+.voice-tip{flex:0 0 auto;text-align:center;font-size:.82vw;color:var(--c-accent2);margin-top:.2vw;opacity:.8}
+
+/* 底部 */
+.dash-footer{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--c-border);padding-top:.7vw}
+.timer-box{display:flex;align-items:center;gap:.7vw}
+.timer-label{font-size:.9vw;color:var(--c-muted);letter-spacing:.1em}
+.timer-value{font-family:var(--f-display);font-size:1.7vw;color:var(--c-accent);font-weight:700;letter-spacing:.06em;min-width:6.5vw}
+.footer-side{display:flex;align-items:center;justify-content:flex-end;gap:1vw;min-width:0}
+.footer-hint{font-size:.8vw;color:var(--c-muted);opacity:.85;text-align:right;line-height:1.5;max-width:38vw}
+
+/* 右下角：设置占位 + 进入老师登录/布置页面的图标。 */
+.corner-actions{display:flex;align-items:center;gap:.45vw;flex:0 0 auto}
+.corner-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:clamp(34px,2.35vw,46px);height:clamp(34px,2.35vw,46px);padding:0;
+  border:1px solid var(--c-border);border-radius:50%;background:var(--c-surface);
+  color:var(--c-accent);cursor:pointer;font-family:var(--f-body);text-decoration:none;
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
+}
+.corner-btn svg{display:block;flex:0 0 auto;width:clamp(16px,1.1vw,21px);height:clamp(16px,1.1vw,21px)}
+.corner-btn:hover{border-color:var(--c-accent);background:rgba(180,83,9,.08);color:var(--c-accent2)}
+.corner-btn:focus-visible{outline:2px solid rgba(180,83,9,.45);outline-offset:2px}
+.corner-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ============ 设置弹层 ============ */
+.settings-overlay{
+  position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+  padding:2vw;background:rgba(41,37,36,.38);backdrop-filter:blur(2px);
+}
+.settings-modal{
+  width:clamp(340px,50vw,960px);max-height:90%;overflow:hidden;display:flex;flex-direction:column;
+  background:var(--c-surface);border:1px solid var(--c-border);border-radius:4px;
+  box-shadow:0 1.6vw 4vw rgba(41,37,36,.28);
+}
+.settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1vw;padding:1.3vw 1.5vw 1vw;border-bottom:1px dashed var(--c-border)}
+.settings-eyebrow{display:block;font-size:clamp(10px,.72vw,13px);letter-spacing:.22em;color:var(--c-red);font-weight:600}
+.settings-title{margin:.3vw 0 0;font-family:var(--f-display);font-size:clamp(20px,1.65vw,30px);line-height:1.2;font-weight:700}
+.settings-close{
+  flex:0 0 auto;width:clamp(28px,2.1vw,38px);height:clamp(28px,2.1vw,38px);min-width:28px;min-height:28px;padding:0;
+  border:1px solid var(--c-border);border-radius:50%;background:transparent;color:var(--c-muted);
+  font-family:var(--f-body);font-size:clamp(16px,1.25vw,22px);line-height:1;cursor:pointer;transition:background .18s,border-color .18s,color .18s;
+}
+.settings-close:hover{border-color:var(--c-red);color:var(--c-red);background:rgba(155,44,44,.05)}
+.settings-body{display:grid;grid-template-columns:clamp(96px,9vw,170px) minmax(0,1fr);min-height:0;flex:1;overflow:auto}
+.settings-nav{padding:1.1vw .8vw;border-right:1px dashed var(--c-border);background:var(--c-surface-2)}
+.settings-nav-item{
+  display:block;width:100%;padding:.55vw .7vw;border:1px solid transparent;border-radius:2px;text-align:left;
+  background:transparent;color:var(--c-accent2);font-family:var(--f-body);font-size:clamp(12px,.92vw,17px);cursor:pointer;
+}
+.settings-nav-item.active{border-color:var(--c-accent);background:#fbefd8;color:var(--c-text);font-weight:600;box-shadow:0 0 0 2px rgba(180,83,9,.06)}
+.settings-content{padding:1.3vw 1.5vw 1.2vw;min-width:0}
+.settings-section-head h3{margin:0;font-family:var(--f-display);font-size:clamp(16px,1.25vw,22px);line-height:1.25}
+.settings-section-head p{margin:.4vw 0 0;font-size:clamp(11px,.8vw,14px);line-height:1.6;color:var(--c-muted)}
+.setting-item{
+  display:flex;align-items:center;justify-content:space-between;gap:1.2vw;margin-top:1.1vw;padding:1vw 1.1vw;
+  border:1px solid var(--c-border);border-radius:3px;background:#fff;
+}
+.setting-info{min-width:0}
+.setting-label{display:block;font-size:clamp(13px,.95vw,17px);font-weight:600;color:var(--c-text);cursor:pointer}
+.setting-desc{margin:.3vw 0 0;font-size:clamp(11px,.76vw,14px);line-height:1.6;color:var(--c-muted)}
+.setting-select{
+  flex:0 0 auto;min-width:8.5vw;padding:.5vw .7vw;border:1px solid var(--c-border);border-radius:2px;
+  background:var(--c-surface);color:var(--c-text);font-family:var(--f-body);font-size:clamp(12px,.88vw,16px);cursor:pointer;
+}
+.setting-select:focus{outline:2px solid rgba(180,83,9,.2);border-color:var(--c-accent)}
+.setting-status{min-height:1.1vw;margin:.7vw 0 0;font-size:clamp(11px,.76vw,14px);line-height:1.5;color:var(--c-accent2)}
+.settings-foot{display:flex;align-items:center;justify-content:space-between;gap:1vw;padding:1vw 1.5vw;border-top:1px dashed var(--c-border)}
+.settings-note{font-size:clamp(11px,.74vw,13px);line-height:1.5;color:var(--c-muted)}
+.settings-foot .mini-btn{font-size:clamp(12px,.82vw,15px);padding:.4vw .9vw}
+.settings-close:focus-visible,.settings-nav-item:focus-visible{outline:2px solid rgba(180,83,9,.45);outline-offset:2px}
+
+/* ============ 提示 ============ */
+.toast{
+  position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:40;max-width:76%;
+  padding:10px 16px;border-radius:3px;background:rgba(41,37,36,.93);color:#fff;
+  font-family:var(--f-body);font-size:clamp(13px,.86vw,16px);line-height:1.5;text-align:center;
+  box-shadow:0 8px 24px rgba(41,37,36,.2);opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .18s ease,visibility .18s ease;
+}
+.toast.show{opacity:1;visibility:visible}
+.toast.error{background:rgba(155,44,44,.96)}
+
+@media print{
+  html,body{height:auto;overflow:visible;display:block}
+  .stage{width:297mm;height:167.0625mm;page-break-after:always;break-after:page}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="paper-noise"></div>
+  <div class="dash">
+    <header class="dash-header">
+      <div class="brand">
+        <div class="seal">早<br>读</div>
+        <div>
+          <h1 class="h1">今日早读</h1>
+          <p class="motto">读书百遍，其义自见</p>
+        </div>
+      </div>
+      <div class="datetime">
+        <div class="date-line" id="dateLine">—</div>
+        <div class="clock" id="clock">--:--:--</div>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- 左：任务（2/3）+ 金句（1/3） -->
+      <div class="panel task-panel" id="taskPanel">
+        <div class="panel-head">
+          <h2 class="h2">今日早读任务</h2>
+          <div class="task-actions">
+            <span class="task-edit-hint" id="taskEditHint" hidden>已临时修改</span>
+            <button class="mini-btn" id="resetTasksBtn" type="button" title="重新载入老师今天已布置的任务">恢复默认</button>
+          </div>
+        </div>
+        <ul class="task-list" id="taskList">
+          <li class="task-empty">正在加载今日任务…</li>
+        </ul>
+
+        <div class="quote-card">
+          <div class="quote-mark">“</div>
+          <div class="quote-label">每 日 金 句 · 今 日 鼓 励</div>
+          <p class="quote-text" id="quoteText">—</p>
+          <div class="quote-foot">
+            <span class="quote-source" id="quoteSource">人民日报 · 夜读</span>
+            <button class="mini-btn" id="quoteNextBtn">换一句</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：声浪球 -->
+      <div class="panel voice-panel idle" id="voicePanel">
+        <div class="panel-head">
+          <h2 class="h2">早读音量监测</h2>
+          <div>
+            <button class="mini-btn" id="demoBtn">演示模式</button>
+          </div>
+        </div>
+        <div class="orb-stage" id="orbStage">
+          <div class="rings" id="rings" hidden>
+            <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+          </div>
+          <div class="orb-glow" id="orbGlow" hidden></div>
+          <div class="orb-core" id="orbCore" hidden>
+            <span class="orb-label">当前音量</span>
+            <span class="orb-value" id="orbValue">0</span>
+            <span class="orb-unit">dB</span>
+            <span class="orb-sub">估算声压级</span>
+          </div>
+          <button class="orb-start" id="startBtn" type="button">开始</button>
+        </div>
+        <div class="freq-bars" id="freqBars"></div>
+        <div class="voice-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">点击「开始」授权麦克风，开始音量检测</span>
+          <span class="peak" id="peakText">峰值 0 dB</span>
+        </div>
+        <p class="voice-tip">大声朗读，让声音被看见</p>
+      </div>
+    </div>
+
+    <footer class="dash-footer">
+      <div class="timer-box">
+        <span class="timer-label">早读计时</span>
+        <span class="timer-value" id="timerValue">00:00</span>
+        <button class="mini-btn" id="timerBtn">开始</button>
+        <button class="mini-btn" id="timerResetBtn">重置</button>
+      </div>
+      <div class="footer-side">
+        <div class="footer-hint">大屏展示中 · 任务文字可临时修改，点右下角登录布置任务</div>
+        <div class="corner-actions">
+          <button class="corner-btn" id="settingsBtn" type="button" aria-label="打开设置" title="打开设置" aria-haspopup="dialog" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.1"></circle>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.35.36.68.6 1 .3.25.7.4 1.1.4H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.6z"></path>
+            </svg>
+          </button>
+          <a class="corner-btn" id="loginLink" href="/edit" aria-label="老师登录并布置任务" title="老师登录并布置任务">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <path d="M10 17l5-5-5-5"></path>
+              <path d="M15 12H3"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="settings-overlay" id="settingsOverlay" hidden>
+    <div class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="settings-head">
+        <div>
+          <span class="settings-eyebrow">大屏设置</span>
+          <h2 class="settings-title" id="settingsTitle">设置</h2>
+        </div>
+        <button class="settings-close" id="settingsCloseBtn" type="button" aria-label="关闭设置">×</button>
+      </header>
+      <div class="settings-body">
+        <nav class="settings-nav" aria-label="设置分类">
+          <button class="settings-nav-item active" type="button" aria-current="page">个性化</button>
+        </nav>
+        <section class="settings-content">
+          <div class="settings-section-head">
+            <h3>个性化</h3>
+            <p>调整大屏的展示内容，修改后自动保存在本机浏览器 Cookie 中。</p>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <label class="setting-label" for="quoteSourceSelect">每日金句来源设置</label>
+              <p class="setting-desc">选择“每日金句”栏的来源。人民日报：使用内置金句；一言API：联网获取一言金句；混合：两者交替展示，一言不可用时自动回退到人民日报。</p>
+            </div>
+            <select class="setting-select" id="quoteSourceSelect">
+              <option value="hitokoto">一言API</option>
+              <option value="renmin" selected>人民日报</option>
+              <option value="mix">混合</option>
+            </select>
+          </div>
+          <p class="setting-status" id="settingStatus" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <footer class="settings-foot">
+        <span class="settings-note">设置保存在本机 Cookie，无需登录；更换设备或清除浏览器数据后需重新设置。</span>
+        <button class="mini-btn" id="settingsDoneBtn" type="button">完成</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+/* ================= 日期时钟 ================= */
+const weekdays=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+function updateClock(){
+  const now=new Date();
+  const y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate(),w=weekdays[now.getDay()];
+  document.getElementById('dateLine').textContent=y+'年'+m+'月'+d+'日 '+w;
+  document.getElementById('clock').textContent=
+    [now.getHours(),now.getMinutes(),now.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');
+}
+updateClock();setInterval(updateClock,1000);
+
+/* ================= 设置存储（Cookie，无需登录） ================= */
+const SETTINGS_COOKIE='zaodu_settings';
+const QUOTE_SOURCES=['hitokoto','renmin','mix'];
+const DEFAULT_SETTINGS={quoteSource:'renmin'};
+const settingsOverlay=document.getElementById('settingsOverlay');
+const settingsBtn=document.getElementById('settingsBtn');
+const settingsCloseBtn=document.getElementById('settingsCloseBtn');
+const settingsDoneBtn=document.getElementById('settingsDoneBtn');
+const quoteSourceSelect=document.getElementById('quoteSourceSelect');
+const settingStatus=document.getElementById('settingStatus');
+const dashEl=document.querySelector('.dash');
+
+function normalizeSettings(raw){
+  const result={...DEFAULT_SETTINGS};
+  if(raw&&typeof raw==='object'&&QUOTE_SOURCES.includes(raw.quoteSource)){
+    result.quoteSource=raw.quoteSource;
+  }
+  return result;
+}
+function readSettingsFromCookie(){
+  const prefix=SETTINGS_COOKIE+'=';
+  const entry=document.cookie.split(';').map(item=>item.trim()).find(item=>item.startsWith(prefix));
+  if(!entry)return {...DEFAULT_SETTINGS};
+  try{
+    return normalizeSettings(JSON.parse(decodeURIComponent(entry.slice(prefix.length))));
+  }catch{
+    return {...DEFAULT_SETTINGS};
+  }
+}
+function saveSettingsToCookie(next){
+  const value=normalizeSettings(next);
+  let cookie=SETTINGS_COOKIE+'='+encodeURIComponent(JSON.stringify(value))+'; Path=/; Max-Age=31536000; SameSite=Lax';
+  if(location.protocol==='https:')cookie+='; Secure';
+  document.cookie=cookie;
+  return value;
+}
+let settings=readSettingsFromCookie();
+quoteSourceSelect.value=settings.quoteSource;
+
+/* ================= 每日金句 ================= */
+const RENMIN_QUOTES=[
+  '星光不问赶路人，时光不负有心人。',
+  '你只管努力，剩下的交给时间。',
+  '所有的惊艳，都来自长久的准备；所有的幸运，都源自不懈的努力。',
+  '追风赶月莫停留，平芜尽处是春山。',
+  '心有所信，方能行远。',
+  '向上的路从来都不拥挤，因为坚持的人不多。',
+  '每一个清晨都是新的开始，每一次朗读都是与更好的自己相遇。',
+  '不必急于求成，默默扎根，终会迎来属于自己的花期。',
+  '把平凡的日子，过得热气腾腾。',
+  '生活从不辜负每一个认真努力的人。',
+  '所谓光辉岁月，并不是后来闪耀的日子，而是无人问津时对梦想的坚持。',
+  '那些看似不起眼的日复一日，会在将来的某一天，突然让你看到坚持的意义。',
+  '愿你笔锋所至，心之所向，乘风破浪，未来可期。',
+  '时间不会说谎，你付出的每一分努力，都会在未来的某一天给你答案。',
+  '默默的努力，终会变成闪闪发光的底气。',
+  '人生没有白走的路，每一步都算数。',
+  '越是广阔的原野，越需要静下心来深耕。',
+  '真正的高手，都是长期主义者。',
+  '向阳而生，逐光而行，心有暖阳，何惧风霜。',
+  '不负韶华，不负时代，不负自己。',
+  '纵有疾风起，人生不言弃。',
+  '每一次朗读，都是对未来的自己说：我在认真生活。',
+  '你读过的书，终会成为脚下的路。',
+  '今天的努力，是明天的底气。',
+  '自律的人，从不需要向别人解释。',
+  '把简单的事情做好，就是不简单。',
+  '心有山海，静而无边；行有远方，笃行不怠。',
+  '少年应有鸿鹄志，当骑骏马踏平川。',
+  '只要方向正确，就不怕路远。',
+  '你的每一次坚持，都在为未来积蓄力量。',
+  '晨光不负苦读人，笔尖筑就未来路。'
+];
+const RENMIN_SOURCE_LABEL='人民日报 · 夜读';
+const quoteTextEl=document.getElementById('quoteText');
+const quoteSourceEl=document.getElementById('quoteSource');
+const quoteNextBtn=document.getElementById('quoteNextBtn');
+let renminIndex=(new Date().getDate()-1)%RENMIN_QUOTES.length;
+let quoteRequestSeq=0;
+let mixNextIsApi=true;
+
+function renderLocalQuote(advance){
+  if(advance)renminIndex=(renminIndex+1)%RENMIN_QUOTES.length;
+  quoteTextEl.textContent='“'+RENMIN_QUOTES[renminIndex]+'”';
+  quoteSourceEl.textContent=RENMIN_SOURCE_LABEL;
+}
+function formatHitokotoSource(quote){
+  if(quote.fromWho&&quote.from&&quote.fromWho!==quote.from)return '一言 · '+quote.fromWho+'《'+quote.from+'》';
+  if(quote.fromWho)return '一言 · '+quote.fromWho;
+  if(quote.from)return '一言 · 《'+quote.from+'》';
+  return '一言 API';
+}
+function renderHitokotoQuote(quote){
+  quoteTextEl.textContent='“'+quote.text+'”';
+  quoteSourceEl.textContent=formatHitokotoSource(quote);
+}
+async function loadQuote(options){
+  const opts=options||{};
+  const seq=++quoteRequestSeq;
+  const source=settings.quoteSource;
+  let useApi=false;
+  if(source==='hitokoto'){
+    useApi=true;
+  }else if(source==='mix'){
+    useApi=mixNextIsApi;
+    mixNextIsApi=!mixNextIsApi;
+  }
+  if(!useApi){
+    quoteNextBtn.disabled=false;
+    renderLocalQuote(Boolean(opts.advance));
+    return;
+  }
+  quoteNextBtn.disabled=true;
+  quoteTextEl.textContent='正在获取一言金句…';
+  quoteSourceEl.textContent='一言 API';
+  try{
+    const data=await apiRequest('/api/quote',{method:'GET'});
+    if(seq!==quoteRequestSeq)return;
+    if(!data.quote||typeof data.quote.text!=='string'||!data.quote.text.trim()){
+      throw new Error('金句数据格式异常。');
+    }
+    renderHitokotoQuote(data.quote);
+  }catch(error){
+    if(seq!==quoteRequestSeq)return;
+    renderLocalQuote(Boolean(opts.advance));
+    quoteSourceEl.textContent=RENMIN_SOURCE_LABEL+'（一言暂不可用）';
+    if(opts.notifyError)showToast('一言金句暂时无法获取，已临时使用人民日报金句。',true);
+  }finally{
+    if(seq===quoteRequestSeq)quoteNextBtn.disabled=false;
+  }
+}
+quoteNextBtn.addEventListener('click',()=>{
+  if(quoteNextBtn.disabled)return;
+  loadQuote({advance:true,notifyError:true});
+});
+loadQuote();
+
+/* ================= 设置弹层交互 ================= */
+let settingsPreviousFocus=null;
+function syncSettingsUi(){
+  quoteSourceSelect.value=settings.quoteSource;
+  settingStatus.textContent='';
+}
+function openSettings(){
+  settingsPreviousFocus=document.activeElement;
+  syncSettingsUi();
+  settingsOverlay.hidden=false;
+  settingsBtn.setAttribute('aria-expanded','true');
+  if(dashEl)dashEl.inert=true;
+  setTimeout(()=>quoteSourceSelect.focus(),0);
+}
+function closeSettings(){
+  if(settingsOverlay.hidden)return;
+  settingsOverlay.hidden=true;
+  settingsBtn.setAttribute('aria-expanded','false');
+  if(dashEl)dashEl.inert=false;
+  if(settingsPreviousFocus&&typeof settingsPreviousFocus.focus==='function')settingsPreviousFocus.focus();
+}
+settingsBtn.addEventListener('click',openSettings);
+settingsCloseBtn.addEventListener('click',closeSettings);
+settingsDoneBtn.addEventListener('click',closeSettings);
+settingsOverlay.addEventListener('click',event=>{
+  if(event.target===settingsOverlay)closeSettings();
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!settingsOverlay.hidden)closeSettings();
+});
+quoteSourceSelect.addEventListener('change',()=>{
+  settings=saveSettingsToCookie({...settings,quoteSource:quoteSourceSelect.value});
+  if(settings.quoteSource==='mix')mixNextIsApi=true;
+  const label=quoteSourceSelect.options[quoteSourceSelect.selectedIndex]?.textContent||settings.quoteSource;
+  const saved=readSettingsFromCookie().quoteSource===settings.quoteSource;
+  settingStatus.textContent=saved
+    ?'已保存到本机 Cookie，每日金句来源已切换为“'+label+'”。'
+    :'浏览器禁止写入 Cookie，设置可能无法保留。';
+  loadQuote({notifyError:true});
+});
+
+/* ================= 今日早读任务：按日期读取 ================= */
+const taskList=document.getElementById('taskList');
+const resetTasksBtn=document.getElementById('resetTasksBtn');
+const taskEditHint=document.getElementById('taskEditHint');
+const toastEl=document.getElementById('toast');
+
+let displayedDate=null;
+let loadSequence=0;
+let toastTimerId=null;
+// 大屏上的任务只做本地临时修改：不写入 D1，刷新页面或点击“恢复默认”即还原为老师布置的任务。
+let serverTasks=[];
+let workingTasks=[];
+
+function shanghaiToday(){
+  return new Date(Date.now()+8*60*60*1000).toISOString().slice(0,10);
+}
+function showToast(message,isError){
+  if(!toastEl)return;
+  clearTimeout(toastTimerId);
+  toastEl.textContent=message;
+  toastEl.classList.toggle('error',Boolean(isError));
+  toastEl.classList.add('show');
+  toastTimerId=setTimeout(()=>toastEl.classList.remove('show'),4500);
+}
+async function apiRequest(path,options){
+  const opts=options||{};
+  const headers=new Headers(opts.headers||{});
+  let response;
+  try{
+    response=await fetch(path,{credentials:'same-origin',...opts,headers});
+  }catch(error){
+    const networkError=new Error('网络连接失败，请检查网络后重试。');
+    networkError.status=0;
+    throw networkError;
+  }
+  const text=await response.text();
+  let data=null;
+  if(text){
+    try{data=JSON.parse(text);}
+    catch(error){
+      if(response.ok){
+        const formatError=new Error('服务器返回格式异常，请稍后重试。');
+        formatError.status=response.status;
+        throw formatError;
+      }
+    }
+  }
+  if(!response.ok){
+    const requestError=new Error((data&&data.error)||'请求失败，请稍后重试。');
+    requestError.status=response.status;
+    requestError.code=data&&data.code;
+    throw requestError;
+  }
+  return data||{};
+}
+
+function resizeTaskInput(textarea){
+  if(!textarea)return;
+  textarea.style.height='auto';
+  textarea.style.height=(textarea.scrollHeight+(textarea.offsetHeight-textarea.clientHeight))+'px';
+}
+function resizeAllTaskInputs(){
+  taskList.querySelectorAll('textarea[data-task-index]').forEach(resizeTaskInput);
+}
+function hasLocalTaskEdits(){
+  if(workingTasks.length!==serverTasks.length)return true;
+  return workingTasks.some((content,index)=>content!==serverTasks[index]);
+}
+function updateTaskEditState(){
+  const edited=hasLocalTaskEdits();
+  if(taskEditHint)taskEditHint.hidden=!edited;
+  resetTasksBtn.classList.toggle('on',edited);
+  resetTasksBtn.title=edited
+    ?'放弃临时修改，重新载入老师今天布置的任务'
+    :'重新载入老师今天布置的任务';
+}
+function renderTaskList(contents){
+  const fragment=document.createDocumentFragment();
+  if(contents.length===0){
+    const empty=document.createElement('li');
+    empty.className='task-empty';
+    empty.textContent='老师今天还没有布置早读任务';
+    fragment.appendChild(empty);
+  }else{
+    contents.forEach((content,index)=>{
+      const li=document.createElement('li');
+      const num=document.createElement('span');
+      num.className='num';
+      num.textContent=String(index+1);
+      const textarea=document.createElement('textarea');
+      textarea.className='txt';
+      textarea.rows=1;
+      textarea.maxLength=200;
+      textarea.value=content;
+      textarea.dataset.taskIndex=String(index);
+      textarea.setAttribute('aria-label','第 '+(index+1)+' 条早读任务（可临时修改）');
+      textarea.title='可直接修改任务内容（仅当前页面临时生效，点击“恢复默认”还原）';
+      textarea.spellcheck=false;
+      li.appendChild(num);
+      li.appendChild(textarea);
+      fragment.appendChild(li);
+    });
+  }
+  taskList.replaceChildren(fragment);
+  resizeAllTaskInputs();
+}
+
+async function loadTasks(options){
+  const opts=options||{};
+  const sequence=++loadSequence;
+  resetTasksBtn.disabled=true;
+  try{
+    const data=await apiRequest('/api/tasks',{method:'GET'});
+    if(sequence!==loadSequence)return false;
+    if(!Array.isArray(data.tasks))throw new Error('任务数据格式异常。');
+    displayedDate=data.date||null;
+    serverTasks=data.tasks.map(task=>typeof task.content==='string'?task.content:String(task.content??''));
+    workingTasks=serverTasks.slice();
+    renderTaskList(workingTasks);
+    updateTaskEditState();
+    if(opts.showSuccess)showToast('已恢复为老师今天布置的任务。');
+    return true;
+  }catch(error){
+    if(sequence!==loadSequence)return false;
+    if(!displayedDate){
+      const placeholder=taskList.querySelector('li');
+      if(placeholder)placeholder.textContent='任务加载失败，请稍后点击“恢复默认”重试';
+    }
+    showToast('任务加载失败，请稍后重试。',true);
+    return false;
+  }finally{
+    if(sequence===loadSequence)resetTasksBtn.disabled=false;
+  }
+}
+
+taskList.addEventListener('input',event=>{
+  const textarea=event.target.closest('textarea[data-task-index]');
+  if(!textarea)return;
+  const index=Number(textarea.dataset.taskIndex);
+  if(!Number.isInteger(index)||index<0||index>=workingTasks.length)return;
+  workingTasks[index]=textarea.value;
+  resizeTaskInput(textarea);
+  updateTaskEditState();
+});
+window.addEventListener('resize',resizeAllTaskInputs);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resizeAllTaskInputs);
+
+resetTasksBtn.addEventListener('click',()=>{
+  if(resetTasksBtn.disabled)return;
+  loadTasks({showSuccess:true});
+});
+loadTasks();
+// 大屏长时间不刷新时，跨过北京时间零点后自动读取新一天的任务。
+setInterval(()=>{
+  if(displayedDate&&shanghaiToday()!==displayedDate){
+    loadTasks();
+  }
+},30000);
+
+/* ================= 音量声浪球（分贝） ================= */
+const voicePanel=document.getElementById('voicePanel');
+const orbCore=document.getElementById('orbCore');
+const orbGlow=document.getElementById('orbGlow');
+const orbValue=document.getElementById('orbValue');
+const rings=document.getElementById('rings');
+const statusText=document.getElementById('statusText');
+const peakText=document.getElementById('peakText');
+const freqBarsEl=document.getElementById('freqBars');
+const demoBtn=document.getElementById('demoBtn');
+const startBtn=document.getElementById('startBtn');
+
+const BAR_COUNT=26;
+const bars=[];
+for(let i=0;i<BAR_COUNT;i++){
+  const b=document.createElement('div');b.className='bar';freqBarsEl.appendChild(b);bars.push(b);
+}
+
+let audioCtx=null,analyser=null,stream=null,freqData=null,timeData=null;
+let micOn=false,demoMode=false,rafId=null,smoothDb=0,peakDb=0,startTime=0;
+let micRequestId=0;
+const VOICE_IDLE_TEXT='点击「开始」授权麦克风，开始音量检测';
+
+function rmsToDb(rms){
+  if(!rms||rms<=0)return 0;
+  const dbfs=20*Math.log10(rms);
+  return Math.max(0,Math.min(100,Math.round((dbfs+60)*100/60)));
+}
+function updateVoice(db,freqValues){
+  smoothDb+=(db-smoothDb)*0.28;
+  if(smoothDb>peakDb)peakDb=smoothDb;
+  const level=Math.min(1,smoothDb/100);
+  orbValue.textContent=Math.round(smoothDb);
+  orbCore.style.transform='scale('+(1+level*0.34).toFixed(3)+')';
+  orbGlow.style.opacity=(0.22+level*0.65).toFixed(3);
+  orbGlow.style.transform='scale('+(1+level*0.45).toFixed(3)+')';
+  rings.style.opacity=(0.2+level*0.8).toFixed(3);
+  peakText.textContent='峰值 '+Math.round(peakDb)+' dB';
+  for(let i=0;i<BAR_COUNT;i++){
+    const v=freqValues?freqValues[i]:0;
+    bars[i].style.height=(2+v*3.2).toFixed(1)+'px';
+  }
+  let label,color;
+  if(smoothDb<35){label='安静 · 等待朗读';color='#A8A29E';}
+  else if(smoothDb<55){label='轻声 · 继续加油';color='#C2924B';}
+  else if(smoothDb<75){label='朗读中 · 保持节奏';color='#B45309';}
+  else{label='响亮 · 状态很棒！';color='#9B2C2C';}
+  statusText.textContent=label;
+  voicePanel.style.setProperty('--lv-color',color);
+}
+function loop(ts){
+  if(!startTime)startTime=ts;
+  if(demoMode){
+    const t=(ts-startTime)/1000;
+    const db=Math.max(18,Math.min(96,48+20*Math.sin(t*1.9)+11*Math.sin(t*4.7)+5*Math.sin(t*9.3)));
+    const fv=[];
+    for(let i=0;i<BAR_COUNT;i++){
+      fv.push(Math.max(0.05,0.25+0.6*Math.abs(Math.sin(t*3+i*0.42))*Math.exp(-i/BAR_COUNT*1.1)));
+    }
+    updateVoice(db,fv);
+  }else if(analyser){
+    analyser.getByteTimeDomainData(timeData);
+    let sum=0;
+    for(let i=0;i<timeData.length;i++){const v=(timeData[i]-128)/128;sum+=v*v;}
+    const rms=Math.sqrt(sum/timeData.length);
+    const db=rmsToDb(rms);
+    analyser.getByteFrequencyData(freqData);
+    const fv=[];
+    const step=Math.max(1,Math.floor(freqData.length*0.45/BAR_COUNT));
+    for(let i=0;i<BAR_COUNT;i++){
+      let s=0;const base=i*step;
+      for(let j=0;j<step;j++)s+=freqData[base+j]||0;
+      fv.push((s/step)/255);
+    }
+    updateVoice(db,fv);
+  }
+  rafId=requestAnimationFrame(loop);
+}
+function setOrbActive(active){
+  voicePanel.classList.toggle('idle',!active);
+  rings.hidden=!active;
+  orbGlow.hidden=!active;
+  orbCore.hidden=!active;
+  startBtn.hidden=active;
+}
+function stopAll(){
+  micRequestId++;
+  if(rafId){cancelAnimationFrame(rafId);rafId=null;}
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+  if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}
+  analyser=null;micOn=false;demoMode=false;
+  demoBtn.classList.remove('on');
+  startBtn.disabled=false;startBtn.textContent='开始';
+  smoothDb=0;peakDb=0;orbValue.textContent='0';peakText.textContent='峰值 0 dB';
+  orbCore.style.transform='';orbGlow.style.opacity='';orbGlow.style.transform='';rings.style.opacity='';
+  bars.forEach(b=>b.style.height='2px');startTime=0;
+  setOrbActive(false);
+  statusText.textContent=VOICE_IDLE_TEXT;
+}
+async function startMic(){
+  if(startBtn.disabled)return;
+  stopAll();
+  const requestId=micRequestId;
+  startBtn.disabled=true;startBtn.textContent='连接中…';
+  const failEarly=message=>{
+    if(requestId!==micRequestId)return;
+    startBtn.disabled=false;startBtn.textContent='开始';
+    statusText.textContent=message;
+  };
+  if(!window.isSecureContext){
+    failEarly('麦克风需要 HTTPS（或 localhost）环境，当前无法授权，请改用演示模式');
+    return;
+  }
+  if(!window.AudioContext&&!window.webkitAudioContext){
+    failEarly('当前浏览器不支持 Web Audio API，请更换浏览器或使用演示模式');
+    return;
+  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    failEarly('当前环境不支持麦克风，请改用演示模式');
+    return;
+  }
+  let pendingStream=null;
+  try{
+    pendingStream=await navigator.mediaDevices.getUserMedia({
+      audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}
+    });
+    if(requestId!==micRequestId){
+      pendingStream.getTracks().forEach(t=>t.stop());
+      return;
+    }
+    stream=pendingStream;pendingStream=null;
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const src=audioCtx.createMediaStreamSource(stream);
+    analyser=audioCtx.createAnalyser();
+    analyser.fftSize=1024;analyser.smoothingTimeConstant=0.75;
+    src.connect(analyser);
+    freqData=new Uint8Array(analyser.frequencyBinCount);
+    timeData=new Uint8Array(analyser.fftSize);
+    micOn=true;
+    startBtn.disabled=false;startBtn.textContent='开始';
+    setOrbActive(true);
+    statusText.textContent='麦克风已连接 · 开始朗读吧';
+    startTime=0;rafId=requestAnimationFrame(loop);
+  }catch(err){
+    if(pendingStream){pendingStream.getTracks().forEach(t=>t.stop());pendingStream=null;}
+    if(requestId!==micRequestId)return;
+    stopAll();
+    const errName=err&&err.name;
+    if(errName==='NotAllowedError'||errName==='PermissionDeniedError'||errName==='SecurityError'){
+      statusText.textContent='麦克风权限被拒绝，请在浏览器地址栏允许麦克风后重试，或改用演示模式';
+    }else if(errName==='NotFoundError'||errName==='DevicesNotFoundError'){
+      statusText.textContent='没有检测到可用麦克风，请检查设备连接或改用演示模式';
+    }else if(errName==='NotReadableError'||errName==='TrackStartError'){
+      statusText.textContent='麦克风正被其他程序占用，请关闭占用后重试，或改用演示模式';
+    }else{
+      statusText.textContent='无法打开麦克风，请检查权限与设备，或改用演示模式';
+    }
+  }
+}
+function startDemo(){
+  stopAll();demoMode=true;demoBtn.classList.add('on');
+  setOrbActive(true);
+  statusText.textContent='演示模式 · 模拟音量波动';
+  startTime=0;rafId=requestAnimationFrame(loop);
+}
+startBtn.addEventListener('click',()=>{if(startBtn.disabled)return;startMic();});
+demoBtn.addEventListener('click',()=>{demoMode?stopAll():startDemo();});
+
+/* ================= 计时器 ================= */
+let timerSec=0,timerRunning=false,timerId=null;
+const timerValue=document.getElementById('timerValue');
+const timerBtn=document.getElementById('timerBtn');
+function renderTimer(){
+  timerValue.textContent=String(Math.floor(timerSec/60)).padStart(2,'0')+':'+String(timerSec%60).padStart(2,'0');
+}
+timerBtn.addEventListener('click',()=>{
+  timerRunning=!timerRunning;
+  timerBtn.textContent=timerRunning?'暂停':'继续';
+  timerBtn.classList.toggle('on',timerRunning);
+  if(timerRunning)timerId=setInterval(()=>{timerSec++;renderTimer();},1000);
+  else clearInterval(timerId);
+});
+document.getElementById('timerResetBtn').addEventListener('click',()=>{
+  clearInterval(timerId);timerRunning=false;timerSec=0;
+  timerBtn.textContent='开始';timerBtn.classList.remove('on');renderTimer();
+});
+</script>
+</body>
+</html>

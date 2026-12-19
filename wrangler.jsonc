@@ -1,0 +1,45 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "zaodu",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-16",
+
+  // 静态页面由 Workers Static Assets 提供；/api/* 始终进入 Worker。
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // 创建 D1 后，把 database_id 替换为 `wrangler d1 create zaodu-db` 返回的 ID。
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zaodu-db",
+      "database_id": "976a28f9-e79d-4e05-bb5b-fd62673bba63",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Workers Rate Limiting Binding：免费计划可用；按 Cloudflare 节点近似计数。
+  // 每个 namespace_id 在该账号内必须唯一，必要时改成自己的数字。
+  "ratelimits": [
+    {
+      "name": "LOGIN_IP_LIMITER",
+      "namespace_id": "2026121601",
+      "simple": { "limit": 10, "period": 60 }
+    },
+    {
+      "name": "LOGIN_USER_LIMITER",
+      "namespace_id": "2026121602",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
+
+  "vars": {
+    // 会话不活动有效期（分钟）。服务端每次成功鉴权后滑动续期，最大只允许 120。
+    "SESSION_TTL_MINUTES": "30",
+    // 2026-12-17 线上实测后固定为 5000，保留约 4ms CPU 余量；与创建账号脚本上限一致。
+    "PBKDF2_MAX_ITERATIONS": "5000"
+  }
+}

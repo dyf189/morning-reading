@@ -1,0 +1,14 @@
+# 这些内容不应成为公开静态资源。
+# 当前 public/ 只放前端文件；保留此文件是为了防止以后误放。
+.git
+.gitignore
+node_modules
+.dev.vars
+.dev.vars.*
+.wrangler
+.wrangler-config
+.workbuddy
+.npm-cache
+*.md
+*.log
+.DS_Store

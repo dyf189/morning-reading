@@ -1,3 +1,6 @@
+import quotesD from "../data/hitokoto/d.json" with { type: "json" };
+import quotesI from "../data/hitokoto/i.json" with { type: "json" };
+import quotesK from "../data/hitokoto/k.json" with { type: "json" };
 import {
   SESSION_COOKIE,
   clearSessionCookie,
@@ -18,9 +21,7 @@ const USERNAME_PATTERN = /^[a-z0-9][a-z0-9._-]{2,31}$/;
 // 学校按北京时间（Asia/Shanghai，无夏令时）判断“今天”，与 migration 的 '+8 hours' 一致。
 const SCHOOL_UTC_OFFSET_MS = 8 * 60 * 60 * 1000;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-// 大屏“每日金句”选择一言 API 时，由 Worker 代理请求，避免浏览器跨域与外部 CSP 配置。
-const HITOKOTO_URL = "https://v1.hitokoto.cn/?c=d&c=i&c=k&encode=json";
-const HITOKOTO_TIMEOUT_MS = 4000;
+// 大屏“每日金句”选择一言时，从随项目内置、经筛选的本地句子库（data/hitokoto）随机返回，不请求外部网络。
 const QUOTE_MAX_LENGTH = 200;
 
 // D1 兜底限流参数（仅在两个 Rate Limiting Binding 都不存在时使用）。
@@ -640,40 +641,34 @@ async function handleDeleteTask(request, env, taskId) {
   );
 }
 
-async function handleQuote() {
-  let upstream;
-  try {
-    upstream = await fetch(HITOKOTO_URL, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(HITOKOTO_TIMEOUT_MS),
-    });
-  } catch (error) {
-    console.error("quote_fetch_error", error instanceof Error ? error.message : String(error));
-    return apiError(502, "QUOTE_UPSTREAM_ERROR", "一言服务暂时不可用，请稍后重试。");
+function buildLocalQuotes() {
+  const seen = new Set();
+  const quotes = [];
+  for (const list of [quotesD, quotesI, quotesK]) {
+    for (const item of list) {
+      const text = typeof item?.hitokoto === "string" ? item.hitokoto.trim().slice(0, QUOTE_MAX_LENGTH) : "";
+      if (!text || seen.has(text)) continue;
+      seen.add(text);
+      quotes.push({
+        text,
+        from: typeof item.from === "string" ? item.from.trim().slice(0, 100) : "",
+        fromWho: typeof item.from_who === "string" ? item.from_who.trim().slice(0, 100) : "",
+        uuid: typeof item.uuid === "string" ? item.uuid : "",
+      });
+    }
   }
-  if (!upstream.ok) {
-    return apiError(502, "QUOTE_UPSTREAM_ERROR", "一言服务暂时不可用，请稍后重试。");
+  return quotes;
+}
+
+const LOCAL_QUOTES = buildLocalQuotes();
+
+function handleQuote() {
+  if (LOCAL_QUOTES.length === 0) {
+    return apiError(503, "QUOTE_UNAVAILABLE", "本地一言句子库为空。");
   }
-  let data;
-  try {
-    data = await upstream.json();
-  } catch {
-    return apiError(502, "QUOTE_INVALID", "一言返回内容异常。");
-  }
-  const text = typeof data?.hitokoto === "string" ? data.hitokoto.trim().slice(0, QUOTE_MAX_LENGTH) : "";
-  if (!text) {
-    return apiError(502, "QUOTE_INVALID", "一言返回内容异常。");
-  }
-  const from = typeof data.from === "string" ? data.from.trim().slice(0, 100) : "";
-  const fromWho = typeof data.from_who === "string" ? data.from_who.trim().slice(0, 100) : "";
-  return json({
-    quote: {
-      text,
-      from,
-      fromWho,
-      uuid: typeof data.uuid === "string" ? data.uuid : "",
-    },
-  });
+  const random = new Uint32Array(1);
+  crypto.getRandomValues(random);
+  return json({ quote: LOCAL_QUOTES[random[0] % LOCAL_QUOTES.length] });
 }
 
 function parseTaskId(pathname) {

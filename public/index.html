@@ -257,6 +257,26 @@ body{
 .about-link:hover{color:var(--c-red)}
 .about-link:focus-visible{outline:2px solid rgba(180,83,9,.45);outline-offset:2px}
 .about-note{margin:.1vw 0 0;padding-top:.65vw;border-top:1px dashed var(--c-border);font-size:clamp(11px,.78vw,14px);line-height:1.6;color:var(--c-muted)}
+.about-card-title{margin:0;font-family:var(--f-display);font-size:clamp(14px,1.02vw,19px);line-height:1.35;font-weight:700;color:var(--c-text)}
+.license-menu{display:flex;flex-direction:column;gap:.55vw}
+.license-menu-item{display:flex;align-items:center;justify-content:space-between;gap:1vw;width:100%;padding:.7vw .85vw;border:1px solid var(--c-border);border-radius:2px;background:var(--c-surface);color:var(--c-text);font-family:var(--f-body);text-align:left;cursor:pointer;transition:border-color .16s,background .16s}
+.license-menu-item:hover{border-color:var(--c-accent);background:#fdf6ea}
+.license-menu-item:focus-visible{outline:2px solid rgba(180,83,9,.45);outline-offset:2px}
+.license-menu-info{display:flex;flex-direction:column;gap:.2vw;min-width:0}
+.license-menu-name{font-size:clamp(12px,.88vw,16px);font-weight:600;line-height:1.45;color:var(--c-text);overflow-wrap:anywhere}
+.license-menu-meta{font-size:clamp(11px,.76vw,14px);line-height:1.5;color:var(--c-muted);overflow-wrap:anywhere}
+.license-menu-action{flex:0 0 auto;font-size:clamp(11px,.8vw,15px);line-height:1.4;color:var(--c-accent2);white-space:nowrap}
+.license-menu-item:hover .license-menu-action{color:var(--c-red)}
+.license-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:2vw;background:rgba(41,37,36,.45);backdrop-filter:blur(2px)}
+.license-overlay[hidden]{display:none}
+.license-modal{width:min(clamp(340px,66vw,920px),100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;background:var(--c-surface);border:1px solid var(--c-border);border-radius:4px;box-shadow:0 1.6vw 4vw rgba(41,37,36,.3)}
+.license-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1vw;padding:1.15vw 1.3vw .85vw;border-bottom:1px dashed var(--c-border)}
+.license-title{margin:.3vw 0 0;font-family:var(--f-display);font-size:clamp(17px,1.35vw,24px);line-height:1.25}
+.license-meta{margin:.35vw 0 0;font-size:clamp(11px,.78vw,14px);line-height:1.5;color:var(--c-muted);overflow-wrap:anywhere}
+.license-body{flex:1;min-height:0;overflow:auto;padding:1vw 1.3vw;background:#fff;outline:none}
+.license-body:focus-visible{outline:2px solid rgba(180,83,9,.35);outline-offset:-2px}
+.license-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:clamp(10px,.72vw,13px);line-height:1.65;color:var(--c-text);tab-size:2}
+.license-foot{display:flex;align-items:center;justify-content:space-between;gap:1vw;padding:.8vw 1.3vw;border-top:1px dashed var(--c-border)}
 .settings-close:focus-visible,.settings-nav-item:focus-visible{outline:2px solid rgba(180,83,9,.45);outline-offset:2px}
 
 /* ============ 提示 ============ */
@@ -487,12 +507,52 @@ body{
               </div>
               <p class="about-note">本网页由 AI 生成。</p>
             </div>
+            <div class="about-card">
+              <h4 class="about-card-title">开源许可证</h4>
+              <div class="license-menu" id="licenseMenu">
+                <button class="license-menu-item" type="button" data-license="mit" aria-haspopup="dialog">
+                  <span class="license-menu-info">
+                    <span class="license-menu-name">晨读时光（本项目）</span>
+                    <span class="license-menu-meta">MIT License · 作者 dyf189</span>
+                  </span>
+                  <span class="license-menu-action">查看全文 →</span>
+                </button>
+                <button class="license-menu-item" type="button" data-license="agpl" aria-haspopup="dialog">
+                  <span class="license-menu-info">
+                    <span class="license-menu-name">一言句子库（hitokoto-osc/sentences-bundle）</span>
+                    <span class="license-menu-meta">AGPL-3.0 · GNU Affero General Public License v3.0</span>
+                  </span>
+                  <span class="license-menu-action">查看全文 →</span>
+                </button>
+              </div>
+              <p class="about-note">点击许可证条目可在本页面内查看全文。</p>
+            </div>
           </section>
         </div>
       </div>
       <footer class="settings-foot">
         <span class="settings-note" id="settingsFootNote">设置保存在本机 Cookie，无需登录；更换设备或清除浏览器数据后需重新设置。</span>
         <button class="mini-btn" id="settingsDoneBtn" type="button">完成</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="license-overlay" id="licenseOverlay" hidden>
+    <div class="license-modal" role="dialog" aria-modal="true" aria-labelledby="licenseTitle">
+      <header class="license-head">
+        <div>
+          <span class="settings-eyebrow">开源许可证</span>
+          <h3 class="license-title" id="licenseTitle">许可证</h3>
+          <p class="license-meta" id="licenseMeta"></p>
+        </div>
+        <button class="settings-close" id="licenseCloseBtn" type="button" aria-label="关闭许可证全文">×</button>
+      </header>
+      <div class="license-body" id="licenseBody" tabindex="0" aria-label="许可证全文">
+        <pre class="license-text" id="licenseText">正在加载许可证全文…</pre>
+      </div>
+      <footer class="license-foot">
+        <span class="settings-note" id="licenseFootNote">许可证全文在本页面内展示，不会跳转到外部网站。</span>
+        <button class="mini-btn" id="licenseDoneBtn" type="button">关闭</button>
       </footer>
     </div>
   </div>
@@ -549,6 +609,29 @@ const quoteTypeInputs=Array.from(document.querySelectorAll('input[name="quoteTyp
 const settingStatus=document.getElementById('settingStatus');
 const dashEl=document.querySelector('.dash');
 const mainGridEl=document.getElementById('mainGrid');
+const licenseOverlay=document.getElementById('licenseOverlay');
+const licenseTitle=document.getElementById('licenseTitle');
+const licenseMeta=document.getElementById('licenseMeta');
+const licenseBody=document.getElementById('licenseBody');
+const licenseText=document.getElementById('licenseText');
+const licenseCloseBtn=document.getElementById('licenseCloseBtn');
+const licenseDoneBtn=document.getElementById('licenseDoneBtn');
+const licenseMenuItems=Array.from(document.querySelectorAll('.license-menu-item'));
+const LICENSES={
+  mit:{
+    title:'MIT License',
+    name:'晨读时光（本项目）',
+    meta:'作者 dyf189 · MIT License',
+    url:'/licenses/mit.txt'
+  },
+  agpl:{
+    title:'GNU Affero General Public License v3.0',
+    name:'一言句子库（hitokoto-osc/sentences-bundle）',
+    meta:'AGPL-3.0',
+    url:'/licenses/agpl-3.0.txt'
+  }
+};
+const licenseTextCache={};
 
 function normalizeSettings(raw){
   const result={...DEFAULT_SETTINGS,quoteTypes:[...DEFAULT_SETTINGS.quoteTypes]};
@@ -795,7 +878,7 @@ let settingsPreviousFocus=null;
 let activeSettingsTab='personalize';
 const SETTINGS_FOOT_NOTES={
   personalize:'设置保存在本机 Cookie，无需登录；更换设备或清除浏览器数据后需重新设置。',
-  about:'链接将在新标签页打开；点击“关闭”或按 Esc 返回大屏。'
+  about:'链接将在新标签页打开；许可证条目可在本页查看全文；点击“关闭”或按 Esc 返回大屏。'
 };
 function switchSettingsTab(tab){
   if(!Object.prototype.hasOwnProperty.call(settingsPanels,tab))return;
@@ -859,8 +942,53 @@ settingsDoneBtn.addEventListener('click',closeSettings);
 settingsOverlay.addEventListener('click',event=>{
   if(event.target===settingsOverlay)closeSettings();
 });
+let licensePreviousFocus=null;
+let licenseRequestSeq=0;
+async function openLicense(key, trigger){
+  const item=LICENSES[key];
+  if(!item)return;
+  licensePreviousFocus=trigger||document.activeElement;
+  licenseTitle.textContent=item.title;
+  licenseMeta.textContent=item.name+' · '+item.meta;
+  licenseBody.scrollTop=0;
+  licenseOverlay.hidden=false;
+  settingsOverlay.inert=true;
+  licenseCloseBtn.focus();
+  const seq=++licenseRequestSeq;
+  if(licenseTextCache[item.url]){
+    licenseText.textContent=licenseTextCache[item.url];
+    return;
+  }
+  licenseText.textContent='正在加载许可证全文…';
+  try{
+    const response=await fetch(item.url,{headers:{Accept:'text/plain'}});
+    if(!response.ok)throw new Error('license_fetch_failed');
+    const text=(await response.text()).trimEnd();
+    licenseTextCache[item.url]=text;
+    if(seq===licenseRequestSeq)licenseText.textContent=text;
+  }catch(error){
+    if(seq===licenseRequestSeq)licenseText.textContent='许可证全文加载失败，请稍后重试。';
+  }
+}
+function closeLicense(){
+  if(licenseOverlay.hidden)return;
+  licenseOverlay.hidden=true;
+  licenseRequestSeq+=1;
+  settingsOverlay.inert=false;
+  if(licensePreviousFocus&&typeof licensePreviousFocus.focus==='function')licensePreviousFocus.focus();
+}
+licenseMenuItems.forEach(item=>{
+  item.addEventListener('click',()=>openLicense(item.dataset.license,item));
+});
+licenseCloseBtn.addEventListener('click',closeLicense);
+licenseDoneBtn.addEventListener('click',closeLicense);
+licenseOverlay.addEventListener('click',event=>{
+  if(event.target===licenseOverlay)closeLicense();
+});
 document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&!settingsOverlay.hidden)closeSettings();
+  if(event.key!=='Escape')return;
+  if(!licenseOverlay.hidden){closeLicense();return;}
+  if(!settingsOverlay.hidden)closeSettings();
 });
 quoteSourceSelect.addEventListener('change',()=>{
   settings=saveSettingsToCookie({...settings,quoteSource:quoteSourceSelect.value});

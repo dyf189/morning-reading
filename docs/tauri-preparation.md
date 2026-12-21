@@ -8,7 +8,7 @@
 
 - **网页端不变**：`public/` 继续由 Workers 静态资源托管，`/api/*`、D1、`npm run deploy`、现有 `npm test` 流程全部保留。
 - **桌面端新增**：Tauri 2 客户端，直接复用同一套 `public/index.html`、`public/edit.html`，不引入前端打包器，不改写现有页面结构。
-- **离线优先**：教室电脑无网络时也能完成任务展示、编辑、日期切换、计时、分贝检测与每日金句展示；联网只作为外部链接等可选能力（一言金句使用随项目内置的本地句子库，本身不联网）。
+- **离线优先**：教室电脑无网络时也能完成任务展示、编辑、日期切换、计时、分贝检测与每日金句展示；联网只作为外部链接、可选的“从一言服务器获取”开关等能力（默认使用随项目内置的本地句子库，不联网）。
 - **一套前端、两个平台**：所有“取数 / 存设置 / 全屏 / 页面跳转 / 刷新通知”的差异收口到薄平台适配层，避免复制出第二套页面导致功能漂移。
 - **本轮不做**：不建 Tauri 工程、不装 crate/npm 包、不生成图标、不构建、不写实现与测试；明天从 M0 开始。
 
@@ -18,7 +18,7 @@
 
 | 页面 | 当前调用 | 说明 |
 | --- | --- | --- |
-| `public/index.html`（大屏） | `GET /api/tasks`、`GET /api/quote` | 任务只读展示 + 页面内临时编辑（不写回）；设置写 Cookie `zaodu_settings` |
+| `public/index.html`（大屏） | `GET /api/tasks`；开启云端一言时 `GET /api/quote?source=cloud&types=` | 任务只读展示 + 页面内临时编辑（不写回）；本地一言读取 `public/hitokoto-data.js` 即时筛选；设置写 Cookie `zaodu_settings` |
 | `public/edit.html`（编辑页） | `POST /api/auth/login`、`POST /api/auth/logout`、`GET /api/auth/session`、`GET /api/tasks?date=`、`PUT /api/tasks`、`GET /api/task-dates` | 所有请求统一走各自页面的 `apiRequest()` |
 | 两页共用 | `document.cookie`、HTML Fullscreen API、`<a href="/edit">`、`<a href="/">`、Google Fonts、`AudioContext`/`getUserMedia` | 都是桌面端需要适配或替换的点 |
 
@@ -29,7 +29,7 @@
   - `PUT /api/tasks`（body `{date, tasks:[{content}]}`）→ `{date, tasks, expiresAt}`
   - `GET /api/task-dates` → `{today, dates:[{date,count}], expiresAt}`
   - 登录/会话 → `{ok, authenticated, teacher:{id,username,displayName}, expiresAt}` / `{authenticated:false,teacher:null,expiresAt:null}`
-  - `GET /api/quote` → `{quote:{text,from,fromWho,uuid}}`
+  - `GET /api/quote`（`source=local|cloud`、`types=a,b,...`）→ `{quote:{text,from,fromWho,uuid}}`
   - 错误 → JSON `{error, code}` + HTTP 风格状态码
 
 ### 2.2 数据与约束
@@ -41,7 +41,7 @@
 ### 2.3 外部依赖
 
 - Google Fonts CDN：离线时会退回本地字体，但桌面端应尽量内置字体或明确只用系统字体。
-- 一言句子库（本地）：Worker 已改为从随项目内置的 `data/hitokoto/{d,i,k}.json` 随机返回，不请求外部网络；桌面端复用同一份 JSON（编译进二进制或放资源目录）即可，无需 `reqwest` 与 `quote_cache`。
+- 一言句子库（本地）：项目内置 `data/hitokoto/{a..l}.json`（12 类），页面端由 `public/hitokoto-data.js` 即时读取（Worker 也可按 `types` 从 JSON 返回）；默认不请求外部网络。桌面端复用同一份数据即可。若支持可选的“从一言服务器获取”开关，仅在开启时请求 `v1.hitokoto.cn`，失败回退本地句子库（不强制缓存）。
 - 麦克风：页面本地 Web Audio，不上传；桌面 WebView 的 `getUserMedia` 权限与可用性是最大技术风险（见第 8 节）。
 
 ## 3. 推荐桌面架构
@@ -76,7 +76,7 @@ src-tauri/                    # 明天新建
   src/lib.rs                  # Tauri builder、命令注册、插件
   src/db.rs                   # SQLite 连接、迁移、任务/设置
   src/api.rs                  # api_request 路由与参数校验（与 Worker 对齐）
-  src/quote.rs                # 本地一言句子库读取与随机返回（复用 data/hitokoto）
+  src/quote.rs                # 本地一言按类型随机返回；可选云端请求与回退（复用 data/hitokoto）
   tests/                      # Rust 单元/契约测试
 ```
 
@@ -111,10 +111,10 @@ src-tauri/                    # 明天新建
 **P0（MVP 必做）**
 
 1. **离线 SQLite 数据库**：放在系统应用数据目录（`app_data_dir()/zaodu.db`），开启 WAL、`busy_timeout`；完全离线读写任务与日期。
-2. **本地设置持久化**：`app_settings` 表保存 `quoteSource`、`taskSide`；不再依赖 Cookie；保留网页与桌面同构设置项。
+2. **本地设置持久化**：`app_settings` 表保存 `quoteSource`、`quoteFromCloud`、`quoteTypes`、`taskSide`；不再依赖 Cookie；保留网页与桌面同构设置项。
 3. **本地模式编辑**：桌面默认免登录（本地老师身份），编辑页直接可用；`/api/auth/session` 返回本地老师，`/api/auth/logout` 仅返回大屏、不锁本地数据（是否要本地 PIN 见第 9 节待确认）。
 4. **字体离线化**：将页面用到的字体改为本地 woff2 或系统字体回退，去掉运行时对 Google Fonts 的依赖；网页继续保留现有 CDN 方案（或同样切换本地，M0 对比体积后决定）。
-5. **一言本地句子库**：桌面端内置 `data/hitokoto/{d,i,k}.json`（可编译进二进制或放资源目录），`src/quote.rs` 随机返回与 Worker 相同结构的 `{quote:{text,from,fromWho,uuid}}`；不请求 `v1.hitokoto.cn`、不需要网络缓存，保持三种来源与混合循环逻辑不变。
+5. **一言本地句子库与可选云端**：桌面端内置 `data/hitokoto/{a..l}.json`（可编译进二进制或放资源目录），`src/quote.rs` 按 `quoteTypes` 随机返回与 Worker 相同结构的 `{quote:{text,from,fromWho,uuid}}`；默认不请求 `v1.hitokoto.cn`，仅在 `quoteFromCloud` 开启时可选请求并回退本地，保持三种来源与混合循环逻辑不变。
 6. **编辑后大屏即时刷新**：保存任务后 Rust `emit("tasks-updated")`，大屏监听后重载当前日期任务，替代等待定时器/手动刷新。
 
 **P1（MVP 尽量做）**
@@ -167,17 +167,17 @@ CREATE TABLE IF NOT EXISTS app_settings (
   - 验证：`/edit` 与 `edit.html` 资源路由、`withGlobalTauri` 下 `invoke`、CSP + IPC、本地字体、麦克风 `getUserMedia` 权限弹窗、原生全屏、外链拦截打开系统浏览器、`document.cookie` 在自定义协议下的表现（预期不可依赖）。
   - 产出结论：确定是否启用 Rust 麦克风兜底。
 - **M1 本地后端与适配层**：`platform.js` + `api_request` + SQLite 任务/日期 + 编辑页与首页打通离线读写；编辑保存事件刷新大屏。
-- **M2 设置、金句、本地模式**：`app_settings` 迁移、本地一言句子库接入、本地编辑身份与退出逻辑、`about` 外链处理。
+- **M2 设置、金句、本地模式**：`app_settings` 迁移、本地一言句子库与类型筛选/可选云端接入、本地编辑身份与退出逻辑、`about` 外链处理。
 - **M3 体验优化**：原生全屏、防息屏/窗口记忆、备份导出导入、离线字体收尾。
 - **M4 测试与打包**：补齐 Rust 测试与适配层测试；Windows 安装包通过 CI 或 Windows 机器构建验证。
 
 ## 7. 测试计划（明天写）
 
-- **Rust 单元测试**：数据库初始化/版本迁移；任务校验边界（空白、超 200 字、7 条、日期非法）；按日期整日替换（旧记录 `active=0`、排序正确）；`task-dates` 分组；UTC+8 日期；设置读写；本地一言句子库随机返回结构。
+- **Rust 单元测试**：数据库初始化/版本迁移；任务校验边界（空白、超 200 字、7 条、日期非法）；按日期整日替换（旧记录 `active=0`、排序正确）；`task-dates` 分组；UTC+8 日期；设置读写；一言 12 类句子库、类型过滤与云端回退。
 - **契约测试**：用相同 fixture 校验桌面 `api_request` 与 Worker 响应字段、错误码一致；旧 JSON 导出可重新导入。
 - **前端适配层测试**：Node 下 mock `window.__TAURI__` 验证 `request` 包装、路径分派；确保 Web 分支仍走原 `fetch` 行为。
 - **Web 回归**：`npm test`、`npm run test:smoke`（如可跑）、无头浏览器大屏/设置/编辑流程不被 `platform.js` 引入破坏。
-- **桌面手动/冒烟**：断网启动、新建/修改/删除/按日期保存、重启后数据仍在、设置跨重启保留、一言本地句子库展示与接口异常回退、分贝球真实麦克风（有/无权限）、停止检测、全屏进出、外链在系统浏览器打开、编辑保存后大屏立即变化。
+- **桌面手动/冒烟**：断网启动、新建/修改/删除/按日期保存、重启后数据仍在、设置跨重启保留、一言类型勾选与本地即时切换、云端开关失败回退、分贝球真实麦克风（有/无权限）、停止检测、全屏进出、外链在系统浏览器打开、编辑保存后大屏立即变化。
 - **不引入**：不为测试方便而把 SQL 暴露给前端；不在前端保存明文密码。
 
 ## 8. 环境核对结果（2026-12-19，仅检查未安装）

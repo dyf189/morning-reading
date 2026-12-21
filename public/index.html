@@ -237,6 +237,15 @@ body{
 }
 .setting-select:focus{outline:2px solid rgba(180,83,9,.2);border-color:var(--c-accent)}
 .setting-status{min-height:1.1vw;margin:.7vw 0 0;font-size:clamp(11px,.76vw,14px);line-height:1.5;color:var(--c-accent2)}
+.setting-item.stacked{flex-direction:column;align-items:stretch;gap:.75vw}
+.setting-toggle{display:inline-flex;align-items:center;gap:.5vw;flex:0 0 auto;font-size:clamp(12px,.84vw,15px);line-height:1.4;color:var(--c-text);cursor:pointer;white-space:nowrap}
+.setting-toggle input{width:clamp(14px,1.05vw,18px);height:clamp(14px,1.05vw,18px);margin:0;accent-color:var(--c-accent);cursor:pointer}
+.setting-toggle:focus-within{outline:2px solid rgba(180,83,9,.25);outline-offset:2px}
+.quote-type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(86px,7.8vw,128px),1fr));gap:.5vw .65vw}
+.quote-type-option{display:flex;align-items:center;gap:.4vw;padding:.35vw .55vw;border:1px solid var(--c-border);border-radius:2px;background:var(--c-surface);font-size:clamp(11px,.8vw,15px);line-height:1.35;color:var(--c-text);cursor:pointer;transition:border-color .16s,background .16s}
+.quote-type-option:hover{border-color:var(--c-accent);background:#fdf6ea}
+.quote-type-option input{flex:0 0 auto;width:clamp(13px,.95vw,17px);height:clamp(13px,.95vw,17px);margin:0;accent-color:var(--c-accent);cursor:pointer}
+.quote-type-option:focus-within{outline:2px solid rgba(180,83,9,.25);outline-offset:1px}
 .settings-foot{display:flex;align-items:center;justify-content:space-between;gap:1vw;padding:1vw 1.5vw;border-top:1px dashed var(--c-border)}
 .settings-note{font-size:clamp(11px,.74vw,13px);line-height:1.5;color:var(--c-muted)}
 .settings-foot .mini-btn{font-size:clamp(12px,.82vw,15px);padding:.4vw .9vw}
@@ -410,14 +419,44 @@ body{
           <div class="setting-item">
             <div class="setting-info">
               <label class="setting-label" for="quoteSourceSelect">每日金句来源设置</label>
-              <p class="setting-desc">选择“每日金句”栏的来源。人民日报：内置中文励志金句；一言API（本地）：从项目内置的一言句子库随机获取，无需联网；英文金句：内置英文名言，附中文翻译与出处；混合：一言API、英文金句与人民日报循环交替展示，一言不可用时自动回退到人民日报。</p>
+              <p class="setting-desc">选择“每日金句”栏的来源。人民日报：内置中文励志金句；一言API：从本地内置句子库即时获取，也可在下方开启从一言服务器获取；英文金句：内置英文名言，附中文翻译与出处；混合：一言API、英文金句与人民日报循环交替展示，一言不可用时自动回退到人民日报。</p>
             </div>
             <select class="setting-select" id="quoteSourceSelect">
-              <option value="hitokoto">一言API（本地）</option>
+              <option value="hitokoto">一言API</option>
               <option value="renmin" selected>人民日报</option>
               <option value="english">英文金句</option>
               <option value="mix">混合</option>
             </select>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <label class="setting-label" for="quoteCloudToggle">从一言服务器获取</label>
+              <p class="setting-desc">默认关闭，从页面内置的本地一言句子库读取（即时显示与切换，无需联网）；开启后从一言 API 服务器获取所选类型的金句，获取失败时自动回退本地句子库。仅当每日金句来源为“一言API”或“混合”时生效。</p>
+            </div>
+            <label class="setting-toggle" for="quoteCloudToggle">
+              <input type="checkbox" id="quoteCloudToggle">
+              <span id="quoteCloudState">关闭</span>
+            </label>
+          </div>
+          <div class="setting-item stacked">
+            <div class="setting-info">
+              <span class="setting-label" id="quoteTypeLabel">一言金句类型</span>
+              <p class="setting-desc">勾选参与抽取的一言金句类型（可多选，至少保留一种）。默认保留文学、诗词、哲学三类，其余类型可按需勾选。</p>
+            </div>
+            <div class="quote-type-grid" id="quoteTypeGrid" role="group" aria-labelledby="quoteTypeLabel">
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="a"><span>动画</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="b"><span>漫画</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="c"><span>游戏</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="d" checked><span>文学</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="e"><span>原创</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="f"><span>网络</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="g"><span>其他</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="h"><span>影视</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="i" checked><span>诗词</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="j"><span>网易云</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="k" checked><span>哲学</span></label>
+              <label class="quote-type-option"><input type="checkbox" name="quoteType" value="l"><span>抖机灵</span></label>
+            </div>
           </div>
           <div class="setting-item">
             <div class="setting-info">
@@ -461,6 +500,7 @@ body{
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
+<script src="/hitokoto-data.js"></script>
 <script>
 /* ================= 日期时钟 ================= */
 const weekdays=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
@@ -477,7 +517,23 @@ updateClock();setInterval(updateClock,1000);
 const SETTINGS_COOKIE='zaodu_settings';
 const QUOTE_SOURCES=['hitokoto','renmin','english','mix'];
 const TASK_SIDES=['left','right'];
-const DEFAULT_SETTINGS={quoteSource:'renmin',taskSide:'left'};
+const QUOTE_TYPE_OPTIONS=[
+  {value:'a',label:'动画'},
+  {value:'b',label:'漫画'},
+  {value:'c',label:'游戏'},
+  {value:'d',label:'文学'},
+  {value:'e',label:'原创'},
+  {value:'f',label:'网络'},
+  {value:'g',label:'其他'},
+  {value:'h',label:'影视'},
+  {value:'i',label:'诗词'},
+  {value:'j',label:'网易云'},
+  {value:'k',label:'哲学'},
+  {value:'l',label:'抖机灵'}
+];
+const QUOTE_TYPE_VALUES=QUOTE_TYPE_OPTIONS.map(option=>option.value);
+const DEFAULT_QUOTE_TYPES=['d','i','k'];
+const DEFAULT_SETTINGS={quoteSource:'renmin',taskSide:'left',quoteFromCloud:false,quoteTypes:[...DEFAULT_QUOTE_TYPES]};
 const settingsOverlay=document.getElementById('settingsOverlay');
 const settingsBtn=document.getElementById('settingsBtn');
 const settingsCloseBtn=document.getElementById('settingsCloseBtn');
@@ -487,26 +543,34 @@ const settingsTabs=Array.from(document.querySelectorAll('.settings-nav-item'));
 const settingsPanels={personalize:document.getElementById('settingsPanelPersonalize'),about:document.getElementById('settingsPanelAbout')};
 const quoteSourceSelect=document.getElementById('quoteSourceSelect');
 const taskSideSelect=document.getElementById('taskSideSelect');
+const quoteCloudToggle=document.getElementById('quoteCloudToggle');
+const quoteCloudState=document.getElementById('quoteCloudState');
+const quoteTypeInputs=Array.from(document.querySelectorAll('input[name="quoteType"]'));
 const settingStatus=document.getElementById('settingStatus');
 const dashEl=document.querySelector('.dash');
 const mainGridEl=document.getElementById('mainGrid');
 
 function normalizeSettings(raw){
-  const result={...DEFAULT_SETTINGS};
+  const result={...DEFAULT_SETTINGS,quoteTypes:[...DEFAULT_SETTINGS.quoteTypes]};
   if(raw&&typeof raw==='object'){
     if(QUOTE_SOURCES.includes(raw.quoteSource))result.quoteSource=raw.quoteSource;
     if(TASK_SIDES.includes(raw.taskSide))result.taskSide=raw.taskSide;
+    if(typeof raw.quoteFromCloud==='boolean')result.quoteFromCloud=raw.quoteFromCloud;
+    if(Array.isArray(raw.quoteTypes)){
+      const picked=QUOTE_TYPE_VALUES.filter(type=>raw.quoteTypes.includes(type));
+      if(picked.length)result.quoteTypes=picked;
+    }
   }
   return result;
 }
 function readSettingsFromCookie(){
   const prefix=SETTINGS_COOKIE+'=';
   const entry=document.cookie.split(';').map(item=>item.trim()).find(item=>item.startsWith(prefix));
-  if(!entry)return {...DEFAULT_SETTINGS};
+  if(!entry)return normalizeSettings(DEFAULT_SETTINGS);
   try{
     return normalizeSettings(JSON.parse(decodeURIComponent(entry.slice(prefix.length))));
   }catch{
-    return {...DEFAULT_SETTINGS};
+    return normalizeSettings(DEFAULT_SETTINGS);
   }
 }
 function saveSettingsToCookie(next){
@@ -523,6 +587,9 @@ let settings=readSettingsFromCookie();
 applyLayoutSettings();
 quoteSourceSelect.value=settings.quoteSource;
 taskSideSelect.value=settings.taskSide;
+quoteCloudToggle.checked=settings.quoteFromCloud;
+quoteCloudState.textContent=settings.quoteFromCloud?'开启':'关闭';
+quoteTypeInputs.forEach(input=>{input.checked=settings.quoteTypes.includes(input.value);});
 
 /* ================= 每日金句 ================= */
 const RENMIN_QUOTES=[
@@ -618,7 +685,32 @@ function formatHitokotoSource(quote){
   if(quote.fromWho&&quote.from&&quote.fromWho!==quote.from)return '一言 · '+quote.fromWho+'《'+quote.from+'》';
   if(quote.fromWho)return '一言 · '+quote.fromWho;
   if(quote.from)return '一言 · 《'+quote.from+'》';
-  return '一言API（本地）';
+  return '一言API';
+}
+function pickLocalQuote(types){
+  const data=window.ZAODU_HITOKOTO_DATA;
+  if(!data||typeof data!=='object')return null;
+  const lists=[];
+  let total=0;
+  for(const type of types){
+    const list=data[type];
+    if(Array.isArray(list)&&list.length){lists.push(list);total+=list.length;}
+  }
+  if(!total)return null;
+  let index=Math.floor(Math.random()*total);
+  for(const list of lists){
+    if(index<list.length){
+      const item=list[index];
+      if(!Array.isArray(item)||typeof item[0]!=='string'||!item[0].trim())return null;
+      return {
+        text:item[0],
+        from:typeof item[1]==='string'?item[1]:'',
+        fromWho:typeof item[2]==='string'?item[2]:''
+      };
+    }
+    index-=list.length;
+  }
+  return null;
 }
 function renderHitokotoQuote(quote){
   quoteTextEl.classList.remove('en');
@@ -650,14 +742,26 @@ async function loadQuote(options){
     renderLocalQuote(Boolean(opts.advance));
     return;
   }
+  if(!settings.quoteFromCloud){
+    const localQuote=pickLocalQuote(settings.quoteTypes);
+    if(localQuote){
+      quoteNextBtn.disabled=false;
+      renderHitokotoQuote(localQuote);
+      return;
+    }
+  }
   quoteNextBtn.disabled=true;
   quoteTextEl.classList.remove('en');
-  quoteTextEl.textContent='正在读取一言金句…';
+  quoteTextEl.textContent=settings.quoteFromCloud?'正在从一言服务器获取金句…':'正在读取一言金句…';
   quoteTranslationEl.hidden=true;
   quoteTranslationEl.textContent='';
-  quoteSourceEl.textContent='一言API（本地）';
+  quoteSourceEl.textContent='一言API';
   try{
-    const data=await apiRequest('/api/quote',{method:'GET'});
+    const query=new URLSearchParams({
+      source:settings.quoteFromCloud?'cloud':'local',
+      types:settings.quoteTypes.join(',')
+    });
+    const data=await apiRequest('/api/quote?'+query.toString(),{method:'GET'});
     if(seq!==quoteRequestSeq)return;
     if(!data.quote||typeof data.quote.text!=='string'||!data.quote.text.trim()){
       throw new Error('金句数据格式异常。');
@@ -665,6 +769,14 @@ async function loadQuote(options){
     renderHitokotoQuote(data.quote);
   }catch(error){
     if(seq!==quoteRequestSeq)return;
+    if(settings.quoteFromCloud){
+      const fallback=pickLocalQuote(settings.quoteTypes);
+      if(fallback){
+        renderHitokotoQuote(fallback);
+        if(opts.notifyError)showToast('一言服务器暂时不可用，已改用本地一言金句。',true);
+        return;
+      }
+    }
     renderLocalQuote(Boolean(opts.advance));
     quoteSourceEl.textContent=RENMIN_SOURCE_LABEL+'（一言暂不可用）';
     if(opts.notifyError)showToast('一言金句暂时无法读取，已临时使用人民日报金句。',true);
@@ -714,6 +826,9 @@ settingsTabs.forEach((button,index)=>{
 function syncSettingsUi(){
   quoteSourceSelect.value=settings.quoteSource;
   taskSideSelect.value=settings.taskSide;
+  quoteCloudToggle.checked=settings.quoteFromCloud;
+  quoteCloudState.textContent=settings.quoteFromCloud?'开启':'关闭';
+  quoteTypeInputs.forEach(input=>{input.checked=settings.quoteTypes.includes(input.value);});
   settingStatus.textContent='';
 }
 function openSettings(){
@@ -765,6 +880,45 @@ taskSideSelect.addEventListener('change',()=>{
   settingStatus.textContent=saved
     ?'已保存到本机 Cookie，'+label+'。'
     :'浏览器禁止写入 Cookie，设置可能无法保留。';
+});
+function reloadQuoteForHitokotoSettings(){
+  if(settings.quoteSource==='hitokoto'){
+    loadQuote({notifyError:true});
+  }else if(settings.quoteSource==='mix'){
+    mixStep=0;
+    loadQuote({notifyError:true});
+  }
+}
+quoteCloudToggle.addEventListener('change',()=>{
+  settings=saveSettingsToCookie({...settings,quoteFromCloud:quoteCloudToggle.checked});
+  quoteCloudState.textContent=settings.quoteFromCloud?'开启':'关闭';
+  const saved=readSettingsFromCookie().quoteFromCloud===settings.quoteFromCloud;
+  settingStatus.textContent=saved
+    ?'已保存到本机 Cookie，一言金句改为'+(settings.quoteFromCloud?'从一言服务器获取。':'从本地句子库即时获取。')
+    :'浏览器禁止写入 Cookie，设置可能无法保留。';
+  if(settings.quoteSource==='hitokoto'||settings.quoteSource==='mix'){
+    reloadQuoteForHitokotoSettings();
+  }
+});
+quoteTypeInputs.forEach(input=>{
+  input.addEventListener('change',()=>{
+    const selected=quoteTypeInputs.filter(item=>item.checked).map(item=>item.value);
+    if(!selected.length){
+      input.checked=true;
+      settingStatus.textContent='至少需要保留一种金句类型。';
+      return;
+    }
+    const types=QUOTE_TYPE_VALUES.filter(type=>selected.includes(type));
+    settings=saveSettingsToCookie({...settings,quoteTypes:types});
+    const names=QUOTE_TYPE_OPTIONS.filter(option=>types.includes(option.value)).map(option=>option.label).join('、');
+    const saved=JSON.stringify(readSettingsFromCookie().quoteTypes)===JSON.stringify(settings.quoteTypes);
+    settingStatus.textContent=saved
+      ?'已保存到本机 Cookie，一言金句类型：'+names+'。'
+      :'浏览器禁止写入 Cookie，设置可能无法保留。';
+    if(settings.quoteSource==='hitokoto'||settings.quoteSource==='mix'){
+      reloadQuoteForHitokotoSettings();
+    }
+  });
 });
 
 /* ================= 今日早读任务：按日期读取 ================= */

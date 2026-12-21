@@ -13,6 +13,7 @@
     "db:migrate:local": "wrangler d1 migrations apply zaodu-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply zaodu-db --remote",
     "teacher:new": "node scripts/create-teacher.mjs",
+    "quotes:build": "node scripts/build-quote-data.mjs",
     "test": "node --test test/*.test.mjs",
     "test:smoke": "node scripts/smoke-test.mjs"
   },

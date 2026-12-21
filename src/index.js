@@ -1,6 +1,15 @@
+import quotesA from "../data/hitokoto/a.json" with { type: "json" };
+import quotesB from "../data/hitokoto/b.json" with { type: "json" };
+import quotesC from "../data/hitokoto/c.json" with { type: "json" };
 import quotesD from "../data/hitokoto/d.json" with { type: "json" };
+import quotesE from "../data/hitokoto/e.json" with { type: "json" };
+import quotesF from "../data/hitokoto/f.json" with { type: "json" };
+import quotesG from "../data/hitokoto/g.json" with { type: "json" };
+import quotesH from "../data/hitokoto/h.json" with { type: "json" };
 import quotesI from "../data/hitokoto/i.json" with { type: "json" };
+import quotesJ from "../data/hitokoto/j.json" with { type: "json" };
 import quotesK from "../data/hitokoto/k.json" with { type: "json" };
+import quotesL from "../data/hitokoto/l.json" with { type: "json" };
 import {
   SESSION_COOKIE,
   clearSessionCookie,
@@ -21,8 +30,13 @@ const USERNAME_PATTERN = /^[a-z0-9][a-z0-9._-]{2,31}$/;
 // 学校按北京时间（Asia/Shanghai，无夏令时）判断“今天”，与 migration 的 '+8 hours' 一致。
 const SCHOOL_UTC_OFFSET_MS = 8 * 60 * 60 * 1000;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-// 大屏“每日金句”选择一言时，从随项目内置、经筛选的本地句子库（data/hitokoto）随机返回，不请求外部网络。
+// 大屏“每日金句”选择一言时，默认从随项目内置、经筛选的本地句子库（data/hitokoto）随机返回；
+// 也可按请求参数 source=cloud 从一言服务器获取对应类型金句。
+const QUOTE_TYPE_CODES = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"];
+const DEFAULT_QUOTE_TYPES = ["d", "i", "k"];
 const QUOTE_MAX_LENGTH = 200;
+const HITOKOTO_API_URL = "https://v1.hitokoto.cn/";
+const HITOKOTO_TIMEOUT_MS = 4000;
 
 // D1 兜底限流参数（仅在两个 Rate Limiting Binding 都不存在时使用）。
 const LOGIN_FAILURE_WINDOW_SECONDS = 15 * 60;
@@ -641,34 +655,144 @@ async function handleDeleteTask(request, env, taskId) {
   );
 }
 
-function buildLocalQuotes() {
+const QUOTE_SOURCES_BY_TYPE = {
+  a: quotesA,
+  b: quotesB,
+  c: quotesC,
+  d: quotesD,
+  e: quotesE,
+  f: quotesF,
+  g: quotesG,
+  h: quotesH,
+  i: quotesI,
+  j: quotesJ,
+  k: quotesK,
+  l: quotesL,
+};
+
+function buildLocalQuoteLibrary() {
+  const byType = {};
   const seen = new Set();
-  const quotes = [];
-  for (const list of [quotesD, quotesI, quotesK]) {
-    for (const item of list) {
+  for (const type of QUOTE_TYPE_CODES) {
+    const list = [];
+    for (const item of QUOTE_SOURCES_BY_TYPE[type]) {
       const text = typeof item?.hitokoto === "string" ? item.hitokoto.trim().slice(0, QUOTE_MAX_LENGTH) : "";
       if (!text || seen.has(text)) continue;
       seen.add(text);
-      quotes.push({
+      list.push({
         text,
         from: typeof item.from === "string" ? item.from.trim().slice(0, 100) : "",
         fromWho: typeof item.from_who === "string" ? item.from_who.trim().slice(0, 100) : "",
         uuid: typeof item.uuid === "string" ? item.uuid : "",
       });
     }
+    byType[type] = list;
   }
-  return quotes;
+  return byType;
 }
 
-const LOCAL_QUOTES = buildLocalQuotes();
+const LOCAL_QUOTES_BY_TYPE = buildLocalQuoteLibrary();
 
-function handleQuote() {
-  if (LOCAL_QUOTES.length === 0) {
-    return apiError(503, "QUOTE_UNAVAILABLE", "本地一言句子库为空。");
+function toPublicQuote(quote) {
+  return {
+    text: quote.text,
+    from: quote.from,
+    fromWho: quote.fromWho,
+    uuid: quote.uuid,
+  };
+}
+
+function parseQuoteTypes(raw) {
+  if (raw === null) return DEFAULT_QUOTE_TYPES.slice();
+  const types = [];
+  for (const part of raw.split(",")) {
+    const type = part.trim().toLowerCase();
+    if (!type) continue;
+    if (!QUOTE_TYPE_CODES.includes(type)) return null;
+    if (!types.includes(type)) types.push(type);
   }
+  return types.length ? types : DEFAULT_QUOTE_TYPES.slice();
+}
+
+function pickLocalQuote(types) {
+  const lists = [];
+  let total = 0;
+  for (const type of types) {
+    const list = LOCAL_QUOTES_BY_TYPE[type];
+    if (list && list.length) {
+      lists.push(list);
+      total += list.length;
+    }
+  }
+  if (!total) return null;
   const random = new Uint32Array(1);
   crypto.getRandomValues(random);
-  return json({ quote: LOCAL_QUOTES[random[0] % LOCAL_QUOTES.length] });
+  let index = random[0] % total;
+  for (const list of lists) {
+    if (index < list.length) return list[index];
+    index -= list.length;
+  }
+  return null;
+}
+
+async function handleCloudQuote(types) {
+  const upstreamUrl = new URL(HITOKOTO_API_URL);
+  upstreamUrl.searchParams.set("encode", "json");
+  for (const type of types) upstreamUrl.searchParams.append("c", type);
+
+  let upstream;
+  try {
+    upstream = await fetch(upstreamUrl.toString(), {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(HITOKOTO_TIMEOUT_MS),
+    });
+  } catch (error) {
+    console.error("quote_fetch_error", error instanceof Error ? error.message : String(error));
+    return apiError(502, "QUOTE_UPSTREAM_ERROR", "一言服务暂时不可用，请稍后重试。");
+  }
+  if (!upstream.ok) {
+    return apiError(502, "QUOTE_UPSTREAM_ERROR", "一言服务暂时不可用，请稍后重试。");
+  }
+  let data;
+  try {
+    data = await upstream.json();
+  } catch {
+    return apiError(502, "QUOTE_INVALID", "一言返回内容异常。");
+  }
+  const text = typeof data?.hitokoto === "string" ? data.hitokoto.trim().slice(0, QUOTE_MAX_LENGTH) : "";
+  if (!text) {
+    return apiError(502, "QUOTE_INVALID", "一言返回内容异常。");
+  }
+  const from = typeof data.from === "string" ? data.from.trim().slice(0, 100) : "";
+  const fromWho = typeof data.from_who === "string" ? data.from_who.trim().slice(0, 100) : "";
+  return json({
+    quote: {
+      text,
+      from,
+      fromWho,
+      uuid: typeof data.uuid === "string" ? data.uuid : "",
+    },
+  });
+}
+
+async function handleQuote(request) {
+  const url = new URL(request.url);
+  const source = url.searchParams.get("source") || "local";
+  if (source !== "local" && source !== "cloud") {
+    return apiError(400, "INVALID_SOURCE", "source 参数仅支持 local 或 cloud。");
+  }
+  const types = parseQuoteTypes(url.searchParams.get("types"));
+  if (!types) {
+    return apiError(400, "INVALID_TYPES", "金句类型参数无效，仅支持 a-l。");
+  }
+  if (source === "cloud") {
+    return handleCloudQuote(types);
+  }
+  const quote = pickLocalQuote(types);
+  if (!quote) {
+    return apiError(503, "QUOTE_UNAVAILABLE", "所选类型暂无本地一言金句。");
+  }
+  return json({ quote: toPublicQuote(quote) });
 }
 
 function parseTaskId(pathname) {
@@ -707,7 +831,7 @@ async function routeApi(request, env) {
   }
   if (pathname === "/api/quote") {
     if (method !== "GET") return methodNotAllowed("GET");
-    return handleQuote();
+    return handleQuote(request);
   }
 
   const taskId = parseTaskId(pathname);

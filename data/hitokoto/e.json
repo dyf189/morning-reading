@@ -196,20 +196,6 @@
     "length": 31
   },
   {
-    "id": 361,
-    "uuid": "e5f59f93-80be-4bec-9a03-964d7bd426fa",
-    "hitokoto": "那双紧握不放的手……抓住的是希望……亦或是绝望……",
-    "type": "e",
-    "from": "sseeyyou",
-    "from_who": null,
-    "creator": "sseeyyou",
-    "creator_uid": 0,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1468949361",
-    "length": 25
-  },
-  {
     "id": 362,
     "uuid": "2098be08-b271-4fdd-aa19-c5fce0d77b75",
     "hitokoto": "我不会接受我不要的未来，哪怕是命中注定。",
@@ -364,20 +350,6 @@
     "length": 16
   },
   {
-    "id": 374,
-    "uuid": "0337f7d0-7ab0-459f-af05-14dc41b8a9ad",
-    "hitokoto": "每当对这个世界感到绝望的时候，买一包泡面，然后告诉自己：我们的泡面是有酱包的。",
-    "type": "e",
-    "from": "以风之名",
-    "from_who": null,
-    "creator": "以风之名",
-    "creator_uid": 0,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1468949381",
-    "length": 39
-  },
-  {
     "id": 375,
     "uuid": "2da10ca0-ba36-428e-8cdb-0b1fecbefd36",
     "hitokoto": "彼此相互推卸不幸是没有结果的。",
@@ -390,20 +362,6 @@
     "commit_from": "web",
     "created_at": "1468949386",
     "length": 15
-  },
-  {
-    "id": 376,
-    "uuid": "c7a9597a-c681-4179-8c63-a8a2af1810fa",
-    "hitokoto": "没有动漫的世界，就是没有的光明的大地！",
-    "type": "e",
-    "from": "617969448",
-    "from_who": null,
-    "creator": "617969448",
-    "creator_uid": 0,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1468949398",
-    "length": 19
   },
   {
     "id": 377,
@@ -488,20 +446,6 @@
     "commit_from": "web",
     "created_at": "1478787580",
     "length": 16
-  },
-  {
-    "id": 759,
-    "uuid": "15fdecee-d0f5-4128-bf7e-55b07add4155",
-    "hitokoto": "那双紧握不放的手…抓住的是希望…亦或是绝望…",
-    "type": "e",
-    "from": "原创",
-    "from_who": null,
-    "creator": "hitokoto",
-    "creator_uid": 1775,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1478787580",
-    "length": 22
   },
   {
     "id": 766,
@@ -700,20 +644,6 @@
     "length": 24
   },
   {
-    "id": 936,
-    "uuid": "93464c63-5f17-4d7e-88be-de2e42859a33",
-    "hitokoto": "你的电脑，我的权限；你的命运，由我做主。",
-    "type": "e",
-    "from": "原创",
-    "from_who": null,
-    "creator": "hitokoto",
-    "creator_uid": 1775,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1478787580",
-    "length": 20
-  },
-  {
     "id": 944,
     "uuid": "e571c630-93fb-4d06-a991-6ae61e6838eb",
     "hitokoto": "炎炎夏季，暴雨连连，心如荒漠，人如飘絮，形如枯槁，骨如细柴。",
@@ -740,20 +670,6 @@
     "commit_from": "web",
     "created_at": "1481086547",
     "length": 30
-  },
-  {
-    "id": 1009,
-    "uuid": "7dd49e69-9a04-4ad4-b5b0-411d55c740ef",
-    "hitokoto": "人们要是没有回忆就活不下去，但是只有回忆的话也活不下去。梦总是有会醒来的时候，不会醒的梦总有一天会变成悲伤。",
-    "type": "e",
-    "from": "原创",
-    "from_who": null,
-    "creator": "942903628",
-    "creator_uid": 0,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1481086547",
-    "length": 54
   },
   {
     "id": 1078,
@@ -810,20 +726,6 @@
     "commit_from": "web",
     "created_at": "1482047360",
     "length": 10
-  },
-  {
-    "id": 1119,
-    "uuid": "e3fb6114-c3a9-4206-9e56-3e3e6cc34c6f",
-    "hitokoto": "我讨厌一会充满希望一会变成绝望，我们已经受够了期待落空了。",
-    "type": "e",
-    "from": "流星之绊",
-    "from_who": "东野圭吾",
-    "creator": "505622287",
-    "creator_uid": 0,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1482047360",
-    "length": 29
   },
   {
     "id": 1125,
@@ -1064,20 +966,6 @@
     "length": 27
   },
   {
-    "id": 1187,
-    "uuid": "a3455375-329e-4bab-ba96-533a3a8dec08",
-    "hitokoto": "人总是害怕死亡，却殊不知有出生之时必有死亡之日。",
-    "type": "e",
-    "from": "不善",
-    "from_who": null,
-    "creator": "不善",
-    "creator_uid": 433,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1498005544",
-    "length": 24
-  },
-  {
     "id": 1188,
     "uuid": "8d117aee-15d8-4d52-99f5-4107fd3c24e3",
     "hitokoto": "宣纸泛黄，时间流逝，即使眨眼即过，也要抓住那瞬间的辉煌。",
@@ -1230,20 +1118,6 @@
     "commit_from": "web",
     "created_at": "1501080854",
     "length": 31
-  },
-  {
-    "id": 1239,
-    "uuid": "a24215e4-7861-4a46-86c6-ebe8b6aece62",
-    "hitokoto": "愿留在Minecraft，也不愿回到现实。",
-    "type": "e",
-    "from": "Lipww1234",
-    "from_who": null,
-    "creator": "Lipww1234",
-    "creator_uid": 514,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1503820685",
-    "length": 21
   },
   {
     "id": 1283,
@@ -1498,20 +1372,6 @@
     "length": 14
   },
   {
-    "id": 1378,
-    "uuid": "bd63bb2a-5872-4276-9d2c-95d5d0c4b681",
-    "hitokoto": "其实本来就没有什么大彻大悟，不过是找到一个够麻痹自己一生的理由。",
-    "type": "e",
-    "from": "原创",
-    "from_who": null,
-    "creator": "ChewBen",
-    "creator_uid": 1177,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1519146511",
-    "length": 32
-  },
-  {
     "id": 1384,
     "uuid": "a7be9e89-5869-4db0-a6ff-f67af25aee2c",
     "hitokoto": "美食之于他们是爱、是救赎、是一切美好及温暖的集合",
@@ -1524,20 +1384,6 @@
     "commit_from": "web",
     "created_at": "1516593534",
     "length": 24
-  },
-  {
-    "id": 3582,
-    "uuid": "8d48c8bd-4996-49a2-9751-19f67ef5cef5",
-    "hitokoto": "彼岸花花开彼岸，断肠草草断肝肠。",
-    "type": "e",
-    "from": "MXLBS",
-    "from_who": null,
-    "creator": "MXLBS",
-    "creator_uid": 1288,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1521289517",
-    "length": 16
   },
   {
     "id": 3588,
@@ -1666,20 +1512,6 @@
     "length": 11
   },
   {
-    "id": 3672,
-    "uuid": "5bd4dadd-f4f3-4442-a51c-2cbc9a9fc81c",
-    "hitokoto": "OIer和拉拉人都是应该相信奇迹的",
-    "type": "e",
-    "from": "SilverN",
-    "from_who": null,
-    "creator": "Labelray",
-    "creator_uid": 1634,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1529076429",
-    "length": 17
-  },
-  {
     "id": 3673,
     "uuid": "8e532150-5e7a-4d07-9b6b-7a4971dcc9d8",
     "hitokoto": "现在得到的将来定将十倍失去",
@@ -1748,20 +1580,6 @@
     "commit_from": "web",
     "created_at": "1530410282",
     "length": 43
-  },
-  {
-    "id": 3680,
-    "uuid": "4113af30-7377-438e-a3f5-3d159c43c82d",
-    "hitokoto": "好想把网易云留给自己后代，因为我的的青春里有太多的歌曲，希望他们能记起。",
-    "type": "e",
-    "from": "ccdalao",
-    "from_who": null,
-    "creator": "KKMC",
-    "creator_uid": 312,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1530410300",
-    "length": 36
   },
   {
     "id": 3683,
@@ -2156,20 +1974,6 @@
     "length": 18
   },
   {
-    "id": 3820,
-    "uuid": "ceaa98b0-9d48-4a5a-b506-e1c25bab33a5",
-    "hitokoto": "事实总是露骨地斥责我，有些痛苦是不能体尝的。",
-    "type": "e",
-    "from": "听海听心",
-    "from_who": null,
-    "creator": "听海听心",
-    "creator_uid": 1985,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1535439597",
-    "length": 22
-  },
-  {
     "id": 3822,
     "uuid": "40d2e6f7-11c4-4e08-a317-8306dd570717",
     "hitokoto": "该来的回忆总令人回味。不该来的，迟早逝去。",
@@ -2280,20 +2084,6 @@
     "commit_from": "web",
     "created_at": "1537159222",
     "length": 15
-  },
-  {
-    "id": 3888,
-    "uuid": "561acf75-0ebf-42c0-8306-81701ee46dff",
-    "hitokoto": "卑屈游戏谁是先该离场的呢？",
-    "type": "e",
-    "from": "兰斯洛特",
-    "from_who": null,
-    "creator": "兰斯落洛特",
-    "creator_uid": 2078,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1537417401",
-    "length": 13
   },
   {
     "id": 3891,
@@ -2730,34 +2520,6 @@
     "length": 30
   },
   {
-    "id": 4114,
-    "uuid": "707fbfe2-b839-4e90-9c17-f25bbacf5a98",
-    "hitokoto": "程序漏洞叫特性，设计漏洞叫特色",
-    "type": "e",
-    "from": "沃·兹基·硕得",
-    "from_who": null,
-    "creator": "语冰夏虫",
-    "creator_uid": 2263,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1540725706",
-    "length": 15
-  },
-  {
-    "id": 4131,
-    "uuid": "600d7269-99e9-49e2-95b9-3f9626e05423",
-    "hitokoto": "别人走在拼命赚钱，而我赚不到，我感觉我和这个世界格格不入",
-    "type": "e",
-    "from": "二十一",
-    "from_who": null,
-    "creator": "二十一",
-    "creator_uid": 2361,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1542693931",
-    "length": 28
-  },
-  {
     "id": 4142,
     "uuid": "c8363ebb-00a1-4695-91c6-e5f217f7ae59",
     "hitokoto": "你能留给岁月的，岁月能留给你的，除了一个最好的自己，别无他物。",
@@ -2952,20 +2714,6 @@
     "commit_from": "web",
     "created_at": "1546145687",
     "length": 22
-  },
-  {
-    "id": 4222,
-    "uuid": "a7d689b8-9006-481e-8a9f-71de7b844b0c",
-    "hitokoto": "无论如何轮回做出选择，终将还是会后悔。",
-    "type": "e",
-    "from": "HUAMBAKA",
-    "from_who": null,
-    "creator": "HUAMBAKA",
-    "creator_uid": 2588,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1546440545",
-    "length": 19
   },
   {
     "id": 4233,
@@ -3290,20 +3038,6 @@
     "length": 24
   },
   {
-    "id": 4499,
-    "uuid": "ec6028b8-3e54-4177-8545-b9bb3bfe16f5",
-    "hitokoto": "我也要AK IOI！",
-    "type": "e",
-    "from": "zyd",
-    "from_who": null,
-    "creator": "陈俊豪",
-    "creator_uid": 3452,
-    "reviewer": 0,
-    "commit_from": "web",
-    "created_at": "1562111095",
-    "length": 10
-  },
-  {
     "id": 4509,
     "uuid": "d8dc797d-2fa0-45f8-9499-d5cfe88a40ac",
     "hitokoto": "世事变迁，沧海桑田，它在万维网的角落，等着哥伦布和他的船员。",
@@ -3598,20 +3332,6 @@
     "length": 40
   },
   {
-    "id": 4674,
-    "uuid": "1ff4a1ab-94ad-4dda-b6e2-2a1b166d492f",
-    "hitokoto": "焦虑像毒瘾，让人想对死亡说你好……",
-    "type": "e",
-    "from": "原创",
-    "from_who": null,
-    "creator": "amor耳朵",
-    "creator_uid": 3987,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1569491941",
-    "length": 17
-  },
-  {
     "id": 4693,
     "uuid": "7d475d9e-7f66-4ade-b20d-6c18af1d42c7",
     "hitokoto": "对过去遗忘，对现在荒唐，对未来迷茫； 大部分人如此，小部分人即便如此，也没行动改变。",
@@ -3624,20 +3344,6 @@
     "commit_from": "web",
     "created_at": "1570453353",
     "length": 43
-  },
-  {
-    "id": 4694,
-    "uuid": "a9036c4e-3186-42b3-a1c6-398d489e9d00",
-    "hitokoto": "世界真可怕，想回到妈妈的肚子里。",
-    "type": "e",
-    "from": "年轻人的颓丧",
-    "from_who": null,
-    "creator": "萖呓儿",
-    "creator_uid": 4032,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1570453940",
-    "length": 16
   },
   {
     "id": 4696,
@@ -3962,20 +3668,6 @@
     "length": 21
   },
   {
-    "id": 4886,
-    "uuid": "13200026-fa81-472f-a784-af8380faf7c6",
-    "hitokoto": "或许我们真的不配拥有一些美好的事物",
-    "type": "e",
-    "from": "原创",
-    "from_who": null,
-    "creator": "七夏浅笑",
-    "creator_uid": 1532,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1572252674",
-    "length": 17
-  },
-  {
     "id": 4894,
     "uuid": "f0136d60-c81b-47f4-8859-59e314a4c2eb",
     "hitokoto": "也罢就这样吧，淡看缘起缘落，有缘聚，无缘不见",
@@ -4004,20 +3696,6 @@
     "length": 18
   },
   {
-    "id": 4930,
-    "uuid": "db404adf-b790-43c5-8997-55c88db449f4",
-    "hitokoto": "一生能有多少次机会能遇到喜欢成这样的人呢？付出点时间和生命又如何呢？",
-    "type": "e",
-    "from": "旧梦",
-    "from_who": null,
-    "creator": "旧梦酱",
-    "creator_uid": 4115,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1574688599",
-    "length": 34
-  },
-  {
     "id": 4931,
     "uuid": "815361ef-fa19-444f-a30b-1560f1059ad9",
     "hitokoto": "面子都是互相给的。",
@@ -4044,20 +3722,6 @@
     "commit_from": "web",
     "created_at": "1575721468",
     "length": 54
-  },
-  {
-    "id": 4953,
-    "uuid": "b5a17268-bb44-41d0-a8a2-9e68408cb462",
-    "hitokoto": "生命本是没有意义的,但生命的存在即是其意义,更多的意义需要自己寻找,而不是课本的灌输.",
-    "type": "e",
-    "from": "自己",
-    "from_who": null,
-    "creator": "Fox Fairy",
-    "creator_uid": 4436,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1575732088",
-    "length": 43
   },
   {
     "id": 4954,
@@ -4214,20 +3878,6 @@
     "length": 14
   },
   {
-    "id": 5039,
-    "uuid": "eefe3d1c-8302-4ffa-83ed-c737350a47b7",
-    "hitokoto": "如果只是路过，那我就在终点等你。",
-    "type": "e",
-    "from": "北省",
-    "from_who": null,
-    "creator": "东滨乙",
-    "creator_uid": 4521,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1578180608",
-    "length": 16
-  },
-  {
     "id": 5040,
     "uuid": "21b22a64-8154-4996-ba49-bd1efdbdcc8f",
     "hitokoto": "生活原本沉闷，但跑起来就会有风。",
@@ -4366,20 +4016,6 @@
     "commit_from": "web",
     "created_at": "1582100942",
     "length": 41
-  },
-  {
-    "id": 5148,
-    "uuid": "86380b6d-fccb-4cff-9f5c-5350a98b09cd",
-    "hitokoto": "满天繁星思绪起，一言一诺只为你。",
-    "type": "e",
-    "from": "fine",
-    "from_who": null,
-    "creator": "ƒine",
-    "creator_uid": 4433,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1575717614",
-    "length": 16
   },
   {
     "id": 5163,
@@ -4690,20 +4326,6 @@
     "length": 16
   },
   {
-    "id": 5352,
-    "uuid": "f7e6db82-12e2-4c1b-acf5-d5f4beb49d46",
-    "hitokoto": "为了能体面地死去而狼狈地活着。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "夙鱼",
-    "creator": "ash",
-    "creator_uid": 5670,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1585366452",
-    "length": 15
-  },
-  {
     "id": 5353,
     "uuid": "95991a54-4628-44a7-ab12-408c29e886db",
     "hitokoto": "入夜随孤灯等昙花开。",
@@ -4774,20 +4396,6 @@
     "length": 21
   },
   {
-    "id": 5368,
-    "uuid": "fec66eab-ccfc-43b7-bb29-adbcd58e7dc2",
-    "hitokoto": "可能我表述的太过明显，毕竟梦里常出现你的脸，他一遍一遍让我反复失眠，但这都不是重点，无解的是 很多话我已藏了大半年。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "Qicloud",
-    "creator": "Qicloud",
-    "creator_uid": 4635,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1585493324",
-    "length": 58
-  },
-  {
     "id": 5369,
     "uuid": "8d81788d-3e33-454c-8726-0a9cf55cba9f",
     "hitokoto": "许久未见的朋友，定会在梦里，有一次无需言语的交流。",
@@ -4814,20 +4422,6 @@
     "commit_from": "web",
     "created_at": "1585474898",
     "length": 30
-  },
-  {
-    "id": 5375,
-    "uuid": "8d742dd4-e975-4be4-8323-9115c3256344",
-    "hitokoto": "输了你，赢了这个世界也没意义。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "Qicloud",
-    "creator": "Qicloud",
-    "creator_uid": 4635,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1585493095",
-    "length": 15
   },
   {
     "id": 5376,
@@ -5010,20 +4604,6 @@
     "commit_from": "web",
     "created_at": "1588064435",
     "length": 19
-  },
-  {
-    "id": 5977,
-    "uuid": "6fbb8815-c9a1-4d4e-ace5-e6bbd38b8a26",
-    "hitokoto": "不是我熬夜，是黑夜需要我这颗璀璨明亮的星。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "希铁石z",
-    "creator": "希铁石",
-    "creator_uid": 5496,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1588064353",
-    "length": 21
   },
   {
     "id": 5978,
@@ -5362,20 +4942,6 @@
     "length": 20
   },
   {
-    "id": 6112,
-    "uuid": "1ff99d94-4529-4ae1-98f1-89b4d968d5ba",
-    "hitokoto": "他们的人生本该是充满希望，而不是在深渊的泥潭里绝望的打滚。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "陈树凤",
-    "creator": "陈树凤",
-    "creator_uid": 5678,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1588553889",
-    "length": 29
-  },
-  {
     "id": 6113,
     "uuid": "6dcaffe9-6536-4c86-b5a8-20522d0d9c29",
     "hitokoto": "星河浩瀚，万人争渡。",
@@ -5446,34 +5012,6 @@
     "length": 16
   },
   {
-    "id": 6143,
-    "uuid": "d5ea6722-a141-407d-994e-fcf9154c8485",
-    "hitokoto": "我喜欢同性的可能性只有百分之一，而你就是那百分之一，也是我的唯一。",
-    "type": "e",
-    "from": "一叶知秋",
-    "from_who": "残灯晓霜",
-    "creator": "残灯晓霜",
-    "creator_uid": 6140,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1589003693",
-    "length": 33
-  },
-  {
-    "id": 6145,
-    "uuid": "21560587-c4f5-4347-a760-8dab1b1d755a",
-    "hitokoto": "当你面临死亡时，当你参加亲人葬礼的时候，当你看到无数的死亡时，你会真真切切地领悟它，看透它。最后化为四个字：即死领悟。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "石夜道转",
-    "creator": "流木却邪",
-    "creator_uid": 5700,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1589034169",
-    "length": 59
-  },
-  {
     "id": 6146,
     "uuid": "fe98f3da-3ff1-4fce-ba90-9e8eb0bd1cdd",
     "hitokoto": "我披上了一层世俗的外衣，只为珍藏那份唯有你能揭开的纯真。回首，我依然是那个在阳光下奔跑的少年。",
@@ -5500,20 +5038,6 @@
     "commit_from": "web",
     "created_at": "1589272933",
     "length": 20
-  },
-  {
-    "id": 6151,
-    "uuid": "2c61063d-5f62-4a1e-8037-9115c0a5f05f",
-    "hitokoto": "嘴上说着考名校，手里打着游戏，你是在和谁开玩笑。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "边妤仙",
-    "creator": "边妤仙",
-    "creator_uid": 6204,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1589346050",
-    "length": 24
   },
   {
     "id": 6152,
@@ -5768,20 +5292,6 @@
     "length": 11
   },
   {
-    "id": 6196,
-    "uuid": "ddbd3bb9-fe1f-42f4-92ee-7bb0361d749c",
-    "hitokoto": "站在蝼蚁的角度涉观无限大宇宙，是已知宇宙最大的嗔妄。",
-    "type": "e",
-    "from": "安世",
-    "from_who": "朴素",
-    "creator": "Pusu",
-    "creator_uid": 6298,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1590482351",
-    "length": 26
-  },
-  {
     "id": 6197,
     "uuid": "a0d37c8d-4e2d-4e4e-b682-5b6971524dcf",
     "hitokoto": "醉生梦死才是人生真正追求。",
@@ -5934,20 +5444,6 @@
     "commit_from": "app",
     "created_at": "1590722736",
     "length": 23
-  },
-  {
-    "id": 6213,
-    "uuid": "a7953b27-54c5-4ed3-88b2-bc359cbd5e11",
-    "hitokoto": "因为你在，我不是太阳，而是化作星辰，与你遨游星空。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "若芜芫",
-    "creator": "陨星、若芜芫",
-    "creator_uid": 6317,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1590716277",
-    "length": 25
   },
   {
     "id": 6215,
@@ -6524,20 +6020,6 @@
     "length": 14
   },
   {
-    "id": 6424,
-    "uuid": "0077021a-ef28-4d39-8e73-1a4eff34392c",
-    "hitokoto": "我这么无聊，几乎从不主动的一个人也想为你变得有趣呢！",
-    "type": "e",
-    "from": "just now",
-    "from_who": "非知名面包",
-    "creator": "你有多久没有看过星星",
-    "creator_uid": 6840,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1596108273",
-    "length": 26
-  },
-  {
     "id": 6440,
     "uuid": "6cab6512-8cfe-4dfe-a1de-54532d884ff4",
     "hitokoto": "旅人不识清明雨，深院碧桃香红袖。",
@@ -6550,20 +6032,6 @@
     "commit_from": "web",
     "created_at": "1596599067",
     "length": 16
-  },
-  {
-    "id": 6443,
-    "uuid": "4c92849d-7011-43ea-957f-9c7180c83019",
-    "hitokoto": "若有来生，我愿重至，月明花下。化雨为雾，赏曾经，灼灼桃花。",
-    "type": "e",
-    "from": "夜言",
-    "from_who": "刘渤源",
-    "creator": "负雨",
-    "creator_uid": 6885,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1596624737",
-    "length": 29
   },
   {
     "id": 6444,
@@ -6636,20 +6104,6 @@
     "length": 10
   },
   {
-    "id": 6480,
-    "uuid": "442fbb7f-d261-4b97-b6c7-d364e9ab64e7",
-    "hitokoto": "朋友，如果有一天我死了，请相信我只是去了另一个世界等你",
-    "type": "e",
-    "from": "圣",
-    "from_who": null,
-    "creator": "那什么的阿鸽",
-    "creator_uid": 7316,
-    "reviewer": 6844,
-    "commit_from": "web",
-    "created_at": "1601724719",
-    "length": 27
-  },
-  {
     "id": 6481,
     "uuid": "28c8d7e6-f179-4d8f-a939-daac4fa9c2da",
     "hitokoto": "忍着身体的惨痛，憧憬黎明的光芒。",
@@ -6692,20 +6146,6 @@
     "length": 20
   },
   {
-    "id": 6510,
-    "uuid": "2dda386d-d4c5-4e6c-b107-b137c56cd189",
-    "hitokoto": "厌倦了行尸走肉的生活，只想过有血有肉的生活。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "山涧",
-    "creator": "shanjian",
-    "creator_uid": 7013,
-    "reviewer": 6844,
-    "commit_from": "web",
-    "created_at": "1597982293",
-    "length": 22
-  },
-  {
     "id": 6511,
     "uuid": "85762a66-7d16-4aed-938e-6447b9c80c6e",
     "hitokoto": "我当真能担得起，少年人这个词吗？",
@@ -6732,20 +6172,6 @@
     "commit_from": "web",
     "created_at": "1598098542",
     "length": 30
-  },
-  {
-    "id": 6525,
-    "uuid": "5ecb4311-f743-4b07-9bd3-48e8132269e4",
-    "hitokoto": "我收集了满屋子阳光，因为你是太阳。",
-    "type": "e",
-    "from": "小甜酿的日记",
-    "from_who": "小甜酿",
-    "creator": "小甜酿",
-    "creator_uid": 7062,
-    "reviewer": 6844,
-    "commit_from": "web",
-    "created_at": "1598511573",
-    "length": 17
   },
   {
     "id": 6526,
@@ -6944,20 +6370,6 @@
     "length": 31
   },
   {
-    "id": 6719,
-    "uuid": "df861627-6600-49f5-b18d-05cc6e63be38",
-    "hitokoto": "即便变成玩物，我也不会忘记，在虚空中的落寞和辜负，不同的是，我现在可以麻木不仁。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "Phoenix凰",
-    "creator": "Phoenix凰",
-    "creator_uid": 7716,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1605106964",
-    "length": 40
-  },
-  {
     "id": 6720,
     "uuid": "bee9aa17-df16-4865-937f-d7446935f09b",
     "hitokoto": "兰花，是随风而动，却弯曲下垂，虽是晶莹剔透，但也是撑霆裂月，终有一天会污浊色腥，很像那个折了翼的天使。",
@@ -6970,20 +6382,6 @@
     "commit_from": "web",
     "created_at": "1605107004",
     "length": 51
-  },
-  {
-    "id": 6721,
-    "uuid": "63410191-a397-42c5-a7a2-b3baebe4c73a",
-    "hitokoto": "那狰狞牢笼，是暴虐，是消极，是深渊的召唤，每一次想要解脱却被死亡之手抓住，恶与煞逐渐交织成凄凉。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "Phoenix凰",
-    "creator": "Phoenix凰",
-    "creator_uid": 7716,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1605107021",
-    "length": 48
   },
   {
     "id": 6722,
@@ -7278,20 +6676,6 @@
     "commit_from": "web",
     "created_at": "1607670097",
     "length": 16
-  },
-  {
-    "id": 6900,
-    "uuid": "502ae3b6-2fa8-4120-a060-8ebe64dfe29a",
-    "hitokoto": "早点脱单吧，我怕你孤独终老，却又长命百岁。",
-    "type": "e",
-    "from": "友人记",
-    "from_who": "三行",
-    "creator": "三行",
-    "creator_uid": 7987,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1607779530",
-    "length": 21
   },
   {
     "id": 6901,
@@ -7712,20 +7096,6 @@
     "commit_from": "web",
     "created_at": "1613368687",
     "length": 49
-  },
-  {
-    "id": 7038,
-    "uuid": "4fddc00d-b444-4712-a4bc-158cb4cde48f",
-    "hitokoto": "妄想就是你有意识得决定毁灭自己！",
-    "type": "e",
-    "from": "强大的认知",
-    "from_who": "尼希亚南达",
-    "creator": "南京智慧宝座【凯拉萨的尼希亚南达】",
-    "creator_uid": 8510,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1613367819",
-    "length": 16
   },
   {
     "id": 7039,
@@ -8176,20 +7546,6 @@
     "length": 18
   },
   {
-    "id": 7154,
-    "uuid": "b0bbe987-02a3-4360-b445-27fe2c336d46",
-    "hitokoto": "死亡本身并不可怕，可怕的是它成为了唯一的选择；生命本身并不可贵，可贵的是它能够迸发出的无限力量。",
-    "type": "e",
-    "from": "Mi",
-    "from_who": "Mi",
-    "creator": "Mi",
-    "creator_uid": 7310,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1614396826",
-    "length": 48
-  },
-  {
     "id": 7158,
     "uuid": "d63bcceb-9bb4-451a-ab36-d036cb8856ee",
     "hitokoto": "时针一圈一圈回到了起点，可岁月一天一天变成了从前。",
@@ -8202,20 +7558,6 @@
     "commit_from": "web",
     "created_at": "1614487441",
     "length": 25
-  },
-  {
-    "id": 7163,
-    "uuid": "485b5b8d-e9e4-4b71-9656-9a87b2d9c3b6",
-    "hitokoto": "当晚睡规律起来，就不算熬夜了。",
-    "type": "e",
-    "from": "ZainCheung",
-    "from_who": "ZainCheung",
-    "creator": "ZainCheung",
-    "creator_uid": 8617,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1614525071",
-    "length": 15
   },
   {
     "id": 7164,
@@ -8244,20 +7586,6 @@
     "commit_from": "web",
     "created_at": "1614612382",
     "length": 14
-  },
-  {
-    "id": 7172,
-    "uuid": "cd4e19a7-d10f-45fb-ab82-341b950fcb9e",
-    "hitokoto": "生命犹如水逝，而逝水终在海，死去犹如月落，而落月不离天。",
-    "type": "e",
-    "from": "Kyanite",
-    "from_who": "Kyanite",
-    "creator": "Kyanite",
-    "creator_uid": 8042,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1614946418",
-    "length": 28
   },
   {
     "id": 7198,
@@ -8722,20 +8050,6 @@
     "length": 21
   },
   {
-    "id": 7452,
-    "uuid": "c6f88af3-6a43-4f5d-9ac3-f3b6be238187",
-    "hitokoto": "青春，其实在与现实的接受与妥协时就结束了​",
-    "type": "e",
-    "from": "Naya",
-    "from_who": "柳柳",
-    "creator": "Naya",
-    "creator_uid": 7785,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1626896856",
-    "length": 21
-  },
-  {
     "id": 7454,
     "uuid": "07e46ec3-d8f8-4cb5-a017-3a7018405ec0",
     "hitokoto": "信仰与孤独·真正的财富是一种思维方式.",
@@ -8986,20 +8300,6 @@
     "commit_from": "app",
     "created_at": "1637769968",
     "length": 35
-  },
-  {
-    "id": 7611,
-    "uuid": "b6bbeab4-33fd-481a-a412-d59d1fd68488",
-    "hitokoto": "也许我们终将行踪不明，但你该知道，我曾为你动情。",
-    "type": "e",
-    "from": "自创",
-    "from_who": "晨曦",
-    "creator": "晨曦",
-    "creator_uid": 10684,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1635604402",
-    "length": 24
   },
   {
     "id": 7621,
@@ -9590,20 +8890,6 @@
     "length": 31
   },
   {
-    "id": 7712,
-    "uuid": "f40626b5-5d25-42aa-83af-d68be593ea79",
-    "hitokoto": "星空啊，请让我们再一次相遇吧！",
-    "type": "e",
-    "from": "还愿星空",
-    "from_who": "一只叫一行的喵/扮君",
-    "creator": "一只叫一行的喵",
-    "creator_uid": 9261,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1620880581",
-    "length": 15
-  },
-  {
     "id": 7753,
     "uuid": "22cd79b4-e476-4256-b134-62f95d5a3f2f",
     "hitokoto": "再多的困难也击不倒一个心中拥有希望之力的男人。",
@@ -9814,20 +9100,6 @@
     "length": 8
   },
   {
-    "id": 7854,
-    "uuid": "c5e1009e-861b-4e46-b1b8-5cf6c7a834a4",
-    "hitokoto": "不下凡，不成仙；不疯魔，不成活。",
-    "type": "e",
-    "from": "祺•遇",
-    "from_who": "菲.lin",
-    "creator": "sam1314",
-    "creator_uid": 11184,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1648733105",
-    "length": 16
-  },
-  {
     "id": 7904,
     "uuid": "52b560f2-affa-4bee-b7dc-aaf081c20939",
     "hitokoto": "钱使人迷失方向，使人自甘堕落，使人鬼迷心窍，而感情却一分不值。",
@@ -9912,34 +9184,6 @@
     "length": 18
   },
   {
-    "id": 7949,
-    "uuid": "cb8eeb5e-72df-4528-bfa1-fae51c93172c",
-    "hitokoto": "在这蛮不讲理的世界里，死亡并非解脱，我宁愿是一个瞎子，聋子，这少这样我还有一颗未洗涤过的灵魂。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "鬼绿",
-    "creator": "鬼绿",
-    "creator_uid": 7928,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1656231166",
-    "length": 47
-  },
-  {
-    "id": 7951,
-    "uuid": "f76cfcde-ffe3-4e6f-97fa-3871932e8a2e",
-    "hitokoto": "在这个只需要动动手指，不需要动脑，不需要黑白的世界里，死亡并不是解脱。",
-    "type": "e",
-    "from": "原创",
-    "from_who": "鬼绿",
-    "creator": "鬼绿",
-    "creator_uid": 7928,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1656129561",
-    "length": 35
-  },
-  {
     "id": 7954,
     "uuid": "d4eeefd4-ac96-41fe-9e0f-c85ba41f9b38",
     "hitokoto": "每一次匆忙的路过，都是一次永久的离别。",
@@ -9994,20 +9238,6 @@
     "commit_from": "app",
     "created_at": "1655609239",
     "length": 15
-  },
-  {
-    "id": 7967,
-    "uuid": "236f5e3e-66d7-41b0-bb5d-dd27f4aefc9f",
-    "hitokoto": "泪中有神明。",
-    "type": "e",
-    "from": "抱月",
-    "from_who": "抱月",
-    "creator": "抱月",
-    "creator_uid": 9483,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1623341650",
-    "length": 6
   },
   {
     "id": 7968,
@@ -10248,20 +9478,6 @@
     "length": 16
   },
   {
-    "id": 8101,
-    "uuid": "423a7413-59b7-4e46-a9ff-5894f6267cd0",
-    "hitokoto": "诺你已经陷入黑暗，那你离死亡不远了！",
-    "type": "e",
-    "from": "Mr_cgdn",
-    "from_who": "Mr_cgdn",
-    "creator": "Mr_cgdn",
-    "creator_uid": 12744,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1659271809",
-    "length": 18
-  },
-  {
     "id": 8107,
     "uuid": "920a151b-29f7-4a9b-aa00-96fd39c41b3e",
     "hitokoto": "看他们假装深情不久伴。",
@@ -10318,20 +9534,6 @@
     "length": 41
   },
   {
-    "id": 8126,
-    "uuid": "43fdbab2-7a14-4cea-bf3b-3299025dc9d9",
-    "hitokoto": "当认识到结果没有意义，我们就把目光转向过程。但是，我们试图通过过程寻找的意义，只不过是离散的结果，最终只能归于虚无。",
-    "type": "e",
-    "from": "Kyanite",
-    "from_who": "Kyanite",
-    "creator": "Kyanite",
-    "creator_uid": 8042,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1621173252",
-    "length": 58
-  },
-  {
     "id": 8129,
     "uuid": "b521b826-10b3-4dc5-a9f3-ade8af0f3aa2",
     "hitokoto": "能享受最好的，也能享受最差的，这才做见过世面。",
@@ -10360,34 +9562,6 @@
     "length": 20
   },
   {
-    "id": 8141,
-    "uuid": "3dcab3a8-fd51-4e04-89c2-29f0f95c6023",
-    "hitokoto": "可惜生活不是电影，我也少一点运气。",
-    "type": "e",
-    "from": "兔子君",
-    "from_who": "兔子君",
-    "creator": "兔子君",
-    "creator_uid": 9987,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1628087833",
-    "length": 17
-  },
-  {
-    "id": 8146,
-    "uuid": "96363bf6-a338-4982-b008-bdd740e0035a",
-    "hitokoto": "你的温柔只为我一个，我的坚强只为你一人。",
-    "type": "e",
-    "from": "作者本人",
-    "from_who": "忆",
-    "creator": "忆",
-    "creator_uid": 10268,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1630293618",
-    "length": 20
-  },
-  {
     "id": 8147,
     "uuid": "7a38e4db-35de-41e0-876a-7234b7f79a49",
     "hitokoto": "这一路纵使有千沟万壑，也挡不住浪子傲视天涯的心。",
@@ -10400,20 +9574,6 @@
     "commit_from": "web",
     "created_at": "1630930774",
     "length": 24
-  },
-  {
-    "id": 8166,
-    "uuid": "a838b78e-4aab-436c-b445-93d3c7b17b12",
-    "hitokoto": "活着的意义并不大，但不活着就没有意义。",
-    "type": "e",
-    "from": "个人",
-    "from_who": "皮皮参",
-    "creator": "皮皮参",
-    "creator_uid": 6402,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1637672200",
-    "length": 19
   },
   {
     "id": 8168,
@@ -10570,20 +9730,6 @@
     "length": 42
   },
   {
-    "id": 8223,
-    "uuid": "760b74b7-87ef-4d65-a6f7-c737ac70144a",
-    "hitokoto": "死在遗忘的沙丘，直到忘记你，想要忘掉一个人，只能想起你。",
-    "type": "e",
-    "from": "黄昏下的乌鸦",
-    "from_who": "双十",
-    "creator": "双十YL",
-    "creator_uid": 11800,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1647937673",
-    "length": 28
-  },
-  {
     "id": 8226,
     "uuid": "9408dd6d-69f7-4f8f-804d-921f09537fc9",
     "hitokoto": "亲爱的，你不是救世主。",
@@ -10722,48 +9868,6 @@
     "commit_from": "web",
     "created_at": "1645458210",
     "length": 12
-  },
-  {
-    "id": 8308,
-    "uuid": "631ece27-ca9e-4f43-9672-83066fa9d43b",
-    "hitokoto": "以前我以为，游戏要的高配置是硬件，现在我发现，高配置是一群同样热爱游戏的小伙伴。",
-    "type": "e",
-    "from": "孤影墨香",
-    "from_who": "小小柳之絮",
-    "creator": "smallxu",
-    "creator_uid": 2639,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1632489815",
-    "length": 40
-  },
-  {
-    "id": 8309,
-    "uuid": "b48bbd84-6d6a-4fcf-a94d-cdfb82723a8a",
-    "hitokoto": "有一天我也会累死，会突然闭上眼睛，在生命的最后一秒，会思考人生的忙碌，想起那些立下的目标，说出那些誓言，最后倒在人群面前。",
-    "type": "e",
-    "from": "叶羡天",
-    "from_who": "叶羡天",
-    "creator": "Soiltary、K",
-    "creator_uid": 3915,
-    "reviewer": 1,
-    "commit_from": "app",
-    "created_at": "1632552648",
-    "length": 61
-  },
-  {
-    "id": 8318,
-    "uuid": "d451456c-fb01-44cb-acee-2ae1903456c0",
-    "hitokoto": "文字只活在创作之时，滚烫的文字的生命，刚刚诞生却又极速冷却，留下的只有尸骸，后人于是能在这尸骸上，让这璀璨的生命与脑海中重生。",
-    "type": "e",
-    "from": "孤独的人啊",
-    "from_who": "孤独的人啊",
-    "creator": "孤独的人啊",
-    "creator_uid": 9636,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1625460159",
-    "length": 63
   },
   {
     "id": 8321,
@@ -10934,20 +10038,6 @@
     "length": 51
   },
   {
-    "id": 8409,
-    "uuid": "20a7d441-3007-4bde-a9eb-d7abc6ea99ba",
-    "hitokoto": "电脑的处理器总比执行单元小。",
-    "type": "e",
-    "from": "脑子",
-    "from_who": "licorp",
-    "creator": "licorp",
-    "creator_uid": 11782,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1647767194",
-    "length": 14
-  },
-  {
     "id": 8410,
     "uuid": "9e1b3640-87be-4ed5-a46b-00a052038021",
     "hitokoto": "细节决成败，态度决未来。",
@@ -10974,20 +10064,6 @@
     "commit_from": "web",
     "created_at": "1647857795",
     "length": 35
-  },
-  {
-    "id": 8416,
-    "uuid": "45be5a61-87fa-47bb-8fcf-a895db80e534",
-    "hitokoto": "祝愿每日会有太阳为你升起，把你当做诗的最后一行。",
-    "type": "e",
-    "from": "黄昏下的乌鸦",
-    "from_who": "双十",
-    "creator": "双十YL",
-    "creator_uid": 11800,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1647937551",
-    "length": 24
   },
   {
     "id": 8418,
@@ -11354,20 +10430,6 @@
     "length": 11
   },
   {
-    "id": 8584,
-    "uuid": "31adbd08-cbf3-4cdd-9af6-4e9df39d2968",
-    "hitokoto": "我做着我想要做到的事情，有人欣赏我的自信，也有人说我普信。",
-    "type": "e",
-    "from": "MYR",
-    "from_who": "MYR",
-    "creator": "MYR",
-    "creator_uid": 11038,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1639632650",
-    "length": 29
-  },
-  {
     "id": 8585,
     "uuid": "6ceec2ea-c64b-41f3-9dad-e45683e82fad",
     "hitokoto": "所赴远山，其下皆川。",
@@ -11690,20 +10752,6 @@
     "length": 18
   },
   {
-    "id": 8687,
-    "uuid": "66fc1e2c-7cce-458f-8b62-1b6c2c2f4684",
-    "hitokoto": "找导师和找对象一样，都是迷惑行为。",
-    "type": "e",
-    "from": "帆仔",
-    "from_who": "帆仔",
-    "creator": "高消费给媳妇关心烦",
-    "creator_uid": 11273,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1642774706",
-    "length": 17
-  },
-  {
     "id": 8688,
     "uuid": "ad262afc-fb02-4b1e-a834-90f7ecfd8a64",
     "hitokoto": "你不得不在浓雾之夜，沼泽之域，荒无人烟之境，自己找到一条通往圣光的道路。",
@@ -11830,20 +10878,6 @@
     "length": 34
   },
   {
-    "id": 8700,
-    "uuid": "8b891301-74fe-4aee-9d80-461ce578eb71",
-    "hitokoto": "若觉得生活索然无味，可观察时间的流逝，观察万物的轮回。观察，让人充满活力，让人珍惜现在。",
-    "type": "e",
-    "from": "yuanziyu",
-    "from_who": "yuanziyu",
-    "creator": "yuanziyu",
-    "creator_uid": 11315,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1644301993",
-    "length": 44
-  },
-  {
     "id": 8704,
     "uuid": "d35d9cd2-a128-4378-9d94-a117cf4077fb",
     "hitokoto": "看惯了长夜，仍然要向往天明。",
@@ -11856,20 +10890,6 @@
     "commit_from": "web",
     "created_at": "1644394153",
     "length": 14
-  },
-  {
-    "id": 8711,
-    "uuid": "6e1e9f1b-df60-4d26-984e-f2d9fbf90709",
-    "hitokoto": "说爱，不过是千百年一次的轮回。",
-    "type": "e",
-    "from": "梦璃境",
-    "from_who": "夕阳怀雪",
-    "creator": "夕阳怀雪",
-    "creator_uid": 11486,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1644647025",
-    "length": 15
   },
   {
     "id": 8717,
@@ -11912,20 +10932,6 @@
     "commit_from": "web",
     "created_at": "1647061656",
     "length": 16
-  },
-  {
-    "id": 8772,
-    "uuid": "cf2b148b-d4d7-4497-8a98-9e281bbff5eb",
-    "hitokoto": "我可能不是那种慷慨激昂的性格，但我内心有我自己的小世界，你们都在我的世界里。",
-    "type": "e",
-    "from": "eliwa",
-    "from_who": "eliwa",
-    "creator": "eliwa",
-    "creator_uid": 12045,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1650098037",
-    "length": 38
   },
   {
     "id": 8815,
@@ -12236,34 +11242,6 @@
     "length": 19
   },
   {
-    "id": 9024,
-    "uuid": "9cb4ab14-8988-43d8-bd77-75951485bdc2",
-    "hitokoto": "闹脾气的是我，最后难过的还是我。",
-    "type": "e",
-    "from": "伤心语录",
-    "from_who": "一个无归期的人",
-    "creator": "一个无归期的人",
-    "creator_uid": 13774,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1671072065",
-    "length": 16
-  },
-  {
-    "id": 9027,
-    "uuid": "48c9fc48-5fff-4dc4-95b5-f257b779b3d6",
-    "hitokoto": "若我余生来得及，你是我所有的不介意。",
-    "type": "e",
-    "from": "霸气语录",
-    "from_who": "一个无归期的人",
-    "creator": "一个无归期的人",
-    "creator_uid": 13774,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1671072133",
-    "length": 18
-  },
-  {
     "id": 9028,
     "uuid": "2ba887e1-b8c2-436b-bc73-218babe3a5bd",
     "hitokoto": "要走的，不挽留。留下的，我珍惜。",
@@ -12514,20 +11492,6 @@
     "commit_from": "web",
     "created_at": "1672103474",
     "length": 24
-  },
-  {
-    "id": 9136,
-    "uuid": "88b7d9a7-3e24-4000-9781-e59be3614e6c",
-    "hitokoto": "虽然已经不能见面了，虽然孤独，但是不要紧。",
-    "type": "e",
-    "from": "催泪语录",
-    "from_who": "一个无归期的人",
-    "creator": "一个无归期的人",
-    "creator_uid": 13774,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1671071877",
-    "length": 21
   },
   {
     "id": 9139,
@@ -12836,20 +11800,6 @@
     "commit_from": "web",
     "created_at": "1677209607",
     "length": 26
-  },
-  {
-    "id": 9301,
-    "uuid": "b3fe7a8e-6e8c-4a60-8a69-b28b454c276e",
-    "hitokoto": "逃避者不配拥有未来。",
-    "type": "e",
-    "from": "10circle",
-    "from_who": "10circle",
-    "creator": "10circle",
-    "creator_uid": 14323,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1677829823",
-    "length": 10
   },
   {
     "id": 9307,
@@ -13172,20 +12122,6 @@
     "commit_from": "web",
     "created_at": "1689261485",
     "length": 20
-  },
-  {
-    "id": 9409,
-    "uuid": "00db6f55-268f-4d69-a7c4-fe6f97d88aab",
-    "hitokoto": "中天嚣嚣，尔行不止，求神易灵。",
-    "type": "e",
-    "from": "玄空",
-    "from_who": "朴素",
-    "creator": "Pusu",
-    "creator_uid": 6298,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1689261515",
-    "length": 15
   },
   {
     "id": 9410,
@@ -14336,20 +13272,6 @@
     "length": 23
   },
   {
-    "id": 9919,
-    "uuid": "cf0e9b4c-6ca4-4a2c-85e4-3d705f1c1da2",
-    "hitokoto": "神明将黑夜中亮着的灯称为月亮的心脏。",
-    "type": "e",
-    "from": "灵感来自我",
-    "from_who": "鱼杉",
-    "creator": "鱼杉",
-    "creator_uid": 17610,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1717988673",
-    "length": 18
-  },
-  {
     "id": 9927,
     "uuid": "92f5a35e-8488-49d4-939c-7f27bca25f76",
     "hitokoto": "翻译不是字对字的对应，而是理解了之后用另一种语言再写出来。",
@@ -14404,20 +13326,6 @@
     "commit_from": "web",
     "created_at": "1720787315",
     "length": 35
-  },
-  {
-    "id": 9957,
-    "uuid": "76f05a93-1e7c-4631-aa26-b7fe64280571",
-    "hitokoto": "世界不需要你去了解，因为你永远也看不透。",
-    "type": "e",
-    "from": "骇客妮娜",
-    "from_who": "归属",
-    "creator": "归属",
-    "creator_uid": 17419,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1720787531",
-    "length": 20
   },
   {
     "id": 9958,
@@ -14952,20 +13860,6 @@
     "length": 20
   },
   {
-    "id": 10300,
-    "uuid": "343623e3-5f3d-4a2b-91f1-71982d20c8f4",
-    "hitokoto": "一副美丽的画作是由一个个简单的点组成的，一段宏伟的代码也是由一个个字符组成的。",
-    "type": "e",
-    "from": "某此抖机灵的产物",
-    "from_who": "无名氏",
-    "creator": "Darmer",
-    "creator_uid": 19024,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1743234270",
-    "length": 39
-  },
-  {
     "id": 10307,
     "uuid": "9f42c787-7cd3-4d35-be25-f7f75841bc93",
     "hitokoto": "在那以前，人们都以为自己是天之骄子。",
@@ -15106,20 +14000,6 @@
     "length": 10
   },
   {
-    "id": 10342,
-    "uuid": "cc87314e-a804-404b-8109-baa201349641",
-    "hitokoto": "但总有人会在我终于奔赴向你时拦住我.",
-    "type": "e",
-    "from": "有感",
-    "from_who": "茉莉雨",
-    "creator": "茉莉雨.",
-    "creator_uid": 18945,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1745331333",
-    "length": 18
-  },
-  {
     "id": 10343,
     "uuid": "5c3f8e29-dad9-4227-9459-a8af36918fee",
     "hitokoto": "我做对了，但我错得很彻底。",
@@ -15132,20 +14012,6 @@
     "commit_from": "web",
     "created_at": "1745331379",
     "length": 13
-  },
-  {
-    "id": 10347,
-    "uuid": "f1aad00f-562e-4c30-b63d-c205e11d70b0",
-    "hitokoto": "人类不是待优化的算法，而是宇宙中唯一能将错误谱写成诗歌的存在。",
-    "type": "e",
-    "from": "梦境",
-    "from_who": "VeilCode",
-    "creator": "eade",
-    "creator_uid": 11652,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1745619641",
-    "length": 31
   },
   {
     "id": 10348,
@@ -15356,20 +14222,6 @@
     "commit_from": "web",
     "created_at": "1747572905",
     "length": 15
-  },
-  {
-    "id": 10419,
-    "uuid": "898a8962-bbf8-4bcd-8e08-1e929b47d435",
-    "hitokoto": "我生气的从来不是你拒绝我，而是我愿为你迁就的地方，你却不愿为我。",
-    "type": "e",
-    "from": "有感",
-    "from_who": "茉莉雨",
-    "creator": "茉莉雨.",
-    "creator_uid": 18945,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1747913390",
-    "length": 32
   },
   {
     "id": 10421,
@@ -15790,20 +14642,6 @@
     "commit_from": "web",
     "created_at": "1751140127",
     "length": 16
-  },
-  {
-    "id": 10484,
-    "uuid": "5e6b74b8-8f93-4a96-a850-712b473727ff",
-    "hitokoto": "從你的世界全身而退真容易，讓你從我的世界全身而退難於登天。",
-    "type": "e",
-    "from": "做魚玉子燒",
-    "from_who": "做魚玉子燒",
-    "creator": "做魚玉子燒",
-    "creator_uid": 19471,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1751140166",
-    "length": 29
   },
   {
     "id": 10485,
@@ -16534,20 +15372,6 @@
     "length": 37
   },
   {
-    "id": 10869,
-    "uuid": "8d12403c-cd1a-467d-b55e-7f79d3d9d5b1",
-    "hitokoto": "拼尽全力，毫无意义。",
-    "type": "e",
-    "from": "Roii",
-    "from_who": "Roii",
-    "creator": "Roii",
-    "creator_uid": 15345,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1689986275",
-    "length": 10
-  },
-  {
     "id": 10883,
     "uuid": "e150c068-42a5-415a-afdb-63bbb85f53d6",
     "hitokoto": "史密斯永远地躺在了那个暗无天日曾被他当作家的防空洞中。",
@@ -16814,20 +15638,6 @@
     "length": 30
   },
   {
-    "id": 10990,
-    "uuid": "90416ab5-8e71-46c0-bc91-223f1c333839",
-    "hitokoto": "愉快的多人游戏结束了，是时候回到自己的家了，就像什么也没发生一样。",
-    "type": "e",
-    "from": "未填写",
-    "from_who": "灯确界L",
-    "creator": "灯确界L",
-    "creator_uid": 14740,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1682768635",
-    "length": 33
-  },
-  {
     "id": 10991,
     "uuid": "8fc51a69-ac29-440f-8433-55f7a50c6cb6",
     "hitokoto": "有的人不撞南墙誓不回头，就像那伟大的梅林对曾犯过错的忠臣心软。",
@@ -16868,20 +15678,6 @@
     "commit_from": "web",
     "created_at": "1712890532",
     "length": 12
-  },
-  {
-    "id": 10994,
-    "uuid": "bd9fb280-f08e-46de-81c5-b7b12051fa19",
-    "hitokoto": "我想陪你沐晨曦，同你看晚霞。与你赏明月，共度此余生。",
-    "type": "e",
-    "from": "个人",
-    "from_who": "Curtain.飘尘",
-    "creator": "Camellia.归",
-    "creator_uid": 17260,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1716651972",
-    "length": 26
   },
   {
     "id": 10996,
@@ -16952,20 +15748,6 @@
     "commit_from": "web",
     "created_at": "1775588856",
     "length": 23
-  },
-  {
-    "id": 11005,
-    "uuid": "68efb07d-1d21-45d9-886f-a17074632299",
-    "hitokoto": "“无神论者”一词源于希腊语ἄθεος（atheos），其本意并不是不相信神的人，而是被神抛弃的人。",
-    "type": "e",
-    "from": "随笔",
-    "from_who": "nDhnzr6r",
-    "creator": "nDhnzr6r",
-    "creator_uid": 18296,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1775745582",
-    "length": 49
   },
   {
     "id": 11006,
@@ -17232,20 +16014,6 @@
     "commit_from": "web",
     "created_at": "1777646231",
     "length": 28
-  },
-  {
-    "id": 11271,
-    "uuid": "ca43a3b5-40b8-44d5-a9f9-d10f53cafd46",
-    "hitokoto": "时空把我们阻隔，网络将彼此连接。",
-    "type": "e",
-    "from": "Kelin",
-    "from_who": "Kelin",
-    "creator": "Kelin",
-    "creator_uid": 20635,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1777771703",
-    "length": 16
   },
   {
     "id": 11285,
@@ -17596,20 +16364,6 @@
     "commit_from": "web",
     "created_at": "1782910030",
     "length": 25
-  },
-  {
-    "id": 11649,
-    "uuid": "aa48afec-c88e-4922-9569-f7cf17974569",
-    "hitokoto": "愿颠倒的天空吞噬一切绝望与不幸。",
-    "type": "e",
-    "from": "灵感",
-    "from_who": "auc",
-    "creator": "auc",
-    "creator_uid": 20579,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1783147492",
-    "length": 16
   },
   {
     "id": 11650,
@@ -18060,20 +16814,6 @@
     "length": 49
   },
   {
-    "id": 13565,
-    "uuid": "09bf49cd-c03c-4b5a-8fb3-c3622b65aad9",
-    "hitokoto": "世界上何时才能少一些 AI 生成的垃圾。",
-    "type": "e",
-    "from": "UnknownMp",
-    "from_who": "UnknownMp",
-    "creator": "UnknownMp",
-    "creator_uid": 20853,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1793162145",
-    "length": 20
-  },
-  {
     "id": 13618,
     "uuid": "8db6cfe9-19c9-4ebf-9f0e-40b9be35fdaa",
     "hitokoto": "当我低头写信时，想到的是你垂眸读信的样子，想到你的目光落下时，我的文字恰好接住你的眼神。",
@@ -18156,20 +16896,6 @@
     "commit_from": "web",
     "created_at": "1797509866",
     "length": 9
-  },
-  {
-    "id": 13732,
-    "uuid": "c20ec188-b31b-424c-ac3b-56cef1ee97f2",
-    "hitokoto": "人能踏过泥泞，能翻过山海，唯独不能拒绝死亡。",
-    "type": "e",
-    "from": "kuijiajie",
-    "from_who": "kuijiajie",
-    "creator": "kuijiajie",
-    "creator_uid": 21427,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1797509952",
-    "length": 22
   },
   {
     "id": 13733,

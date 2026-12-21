@@ -14,34 +14,6 @@
     "length": 31
   },
   {
-    "id": 7702,
-    "uuid": "2ed9839f-d90e-48b3-8a6c-8e2f9b8c3e16",
-    "hitokoto": "实变函数学十遍，泛函学完心泛寒。",
-    "type": "l",
-    "from": "数学系名言",
-    "from_who": null,
-    "creator": "Kyanite",
-    "creator_uid": 8042,
-    "reviewer": 1044,
-    "commit_from": "web",
-    "created_at": "1620992330",
-    "length": 16
-  },
-  {
-    "id": 8035,
-    "uuid": "d4ea5c57-bd64-4b9c-81a1-3035bc059b43",
-    "hitokoto": "没有BUG的代码是不完美的！",
-    "type": "l",
-    "from": "Sodium_Sulfate",
-    "from_who": "Sodium_Sulfate",
-    "creator": "Sodium_Sulfate",
-    "creator_uid": 12666,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1658485841",
-    "length": 14
-  },
-  {
     "id": 8240,
     "uuid": "59bf9f05-bc9e-4559-8e4a-e5cab921ad66",
     "hitokoto": "欲买桂花同载酒，荒泷天下第一斗。",
@@ -96,34 +68,6 @@
     "commit_from": "web",
     "created_at": "1643334990",
     "length": 17
-  },
-  {
-    "id": 8659,
-    "uuid": "9bd88e2e-ce1d-48eb-908c-b5f190e12b2d",
-    "hitokoto": "当遇到你时，大脑连上CSGO都会掉帧。",
-    "type": "l",
-    "from": "Florence",
-    "from_who": "Florence",
-    "creator": "xy0313",
-    "creator_uid": 10788,
-    "reviewer": 1,
-    "commit_from": "web",
-    "created_at": "1636727563",
-    "length": 19
-  },
-  {
-    "id": 9018,
-    "uuid": "6a18a70b-6cb5-494b-9e88-86b095ef6452",
-    "hitokoto": "你怕不怕，这辈子就是上辈子所说的下辈子？",
-    "type": "l",
-    "from": "抖音",
-    "from_who": "未知",
-    "creator": "璃黯",
-    "creator_uid": 13640,
-    "reviewer": 4756,
-    "commit_from": "web",
-    "created_at": "1669946149",
-    "length": 20
   },
   {
     "id": 9110,
@@ -294,20 +238,6 @@
     "length": 22
   },
   {
-    "id": 10298,
-    "uuid": "5bd9fdf7-57bf-45f2-9342-8201f341910a",
-    "hitokoto": "十年信奥一场空，不开long long见祖宗。",
-    "type": "l",
-    "from": "竞赛名言",
-    "from_who": null,
-    "creator": "HwlloChen",
-    "creator_uid": 18015,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1742553876",
-    "length": 23
-  },
-  {
     "id": 10450,
     "uuid": "781d8c68-bdfe-4deb-9b2b-98441e40b3f9",
     "hitokoto": "只听前奏，你又怎么分得清是《烟瘾转移》还是《红塔山下》？",
@@ -404,34 +334,6 @@
     "commit_from": "web",
     "created_at": "1775590198",
     "length": 18
-  },
-  {
-    "id": 10961,
-    "uuid": "14223393-a829-451b-b2f6-84916feeae59",
-    "hitokoto": "是正在失去主语的句子。",
-    "type": "l",
-    "from": "哔哩哔哩",
-    "from_who": "较真行",
-    "creator": "xionglongztz",
-    "creator_uid": 19114,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1775662969",
-    "length": 11
-  },
-  {
-    "id": 11037,
-    "uuid": "b0cafe8c-6898-48d4-bbe3-cdcf62207ecd",
-    "hitokoto": "飞机其实是被一群开着飞行模式的手机拎着飞的，如果人人都不开飞行模式，飞机就飞不起来。",
-    "type": "l",
-    "from": "哔哩哔哩",
-    "from_who": "罗翔隐身秘法",
-    "creator": "xionglongztz",
-    "creator_uid": 19114,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1776411413",
-    "length": 42
   },
   {
     "id": 11063,
@@ -630,20 +532,6 @@
     "length": 10
   },
   {
-    "id": 11215,
-    "uuid": "4eae38ab-6288-4fc9-97e6-001b8dd88247",
-    "hitokoto": "诗和远方还在加载，加班和焦虑已更新到最新版。",
-    "type": "l",
-    "from": "网络",
-    "from_who": null,
-    "creator": "wsxyt",
-    "creator_uid": 20550,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1777470433",
-    "length": 22
-  },
-  {
     "id": 11216,
     "uuid": "d0415b02-e297-4718-82cd-2e63a97ef7bc",
     "hitokoto": "后天的努力很重要，所以今天和明天先睡觉。",
@@ -712,20 +600,6 @@
     "commit_from": "web",
     "created_at": "1781442309",
     "length": 9
-  },
-  {
-    "id": 11421,
-    "uuid": "3a21826f-c528-4404-9774-490ef1cc2225",
-    "hitokoto": "美国有美金，中国有中金，英国有什么？",
-    "type": "l",
-    "from": "B站",
-    "from_who": null,
-    "creator": "THY",
-    "creator_uid": 20787,
-    "reviewer": 20537,
-    "commit_from": "web",
-    "created_at": "1781775564",
-    "length": 18
   },
   {
     "id": 12387,

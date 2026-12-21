@@ -428,6 +428,7 @@ body{
       <div class="settings-body">
         <nav class="settings-nav" role="tablist" aria-label="设置分类" aria-orientation="vertical">
           <button class="settings-nav-item active" id="settingsTabPersonalize" type="button" role="tab" aria-selected="true" aria-controls="settingsPanelPersonalize" data-tab="personalize">个性化</button>
+          <button class="settings-nav-item" id="settingsTabGeneral" type="button" role="tab" aria-selected="false" aria-controls="settingsPanelGeneral" data-tab="general" tabindex="-1">通用</button>
           <button class="settings-nav-item" id="settingsTabAbout" type="button" role="tab" aria-selected="false" aria-controls="settingsPanelAbout" data-tab="about" tabindex="-1">关于</button>
         </nav>
         <div class="settings-content">
@@ -489,6 +490,23 @@ body{
             </select>
           </div>
           <p class="setting-status" id="settingStatus" role="status" aria-live="polite"></p>
+          </section>
+          <section id="settingsPanelGeneral" role="tabpanel" aria-labelledby="settingsTabGeneral" hidden>
+            <div class="settings-section-head">
+              <h3>通用</h3>
+              <p>调整大屏的通用行为，修改后自动保存在本机浏览器 Cookie 中。</p>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info">
+                <label class="setting-label" for="decibelSyncTimerToggle">分贝检测开始时同步开始早读计时</label>
+                <p class="setting-desc">默认开启：点击分贝仪「开始」（麦克风成功连接后）或「演示模式」时，如果早读计时尚未运行，会自动开始（暂停中则继续计时），不会重置已有计时；关闭后两者互不影响，仍可手动开始、暂停和重置计时。</p>
+              </div>
+              <label class="setting-toggle" for="decibelSyncTimerToggle">
+                <input type="checkbox" id="decibelSyncTimerToggle" checked>
+                <span id="decibelSyncTimerState">开启</span>
+              </label>
+            </div>
+            <p class="setting-status" id="generalStatus" role="status" aria-live="polite"></p>
           </section>
           <section id="settingsPanelAbout" role="tabpanel" aria-labelledby="settingsTabAbout" hidden>
             <div class="settings-section-head">
@@ -593,20 +611,23 @@ const QUOTE_TYPE_OPTIONS=[
 ];
 const QUOTE_TYPE_VALUES=QUOTE_TYPE_OPTIONS.map(option=>option.value);
 const DEFAULT_QUOTE_TYPES=['d','i','k'];
-const DEFAULT_SETTINGS={quoteSource:'renmin',taskSide:'left',quoteFromCloud:false,quoteTypes:[...DEFAULT_QUOTE_TYPES]};
+const DEFAULT_SETTINGS={quoteSource:'renmin',taskSide:'left',quoteFromCloud:false,quoteTypes:[...DEFAULT_QUOTE_TYPES],decibelSyncTimer:true};
 const settingsOverlay=document.getElementById('settingsOverlay');
 const settingsBtn=document.getElementById('settingsBtn');
 const settingsCloseBtn=document.getElementById('settingsCloseBtn');
 const settingsDoneBtn=document.getElementById('settingsDoneBtn');
 const settingsFootNote=document.getElementById('settingsFootNote');
 const settingsTabs=Array.from(document.querySelectorAll('.settings-nav-item'));
-const settingsPanels={personalize:document.getElementById('settingsPanelPersonalize'),about:document.getElementById('settingsPanelAbout')};
+const settingsPanels={personalize:document.getElementById('settingsPanelPersonalize'),general:document.getElementById('settingsPanelGeneral'),about:document.getElementById('settingsPanelAbout')};
 const quoteSourceSelect=document.getElementById('quoteSourceSelect');
 const taskSideSelect=document.getElementById('taskSideSelect');
 const quoteCloudToggle=document.getElementById('quoteCloudToggle');
 const quoteCloudState=document.getElementById('quoteCloudState');
 const quoteTypeInputs=Array.from(document.querySelectorAll('input[name="quoteType"]'));
 const settingStatus=document.getElementById('settingStatus');
+const decibelSyncTimerToggle=document.getElementById('decibelSyncTimerToggle');
+const decibelSyncTimerState=document.getElementById('decibelSyncTimerState');
+const generalStatus=document.getElementById('generalStatus');
 const dashEl=document.querySelector('.dash');
 const mainGridEl=document.getElementById('mainGrid');
 const licenseOverlay=document.getElementById('licenseOverlay');
@@ -639,6 +660,7 @@ function normalizeSettings(raw){
     if(QUOTE_SOURCES.includes(raw.quoteSource))result.quoteSource=raw.quoteSource;
     if(TASK_SIDES.includes(raw.taskSide))result.taskSide=raw.taskSide;
     if(typeof raw.quoteFromCloud==='boolean')result.quoteFromCloud=raw.quoteFromCloud;
+    if(typeof raw.decibelSyncTimer==='boolean')result.decibelSyncTimer=raw.decibelSyncTimer;
     if(Array.isArray(raw.quoteTypes)){
       const picked=QUOTE_TYPE_VALUES.filter(type=>raw.quoteTypes.includes(type));
       if(picked.length)result.quoteTypes=picked;
@@ -673,6 +695,8 @@ taskSideSelect.value=settings.taskSide;
 quoteCloudToggle.checked=settings.quoteFromCloud;
 quoteCloudState.textContent=settings.quoteFromCloud?'开启':'关闭';
 quoteTypeInputs.forEach(input=>{input.checked=settings.quoteTypes.includes(input.value);});
+decibelSyncTimerToggle.checked=settings.decibelSyncTimer;
+decibelSyncTimerState.textContent=settings.decibelSyncTimer?'开启':'关闭';
 
 /* ================= 每日金句 ================= */
 const RENMIN_QUOTES=[
@@ -878,6 +902,7 @@ let settingsPreviousFocus=null;
 let activeSettingsTab='personalize';
 const SETTINGS_FOOT_NOTES={
   personalize:'设置保存在本机 Cookie，无需登录；更换设备或清除浏览器数据后需重新设置。',
+  general:'设置保存在本机 Cookie，无需登录；更换设备或清除浏览器数据后需重新设置。',
   about:'链接将在新标签页打开；许可证条目可在本页查看全文；点击“关闭”或按 Esc 返回大屏。'
 };
 function switchSettingsTab(tab){
@@ -912,7 +937,10 @@ function syncSettingsUi(){
   quoteCloudToggle.checked=settings.quoteFromCloud;
   quoteCloudState.textContent=settings.quoteFromCloud?'开启':'关闭';
   quoteTypeInputs.forEach(input=>{input.checked=settings.quoteTypes.includes(input.value);});
+  decibelSyncTimerToggle.checked=settings.decibelSyncTimer;
+  decibelSyncTimerState.textContent=settings.decibelSyncTimer?'开启':'关闭';
   settingStatus.textContent='';
+  generalStatus.textContent='';
 }
 function openSettings(){
   settingsPreviousFocus=document.activeElement;
@@ -924,6 +952,8 @@ function openSettings(){
     if(activeSettingsTab==='about'){
       const aboutTab=settingsTabs.find(button=>button.dataset.tab==='about');
       if(aboutTab)aboutTab.focus();
+    }else if(activeSettingsTab==='general'){
+      decibelSyncTimerToggle.focus();
     }else{
       quoteSourceSelect.focus();
     }
@@ -1007,6 +1037,14 @@ taskSideSelect.addEventListener('change',()=>{
   const saved=readSettingsFromCookie().taskSide===settings.taskSide;
   settingStatus.textContent=saved
     ?'已保存到本机 Cookie，'+label+'。'
+    :'浏览器禁止写入 Cookie，设置可能无法保留。';
+});
+decibelSyncTimerToggle.addEventListener('change',()=>{
+  settings=saveSettingsToCookie({...settings,decibelSyncTimer:decibelSyncTimerToggle.checked});
+  decibelSyncTimerState.textContent=settings.decibelSyncTimer?'开启':'关闭';
+  const saved=readSettingsFromCookie().decibelSyncTimer===settings.decibelSyncTimer;
+  generalStatus.textContent=saved
+    ?'已保存到本机 Cookie，分贝检测开始时同步开始早读计时已'+(settings.decibelSyncTimer?'开启。':'关闭。')
     :'浏览器禁止写入 Cookie，设置可能无法保留。';
 });
 function reloadQuoteForHitokotoSettings(){
@@ -1365,6 +1403,7 @@ async function startMic(){
     micOn=true;
     startBtn.disabled=false;startBtn.textContent='开始';
     setOrbActive(true);
+    startTimerFromDecibel();
     statusText.textContent='麦克风已连接 · 开始朗读吧';
     // 麦克风被拔出、设备断开或权限被系统收回时，及时停止并提示重新开始。
     activeStream.getAudioTracks().forEach(track=>{
@@ -1394,6 +1433,7 @@ async function startMic(){
 function startDemo(){
   stopAll();demoMode=true;demoBtn.classList.add('on');
   setOrbActive(true);
+  startTimerFromDecibel();
   statusText.textContent='演示模式 · 模拟音量波动';
   startTime=0;rafId=requestAnimationFrame(loop);
 }
@@ -1407,6 +1447,14 @@ const timerValue=document.getElementById('timerValue');
 const timerBtn=document.getElementById('timerBtn');
 function renderTimer(){
   timerValue.textContent=String(Math.floor(timerSec/60)).padStart(2,'0')+':'+String(timerSec%60).padStart(2,'0');
+}
+function startTimerFromDecibel(){
+  if(!settings.decibelSyncTimer||timerRunning)return;
+  clearInterval(timerId);
+  timerRunning=true;
+  timerBtn.textContent='暂停';
+  timerBtn.classList.add('on');
+  timerId=setInterval(()=>{timerSec++;renderTimer();},1000);
 }
 timerBtn.addEventListener('click',()=>{
   timerRunning=!timerRunning;

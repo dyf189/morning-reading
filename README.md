@@ -12,7 +12,7 @@
 - **每日金句**：支持“一言API / 人民日报 / 英文金句 / 混合”四种来源；一言默认从内置本地句子库即时读取（无需联网、无加载等待），可在设置中勾选全部 12 类金句类型，并按需开启“从一言服务器获取”（默认关闭，失败自动回退本地）。
 - **分贝检测**：浏览器 Web Audio API 本地实时计算 RMS 分贝与频谱，音频不上传；支持麦克风检测与演示模式。
 - **大屏设置**：无需登录即可调整每日金句来源、一言 API 选项、分贝栏/任务栏左右布局；设置保存在本机 Cookie。
-- **关于与开源许可证**：关于页展示项目说明、链接与“开源许可证”菜单，可点击在本页面内查看本项目 MIT 与一言 AGPL-3.0 许可证全文。
+- **关于与开源许可证**：关于页展示项目说明、链接与“开源许可证”菜单，可点击在本页面内查看本项目与一言句子库的 AGPL-3.0 许可证全文。
 - **其他**：全屏按钮、倒计时器、跨零点自动切换日期、响应式大屏布局。
 
 ## 技术栈
@@ -31,8 +31,7 @@
 │  ├─ edit.html               # 编辑页：登录、按日期布置任务
 │  ├─ hitokoto-data.js        # 生成的本地金句数据（页面即时读取）
 │  ├─ licenses/
-│  │  ├─ mit.txt              # 本项目 MIT 许可证全文
-│  │  └─ agpl-3.0.txt         # 一言句子库 AGPL-3.0 许可证全文
+│  │  └─ agpl-3.0.txt         # AGPL-3.0 许可证全文
 │  ├─ _headers                # 缓存/安全响应头与 CSP
 │  └─ .assetsignore           # 避免误发布非静态文件
 ├─ src/
@@ -49,7 +48,7 @@
 │  └─ quote.test.mjs
 ├─ docs/tauri-preparation.md  # Tauri 离线桌面端移植准备
 ├─ prompt/README.md           # 原详细说明/开发记录（已移至 prompt）
-├─ LICENSE                    # 本项目 MIT 许可证
+├─ LICENSE                    # 本项目 AGPL-3.0 许可证
 ├─ wrangler.jsonc
 ├─ package.json
 └─ README.md
@@ -111,14 +110,10 @@ npm run quotes:build
 
 ## 开源许可证
 
-本项目采用 **MIT License**，作者署名 **dyf189**。许可证全文：
+本项目采用 **GNU AGPL-3.0（GNU Affero General Public License v3.0）**，作者署名 **dyf189**。由于仓库内直接分发经筛选的一言句子库（同样为 AGPL-3.0），本仓库整体按 AGPL-3.0 发布。
 
-- 仓库文件：[`LICENSE`](LICENSE) / [`public/licenses/mit.txt`](public/licenses/mit.txt)
-- 页面查看：设置 → 关于 → 开源许可证 → “晨读时光（本项目）”
+- 本项目许可证全文：[`LICENSE`](LICENSE) / [`public/licenses/agpl-3.0.txt`](public/licenses/agpl-3.0.txt)
+- 一言句子库来源：[`hitokoto-osc/sentences-bundle`](https://github.com/hitokoto-osc/sentences-bundle)，许可证全文：[`public/licenses/agpl-3.0.txt`](public/licenses/agpl-3.0.txt)
+- 页面查看：设置 → 关于 → 开源许可证 → “晨读时光（本项目）”或“一言句子库（hitokoto-osc/sentences-bundle）”
 
-本地内置的一言句子库来自 [`hitokoto-osc/sentences-bundle`](https://github.com/hitokoto-osc/sentences-bundle)，按 **AGPL-3.0（GNU Affero General Public License v3.0）** 标注：
-
-- 许可证全文：[`public/licenses/agpl-3.0.txt`](public/licenses/agpl-3.0.txt)
-- 页面查看：设置 → 关于 → 开源许可证 → “一言句子库（hitokoto-osc/sentences-bundle）”
-
-> 除超链接调用方式外，使用、分发或修改一言句子库需遵循 AGPL-3.0 的相关要求。完整条款以页面内许可证全文为准。
+> AGPL-3.0 要求分发衍生作品及通过远程网络对外提供服务时，按许可证条款提供对应源代码并保留许可声明。完整条款以页面内许可证全文为准。

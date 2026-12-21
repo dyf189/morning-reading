@@ -510,14 +510,14 @@ body{
             <div class="about-card">
               <h4 class="about-card-title">开源许可证</h4>
               <div class="license-menu" id="licenseMenu">
-                <button class="license-menu-item" type="button" data-license="mit" aria-haspopup="dialog">
+                <button class="license-menu-item" type="button" data-license="project" aria-haspopup="dialog">
                   <span class="license-menu-info">
                     <span class="license-menu-name">晨读时光（本项目）</span>
-                    <span class="license-menu-meta">MIT License · 作者 dyf189</span>
+                    <span class="license-menu-meta">AGPL-3.0 · 作者 dyf189</span>
                   </span>
                   <span class="license-menu-action">查看全文 →</span>
                 </button>
-                <button class="license-menu-item" type="button" data-license="agpl" aria-haspopup="dialog">
+                <button class="license-menu-item" type="button" data-license="hitokoto" aria-haspopup="dialog">
                   <span class="license-menu-info">
                     <span class="license-menu-name">一言句子库（hitokoto-osc/sentences-bundle）</span>
                     <span class="license-menu-meta">AGPL-3.0 · GNU Affero General Public License v3.0</span>
@@ -525,7 +525,7 @@ body{
                   <span class="license-menu-action">查看全文 →</span>
                 </button>
               </div>
-              <p class="about-note">点击许可证条目可在本页面内查看全文。</p>
+              <p class="about-note">本项目与内置的一言句子库均采用 AGPL-3.0 许可；点击许可证条目可在本页面内查看全文。</p>
             </div>
           </section>
         </div>
@@ -618,13 +618,13 @@ const licenseCloseBtn=document.getElementById('licenseCloseBtn');
 const licenseDoneBtn=document.getElementById('licenseDoneBtn');
 const licenseMenuItems=Array.from(document.querySelectorAll('.license-menu-item'));
 const LICENSES={
-  mit:{
-    title:'MIT License',
+  project:{
+    title:'GNU Affero General Public License v3.0',
     name:'晨读时光（本项目）',
-    meta:'作者 dyf189 · MIT License',
-    url:'/licenses/mit.txt'
+    meta:'AGPL-3.0 · 作者 dyf189',
+    url:'/licenses/agpl-3.0.txt'
   },
-  agpl:{
+  hitokoto:{
     title:'GNU Affero General Public License v3.0',
     name:'一言句子库（hitokoto-osc/sentences-bundle）',
     meta:'AGPL-3.0',

@@ -114,7 +114,7 @@ src-tauri/                    # 明天新建
 2. **本地设置持久化**：`app_settings` 表保存 `quoteSource`、`quoteFromCloud`、`quoteTypes`、`taskSide`、`decibelSyncTimer`；不再依赖 Cookie；保留网页与桌面同构设置项。
 3. **本地模式编辑**：桌面默认免登录（本地老师身份），编辑页直接可用；`/api/auth/session` 返回本地老师，`/api/auth/logout` 仅返回大屏、不锁本地数据（是否要本地 PIN 见第 9 节待确认）。
 4. **字体离线化**：将页面用到的字体改为本地 woff2 或系统字体回退，去掉运行时对 Google Fonts 的依赖；网页继续保留现有 CDN 方案（或同样切换本地，M0 对比体积后决定）。
-5. **一言本地句子库与可选云端**：桌面端内置 `data/hitokoto/{a..l}.json`（可编译进二进制或放资源目录），`src/quote.rs` 按 `quoteTypes` 随机返回与 Worker 相同结构的 `{quote:{text,from,fromWho,uuid}}`；默认不请求 `v1.hitokoto.cn`，仅在 `quoteFromCloud` 开启时可选请求并回退本地，保持三种来源与混合循环逻辑不变。
+5. **一言本地句子库与可选云端**：桌面端内置 `data/hitokoto/{a..l}.json`（可编译进二进制或放资源目录），`src/quote.rs` 按 `quoteTypes` 随机返回与 Worker 相同结构的 `{quote:{text,from,fromWho,uuid}}`；默认不请求 `v1.hitokoto.cn`，仅在 `quoteFromCloud` 开启时可选请求并回退本地，保持各来源与“混合”（完全随机抽取来源与句子）逻辑不变。
 6. **编辑后大屏即时刷新**：保存任务后 Rust `emit("tasks-updated")`，大屏监听后重载当前日期任务，替代等待定时器/手动刷新。
 
 **P1（MVP 尽量做）**

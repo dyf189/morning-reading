@@ -440,7 +440,7 @@ body{
           <div class="setting-item">
             <div class="setting-info">
               <label class="setting-label" for="quoteSourceSelect">每日金句来源设置</label>
-              <p class="setting-desc">选择“每日金句”栏的来源。人民日报：内置中文励志金句；一言API：从本地内置句子库即时获取，也可在下方开启从一言服务器获取；英文金句：内置英文名言，附中文翻译与出处；混合：一言API、英文金句与人民日报循环交替展示，一言不可用时自动回退到人民日报。</p>
+              <p class="setting-desc">选择“每日金句”栏的来源。人民日报：内置中文励志金句；一言API：从本地内置句子库即时获取，也可在下方开启从一言服务器获取；英文金句：内置英文名言，附中文翻译与出处；混合：完全随机——每次从一言API、英文金句、人民日报中随机抽取来源与句子（来源顺序不固定，可出现连续同一来源），一言不可用时自动回退到人民日报。</p>
             </div>
             <select class="setting-select" id="quoteSourceSelect">
               <option value="hitokoto">一言API</option>
@@ -769,18 +769,19 @@ let renminIndex=(new Date().getDate()-1)%RENMIN_QUOTES.length;
 let englishIndex=(new Date().getDate()-1)%ENGLISH_QUOTES.length;
 let quoteRequestSeq=0;
 const MIX_SEQUENCE=['hitokoto','english','renmin'];
-let mixStep=0;
 
-function renderLocalQuote(advance){
-  if(advance)renminIndex=(renminIndex+1)%RENMIN_QUOTES.length;
+function renderLocalQuote(advance,pickRandom){
+  if(pickRandom)renminIndex=Math.floor(Math.random()*RENMIN_QUOTES.length);
+  else if(advance)renminIndex=(renminIndex+1)%RENMIN_QUOTES.length;
   quoteTextEl.classList.remove('en');
   quoteTextEl.textContent='“'+RENMIN_QUOTES[renminIndex]+'”';
   quoteTranslationEl.hidden=true;
   quoteTranslationEl.textContent='';
   quoteSourceEl.textContent=RENMIN_SOURCE_LABEL;
 }
-function renderEnglishQuote(advance){
-  if(advance)englishIndex=(englishIndex+1)%ENGLISH_QUOTES.length;
+function renderEnglishQuote(advance,pickRandom){
+  if(pickRandom)englishIndex=Math.floor(Math.random()*ENGLISH_QUOTES.length);
+  else if(advance)englishIndex=(englishIndex+1)%ENGLISH_QUOTES.length;
   const item=ENGLISH_QUOTES[englishIndex];
   quoteTextEl.classList.add('en');
   quoteTextEl.textContent='“'+item.text+'”';
@@ -831,22 +832,22 @@ async function loadQuote(options){
   const seq=++quoteRequestSeq;
   const source=settings.quoteSource;
   let mode='renmin';
+  const pickRandom=source==='mix';
   if(source==='hitokoto'){
     mode='hitokoto';
   }else if(source==='english'){
     mode='english';
-  }else if(source==='mix'){
-    mode=MIX_SEQUENCE[mixStep];
-    mixStep=(mixStep+1)%MIX_SEQUENCE.length;
+  }else if(pickRandom){
+    mode=MIX_SEQUENCE[Math.floor(Math.random()*MIX_SEQUENCE.length)];
   }
   if(mode==='english'){
     quoteNextBtn.disabled=false;
-    renderEnglishQuote(Boolean(opts.advance));
+    renderEnglishQuote(Boolean(opts.advance),pickRandom);
     return;
   }
   if(mode==='renmin'){
     quoteNextBtn.disabled=false;
-    renderLocalQuote(Boolean(opts.advance));
+    renderLocalQuote(Boolean(opts.advance),pickRandom);
     return;
   }
   if(!settings.quoteFromCloud){
@@ -884,7 +885,7 @@ async function loadQuote(options){
         return;
       }
     }
-    renderLocalQuote(Boolean(opts.advance));
+    renderLocalQuote(Boolean(opts.advance),pickRandom);
     quoteSourceEl.textContent=RENMIN_SOURCE_LABEL+'（一言暂不可用）';
     if(opts.notifyError)showToast('一言金句暂时无法读取，已临时使用人民日报金句。',true);
   }finally{
@@ -1022,7 +1023,6 @@ document.addEventListener('keydown',event=>{
 });
 quoteSourceSelect.addEventListener('change',()=>{
   settings=saveSettingsToCookie({...settings,quoteSource:quoteSourceSelect.value});
-  if(settings.quoteSource==='mix')mixStep=0;
   const label=quoteSourceSelect.options[quoteSourceSelect.selectedIndex]?.textContent||settings.quoteSource;
   const saved=readSettingsFromCookie().quoteSource===settings.quoteSource;
   settingStatus.textContent=saved
@@ -1051,7 +1051,6 @@ function reloadQuoteForHitokotoSettings(){
   if(settings.quoteSource==='hitokoto'){
     loadQuote({notifyError:true});
   }else if(settings.quoteSource==='mix'){
-    mixStep=0;
     loadQuote({notifyError:true});
   }
 }

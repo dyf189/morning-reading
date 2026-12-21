@@ -26,3 +26,14 @@ test("分贝检测启动路径接入早读计时同步函数", () => {
   assert.ok((html.match(/startTimerFromDecibel\(\);/g) || []).length >= 2);
   assert.match(html, /if\(!settings\.decibelSyncTimer\|\|timerRunning\)return;/);
 });
+
+test("“混合”采用完全随机：来源顺序与句子均随机，不新增选项", () => {
+  assert.doesNotMatch(html, /完全随机<\/option>/);
+  assert.doesNotMatch(html, /value="random"/);
+  assert.match(html, /const QUOTE_SOURCES=\['hitokoto','renmin','english','mix'\];/);
+  assert.match(html, /const pickRandom=source==='mix';/);
+  assert.match(html, /mode=MIX_SEQUENCE\[Math\.floor\(Math\.random\(\)\*MIX_SEQUENCE\.length\)\];/);
+  assert.match(html, /function renderLocalQuote\(advance,pickRandom\)/);
+  assert.match(html, /function renderEnglishQuote\(advance,pickRandom\)/);
+  assert.doesNotMatch(html, /mixStep/);
+});
